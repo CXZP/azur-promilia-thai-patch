@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1795890066584,
+  "sequence": 1795901636349,
   "state": "ready",
-  "minimum_patcher": "0.6.14",
-  "latest_patcher": "0.6.14",
+  "minimum_patcher": "0.6.15",
+  "latest_patcher": "0.6.15",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -31,21 +31,21 @@
     "unity-ui-layout-sizing-v1",
     "unity-ui-layout-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.14",
-  "reason": "Required Gacha Details renderer correction, text layouts and optional camera-smoothing support.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.15",
+  "reason": "Required bundled-artwork coverage and restoration fixes; includes the combined terminology and button-layout update.",
   "data": {
-    "version": "content-3273853-ui-camera-20261129",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-content-3273853-ui-camera-20261129/english-data.zip",
-    "size": 12613935,
-    "sha256": "fd32160d94a673b935f3b0944715a104f74b28cd95a994d1206b9c0f39c41ebc",
+    "version": "content-3273853-terminology-graphics-20261129",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-content-3273853-terminology-graphics-20261129/english-data.zip",
+    "size": 12615301,
+    "sha256": "2dce5d25b72d103ae032b9e058e34d9da292e0cf015d289f90b3dcab4522e978",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12565276,
-        "sha256": "c351dc3c352e060c33e3d71aeaa561d7bd5732b99303655e425e288eb99b076a"
+        "size": 12566271,
+        "sha256": "f2fb5e2516dd3be552c25520711e2cc8c5a0186fb154b6c38615574c47904e6b"
       },
       "mapping.json": {
-        "size": 274101,
-        "sha256": "304733092eeb9f21ce3dd4a274a6ae5e17d489752db1e48c90927349501e5b25"
+        "size": 274892,
+        "sha256": "15b95764bae2fb37000d8bb0e9697807cfcecd20a588bac8f40287e9c236ee10"
       }
     },
     "news": {
