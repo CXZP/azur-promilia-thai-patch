@@ -1,5 +1,5 @@
 name: Thai UI Graphics
-description: "Send Thai versions of in-game UI images (titles, banners, buttons, badges)"
+description: "Thai versions of in-game UI images (titles, banners, buttons, badges) · ส่งรูป UI ภาษาไทย"
 title: "[Thai UI Graphics] "
 labels: ["thai-ui-graphics", "contribution"]
 body:
@@ -7,68 +7,55 @@ body:
     attributes:
       value: |
         Thanks for helping with the Thai UI images!
-        - The image list, original text and sizes are in [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md).
-        - The originals are inside the game's encrypted files. If you don't have the one you need, open an issue and ask; we'll help.
+        - Every image the game keeps per language, with its size and the game file it's in, is listed in [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md).
+        - The images are inside the game's encrypted files. If you don't have the one you need, open an issue and ask; we'll help.
 
-        ขอบคุณที่ช่วยทำรูป UI ภาษาไทยครับ ดูรายการรูป ข้อความต้นฉบับ และขนาดภาพได้ที่ [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md) รูปต้นฉบับอยู่ในไฟล์เกมที่เข้ารหัสไว้ ถ้ายังไม่มีรูปที่ต้องใช้ เปิด issue มาถามได้เลย เดี๋ยวช่วยหาให้
+        ขอบคุณที่ช่วยทำรูป UI ภาษาไทย!
+        - รายการรูปทุกรูปที่เกมแยกไว้ตามภาษา พร้อมขนาดและไฟล์เกมที่เก็บรูป อยู่ใน [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md)
+        - รูปอยู่ในไฟล์เกมที่เข้ารหัสไว้ ถ้ายังไม่มีรูปที่ต้องใช้ เปิด issue มาถามได้เลย เดี๋ยวช่วยหาให้
 
   - type: input
     id: asset_ids
     attributes:
-      label: Asset Number(s) or Filename(s)
-      description: "List the exact index number(s) or asset name(s) from docs/THAI_UI_GRAPHICS.md (e.g. [16] BattleSettle, [46] tex_dungeonentrust_chapter_logo_01)."
-      placeholder: "[16] BattleSettle, [46] tex_dungeonentrust_chapter_logo_01"
-    validations:
-      required: true
-
-  - type: dropdown
-    id: category
-    attributes:
-      label: Graphic Category
-      options:
-        - System & Battle UI (SpriteAtlas)
-        - Main Quest Chapter Titles
-        - Event & Activity Banners
-        - Gacha / Observation Banners
-        - Shop / Reward / Misc Headers
-        - Multiple Categories (Batch)
+      label: Image name(s) · ชื่อรูป
+      description: "Names or paths from docs/THAI_UI_GRAPHICS.md · ชื่อหรือ path จาก docs/THAI_UI_GRAPHICS.md"
+      placeholder: "tex_achievement_text_1, BattleSettle.spriteatlas"
     validations:
       required: true
 
   - type: textarea
     id: files
     attributes:
-      label: Artwork Files (PNG / ZIP)
-      description: "Drag and drop your PNG image(s) or a ZIP archive directly into this box, or paste a download link (Google Drive / GitHub / etc.)."
-      placeholder: "Attach PNG or ZIP files here..."
+      label: Image files (PNG / ZIP) · ไฟล์รูป
+      description: "Drag your PNG(s) or a ZIP into this box, or paste a download link · ลาก PNG หรือ ZIP มาวาง หรือแปะลิงก์ดาวน์โหลด"
+      placeholder: "Attach PNG or ZIP files here · แนบไฟล์ตรงนี้"
     validations:
       required: true
 
   - type: checkboxes
     id: checklist
     attributes:
-      label: Technical Checklist
-      description: "A quick check so the image fits in the game."
+      label: Quick check · เช็กก่อนส่ง
+      description: "So the image fits in the game · เพื่อให้รูปใส่ในเกมได้พอดี"
       options:
-        - label: "Same pixel size (width × height) as the original image"
+        - label: "Same pixel size (width × height) as the original · ขนาดพิกเซลเท่ารูปเดิม"
           required: true
-        - label: "Saved as PNG (RGBA, transparent background where the original has one)"
+        - label: "Saved as PNG (RGBA, transparent where the original is) · เซฟเป็น PNG (RGBA พื้นใสตรงที่รูปเดิมใส)"
           required: true
-        - label: "The Thai wording isn't copied from someone else's translation"
+        - label: "The Thai wording isn't copied from someone else's translation · คำไทยไม่ได้คัดลอกจากคำแปลของคนอื่น"
           required: true
-        - label: "OK to include it in this patcher and pass it on to CPDD"
+        - label: "OK to include it in this patcher and pass it on to CPDD · ใส่ใน patcher นี้และส่งต่อให้ CPDD ได้"
           required: true
 
   - type: input
     id: credit
     attributes:
-      label: Credit Name / Handle (Optional)
-      description: "How you would like to be credited in the README and release notes (e.g. GitHub username, Discord handle, or Anonymous)."
+      label: Credit name (optional) · ชื่อสำหรับเครดิต (ไม่ใส่ก็ได้)
+      description: "How you'd like to be credited, e.g. GitHub username, Discord handle or Anonymous · อยากให้ใส่ชื่อในเครดิตว่าอะไร"
       placeholder: "@yourname"
 
   - type: textarea
     id: notes
     attributes:
-      label: Additional Notes (Optional)
-      description: "Font used, PSD/source link, or any wording/layout feedback."
-      placeholder: "Optional notes..."
+      label: Notes (optional) · หมายเหตุ (ไม่ใส่ก็ได้)
+      description: "Font used, source file link, or wording/layout thoughts · ฟอนต์ที่ใช้ ลิงก์ไฟล์ต้นฉบับ หรือความเห็นเรื่องคำและเลย์เอาต์"

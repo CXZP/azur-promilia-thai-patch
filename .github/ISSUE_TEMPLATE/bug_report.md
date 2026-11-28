@@ -1,16 +1,20 @@
 ---
 name: Bug Report
-about: Report a patcher crash, restore/recovery problem or mod error
+about: Patcher crash, restore/recovery problem or mod error · patcher ค้าง คืนค่าไม่ได้ หรือม็อดมีปัญหา
 title: "[Bug] "
 labels: bug
 ---
 
-### Versions
-- Patcher version (shown in the patcher window):
-- Game build (e.g. `3273853`):
+<!-- Thanks for reporting! ขอบคุณที่แจ้งมา -->
 
-### What happened
-Describe what you did, what you expected and what happened instead.
+### Versions · เวอร์ชัน
+- Patcher version (shown in the patcher window) · เวอร์ชัน patcher (ดูได้ในหน้าต่าง patcher):
+- Game build (e.g. `3273853`) · Build ของเกม:
 
-### Journal log
-Paste the output from the **บันทึก** tab. Remove personal file paths if you like.
+### What happened · เกิดอะไรขึ้น
+What you did, what you expected and what happened instead · ทำอะไร คาดว่าจะเป็นยังไง แล้วเกิดอะไรขึ้นจริง
+
+
+### Journal log · บันทึก
+Paste the output from the **บันทึก** tab (feel free to remove personal paths) · แปะข้อความจากแท็บ **บันทึก** (ลบ path ส่วนตัวออกได้ตามสบาย)
+

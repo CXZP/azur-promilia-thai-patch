@@ -7,6 +7,12 @@ No Thai game-font package is included in this repository. The Thai SDF fonts bui
 earlier releases (LINE Seed Sans TH and Noto Serif Thai) were part of the withdrawn
 payload and have been removed with it. Original game font bundles are not distributed.
 
+**ภาษาไทย:** หน้าต่างของ patcher ใช้ฟอนต์ LINE Seed Sans TH (Regular และ Bold) อยู่ที่
+`AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf` repo นี้ไม่มีฟอนต์ไทยสำหรับในเกม
+ฟอนต์ SDF ไทยที่ทำไว้ในรุ่นเก่า (LINE Seed Sans TH และ Noto Serif Thai) อยู่ใน payload
+ชุดที่ถอนออกไป จึงถูกเอาออกไปด้วย และไม่ได้แจกไฟล์ฟอนต์ต้นฉบับของเกม สัญญาอนุญาตด้านล่าง
+เป็นต้นฉบับภาษาอังกฤษ
+
 LINE Seed Sans TH © LY Corporation
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
