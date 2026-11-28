@@ -1,19 +1,19 @@
-# Azur Promilia English — v0.6.13
+# Azur Promilia English — v0.6.14
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.13/AzurPromiliaEnglish.exe)** from the [v0.6.13 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.13).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.14/AzurPromiliaEnglish.exe)** from the [v0.6.14 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.14).
 
 1. Install any client/executable update through the official launcher, then close the game and official launcher. The patcher can download supported in-game content updates.
 2. Open the patcher and select the folder containing `AzurPromiliaJP.exe`.
 3. For English, select **Apply English**. For another language, choose **Settings → Game language → Français / Bahasa Indonesia / Español / Português (Brasil)**, wait for its download, then select **Apply translation**.
-4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode.
+4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.13, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.14, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-content-3273853-spacing-artwork-20261128) contains **72,190 supported game/interface translations** and **25 news article bodies**. It retains the previously reviewed **234 new and 2,122 changed strings** for game content **3273853**, adds spacing corrections in **388 entries**, and includes **89 approved English graphics** with the five previously excluded larger replacements. All 72,190 supported strings validate and match the verified source, with zero missing translations in that set. This data requires **patcher 0.6.13 or newer** for the additional graphics and downloads separately from the executable. News is unchanged in this release; loading tooltips have been confirmed in English in-game, while news list/header titles remain Japanese. Unsupported image lettering and new or changed source strings remain untranslated until matching English is available. Not every scene or text layout has been tested.
+The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-content-3273853-ui-camera-20261129) contains **72,190 supported game/interface translations**, **89 approved English graphics** and **25 news article bodies** for game content **3273853**. This update adds dialogue/quest wrapping, label layout corrections and the reviewed optional camera-smoothing rules. It retains the previously reviewed translations, spacing corrections and artwork. All 72,190 supported strings validate and match the verified source, with zero missing translations in that set. Use **patcher 0.6.14 or newer** for this data and the corrected Gacha Details renderer. The catalog, graphics and news download separately from the executable. News is unchanged in this release; loading tooltips have been confirmed in English in-game, while news list/header titles remain Japanese. Unsupported image lettering and new or changed source strings remain untranslated until matching English is available. Not every scene or text layout has been tested.
 
 ## Game languages
 
@@ -33,7 +33,7 @@ Community pack coverage against the **content-3273853-20261128** English catalog
 | Español | 72,190 | 0 |
 | Português (Brasil) | 70,013 | 2,177 |
 
-The table above counts exact matches against the named `content-3273853-20261128` baseline. The contributor kits still use that 72,190-entry English base and have not been regenerated for this spacing update. Community entries with changed references use matching English until each language is updated.
+The table above counts exact matches against the named `content-3273853-20261128` baseline. The contributor kits still use that 72,190-entry English base and have not been regenerated for the later spacing and UI updates. Community entries with changed references use matching English until each language is updated.
 
 The latest Brazilian Portuguese update from reinhardwq adds 941 translated entries and corrects 6,829 existing targets. Formatting was corrected in 442 entries; 2,177 entries without supplied translations continue to use English.
 
@@ -61,7 +61,21 @@ Send a completed or partial file as a ZIP through **[Translation submission on G
 
 English corrections, community translations, glossary changes, compatible new tables/IDs, supported interface locations, supported graphics and news articles can arrive as **data updates**, without downloading another executable. Each community language has independent releases. Updates are translated and prepared by maintainers; users apply them locally.
 
-**New in v0.6.13:**
+**New in v0.6.14:**
+
+- **Upscaler Options:** a separate tab with install/remove controls, requirements checks, usage instructions and download progress. Selected components download once and remain cached. An installed setup uses DX11 through **Launch game**.
+- **RTX 40 uses XeFG 2× only:** native DLSS FG, including 2×, is blocked for RTX 40. RTX 50 retains its supported native FG choices. Broken DLSS Enabler 3×/4× choices are removed; existing installations remain removable. AMD stays on FSR 4 + XeFG 2×. DLSS 5 presets use **Runs: In game**.
+- **Disable Camera Smoothing:** a new optional mod for the reviewed overworld and photo cameras. It removes their acceleration/deceleration while preserving sensitivity and pitch settings; it also affects controllers. It does not provide raw mouse input or cover every scripted camera.
+- **Disable TAA reapplication:** detects changed saved AA settings or a different last-used profile and shows **Needs reapply**. Tick Disable TAA and select **Install selected** to refresh it.
+- **Gacha Details:** fixes the blank Details list introduced by the preview and adds English descriptions for five reviewed drop-rate sources. Changed source descriptions remain Japanese until reviewed.
+- **Text layouts:** wraps black-screen dialogue and quest narration, widens **Observation Details**, and puts **Star Track Exchange** on two lines.
+- **Clearer tabs and startup diagnostics:** improves tab visibility and records renderer/first-frame details to help investigate black patcher windows. A general black-window fix is not confirmed.
+
+Update the patcher, close the game and official launcher, then select **Apply English / Apply translation**. Optional mods and upscalers have their own controls. The English catalog, graphics and news remain a separate download; community packs and contributor kits retain their stated releases.
+
+Validation: 355 Rust and 47 Python tests passed; 42 opt-in Rust tests and one Python test were skipped. Separate checks passed for the exact EXE, data upgrade/offline reuse, and temporary-copy installation, reapplication, mod toggles and byte-exact restoration with 72,190 strings and 89 graphics. No live game files or registry preferences were changed. In-game confirmation of the new layouts remains pending.
+
+**Included from v0.6.13:**
 
 - **Faster content updates:** compares official release manifests so unchanged archives need presence/size checks instead of a complete reread. This also covers fresh installations that still need their first in-game update. Changed archives, recorded patch files and invalidated saved checks still receive checksum verification.
 - **No second full scan after an update:** verified downloads continue directly to applying English. Later Apply and Launch checks skip the full scan while content versions and recorded sources remain unchanged. Genuine repair, unfinished downloads or unavailable update history can still require broader verification.
@@ -207,11 +221,23 @@ The other mods remain separate:
 
 - **English Graphic Replacement:** 89 English UI graphics, including the five achievement-book titles and five additional larger replacements. Uninstall restores the original graphics.
 - **Disable TAA:** changes the last-used anti-aliasing profile, leaving DLSS/FSR/XeSS and FPS settings alone.
+- **Disable Camera Smoothing:** removes acceleration/deceleration from reviewed overworld and photo cameras. Sensitivity and pitch stay unchanged; controllers are affected too. It is optional and can be uninstalled independently.
 - **Async shaders (DX11):** experimental; uninstall if graphical errors appear.
 - **No zoomed-in character fade:** disables angle and distance fading/hiding in overworld and photo cameras. Special runtime-controlled fades may remain.
 - **Hide HUD UID:** hides the HUD identifier through opacity while preserving ping and signal bars. Apply English also repairs the previous method, including when the option is now off. This does not cover identifiers separately stamped into exported photos.
 
 Mod actions update only affected files, preserving English and other mods. **Remove all mods / Restore defaults** removes optional mods and graphics while keeping English text. **Restore Japanese** also restores owned mod files and saved anti-aliasing values. Close the game and official launcher before installing or uninstalling mods.
+
+## Upscaler Options
+
+**DO NOT USE UNLESS YOU KNOW WHAT THESE ARE.** This experimental tab is separate from English and Mods and shows the same red warning when opened.
+
+1. Select the matching GPU/preset and use **Check requirements**. AMD uses FSR 4 + XeFG 2×; **RTX 40 uses XeFG 2× only**. Native NVIDIA DLSS FG requires RTX 50. The DLSS 5 choices require Node.js 22.15 or newer and use **Runs: In game**.
+2. Close the game and official launcher, then select **Install selected**. Only selected components download, with percentage, MB and progress shown. Verified cached downloads are reused.
+3. Use **Launch game** in the patcher. For FSR 4/DLSS 4, select **XeSS Quality** in the game and press **Insert** to check the upscaler and FG. For DLSS 5, press **Home** and follow the Neural Rendering instructions. The tab includes a detailed guide.
+4. To remove or switch, close the game and select **Remove upscaler setup**. This restores the previous setup and preserves English, mods and downloaded components. **Restore Japanese** and **Remove all mods** do not remove upscalers.
+
+If an older setup uses a removed Enabler mode or RTX 40 native DLSS FG, remove it through this tab and reinstall with XeFG 2×.
 
 ## Data location
 
