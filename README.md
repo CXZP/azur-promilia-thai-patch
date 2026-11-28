@@ -1,19 +1,19 @@
-# Azur Promilia English — v0.6.14
+# Azur Promilia English — v0.6.15
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.14/AzurPromiliaEnglish.exe)** from the [v0.6.14 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.14).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.15/AzurPromiliaEnglish.exe)** from the [v0.6.15 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.15).
 
 1. Install any client/executable update through the official launcher, then close the game and official launcher. The patcher can download supported in-game content updates.
 2. Open the patcher and select the folder containing `AzurPromiliaJP.exe`.
 3. For English, select **Apply English**. For another language, choose **Settings → Game language → Français / Bahasa Indonesia / Español / Português (Brasil)**, wait for its download, then select **Apply translation**.
 4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.14, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.15, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-content-3273853-ui-camera-20261129) contains **72,190 supported game/interface translations**, **89 approved English graphics** and **25 news article bodies** for game content **3273853**. This update adds dialogue/quest wrapping, label layout corrections and the reviewed optional camera-smoothing rules. It retains the previously reviewed translations, spacing corrections and artwork. All 72,190 supported strings validate and match the verified source, with zero missing translations in that set. Use **patcher 0.6.14 or newer** for this data and the corrected Gacha Details renderer. The catalog, graphics and news download separately from the executable. News is unchanged in this release; loading tooltips have been confirmed in English in-game, while news list/header titles remain Japanese. Unsupported image lettering and new or changed source strings remain untranslated until matching English is available. Not every scene or text layout has been tested.
+The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-content-3273853-terminology-graphics-20261129) contains **72,190 supported game/interface translations**, **89 approved English graphics** and **25 news article bodies** for game content **3273853**. This update normalizes **2,010 translations**, fixes seven spacing cases, and corrects the Observation Details button background and its spacing from Trial. All 72,190 supported strings validate and match the verified source, with zero missing translations in that set. Use **patcher 0.6.15 or newer** for this data and the bundled-artwork coverage/restoration fixes. The catalog, graphics and news download separately from the executable. News is unchanged in this release; loading tooltips have been confirmed in English in-game, while news list/header titles remain Japanese. Unsupported image lettering and new or changed source strings remain untranslated until matching English is available. Not every scene or text layout has been tested.
 
 ## Game languages
 
@@ -61,7 +61,19 @@ Send a completed or partial file as a ZIP through **[Translation submission on G
 
 English corrections, community translations, glossary changes, compatible new tables/IDs, supported interface locations, supported graphics and news articles can arrive as **data updates**, without downloading another executable. Each community language has independent releases. Updates are translated and prepared by maintainers; users apply them locally.
 
-**New in v0.6.14:**
+**New in v0.6.15:**
+
+- **English terminology:** 2,010 translations normalized for Star Pole, Star Flash, Sigil, EX Intensity, Xiaoyu and Norfland. The class uses **Burst**, while prose keeps context-appropriate explosion wording. Seven additional spacing cases are fixed.
+- **Observation Details / Trial:** widens the actual button background and separates Trial so the controls no longer overlap in the reviewed layouts.
+- **English artwork coverage:** also patches verified bundled copies of approved graphics, including **Gift of the Starry Sea**, and restores them correctly when removed. The catalog still contains 89 approved images. Enable **English Graphic Replacement** in Mods; Apply English updates an existing selection.
+- **More experimental GPU presets:** enables **RX 6000**, including **RX 6750 XT**, for FSR 4 + XeFG 2×, and adds **Intel Arc A/B-series XeSS + XeFG 2×**. Gameplay on these newly supported GPUs still needs confirmation. RTX 40 remains restricted to **XeFG 2×**.
+- **Upscaler signing and recovery:** signing is checked by default; if a required signature is missing, unchecking it stops installation with instructions before changing the existing setup. Already trusted signatures are preserved. Recognized setups can be repaired or replaced automatically, while unknown DLLs are kept and identified in the error.
+
+Update the patcher, close the game and official launcher, then select **Apply English / Apply translation**. Optional mods and upscalers have their own controls. Translation data remains a separate download; community packs and contributor kits retain their stated releases and baselines.
+
+Validation: 359 Rust and 115 Python tests passed; 42 opt-in Rust tests were skipped. Graphics installer checks, bridge checks and ownership/signing checks passed. The exact release EXE passed temporary installation, reapplication, mod toggles and byte-exact Japanese restoration with all 72,190 strings and 89 graphics. No live game files or registry preferences were changed by those checks. Actual certificate prompts, the new GPU presets in gameplay, and in-game rendering of the button/banner fixes remain unverified.
+
+**Included from v0.6.14:**
 
 - **Upscaler Options:** a separate tab with install/remove controls, requirements checks, usage instructions and download progress. Selected components download once and remain cached. An installed setup uses DX11 through **Launch game**.
 - **RTX 40 uses XeFG 2× only:** native DLSS FG, including 2×, is blocked for RTX 40. RTX 50 retains its supported native FG choices. Broken DLSS Enabler 3×/4× choices are removed; existing installations remain removable. AMD stays on FSR 4 + XeFG 2×. DLSS 5 presets use **Runs: In game**.
@@ -232,12 +244,30 @@ Mod actions update only affected files, preserving English and other mods. **Rem
 
 **DO NOT USE UNLESS YOU KNOW WHAT THESE ARE.** This experimental tab is separate from English and Mods and shows the same red warning when opened.
 
-1. Select the matching GPU/preset and use **Check requirements**. AMD uses FSR 4 + XeFG 2×; **RTX 40 uses XeFG 2× only**. Native NVIDIA DLSS FG requires RTX 50. The DLSS 5 choices require Node.js 22.15 or newer and use **Runs: In game**.
-2. Close the game and official launcher, then select **Install selected**. Only selected components download, with percentage, MB and progress shown. Verified cached downloads are reused.
-3. Use **Launch game** in the patcher. For FSR 4/DLSS 4, select **XeSS Quality** in the game and press **Insert** to check the upscaler and FG. For DLSS 5, press **Home** and follow the Neural Rendering instructions. The tab includes a detailed guide.
-4. To remove or switch, close the game and select **Remove upscaler setup**. This restores the previous setup and preserves English, mods and downloaded components. **Restore Japanese** and **Remove all mods** do not remove upscalers.
+1. Select the matching GPU/preset and use **Check requirements**. AMD RX 6000/7000/9000 uses FSR 4 + XeFG 2×, including RX 6750 XT; dedicated Intel Arc A/B cards have XeSS + XeFG 2×. RX 6000 and Intel Arc presets are experimental and still need gameplay confirmation. **RTX 40 uses XeFG 2× only**. Native NVIDIA DLSS FG requires RTX 50. The DLSS 5 choices require Node.js 22.15 or newer and use **Runs: In game**.
+2. Close the game and official launcher, leave **Sign unsigned upscaler DLLs** checked, then select **Install selected**. Signing is enabled by default; unsigned loaders cannot be installed with it off. Windows may ask to trust a local code-signing certificate for this setup. Already trusted signed loaders keep their signatures. Only selected components download, with percentage, MB and progress shown. Verified cached downloads are reused.
+3. Use **Launch game** in the patcher. For FSR 4/DLSS 4/Intel XeSS, select **XeSS Quality** in the game and press **Insert** to check the active upscaler and FG. For DLSS 5, press **Home** and follow the Neural Rendering instructions. The tab includes a detailed guide.
+4. To repair or switch, close the game and select **Install selected**. Recognized setups are recovered and replaced automatically after the new components are verified. To uninstall, select **Remove upscaler setup**. This restores the previous setup and preserves English, mods and downloaded components. **Restore Japanese** and **Remove all mods** do not remove upscalers.
 
-If an older setup uses a removed Enabler mode or RTX 40 native DLSS FG, remove it through this tab and reinstall with XeFG 2×.
+If an older setup uses a removed Enabler mode or RTX 40 native DLSS FG, choose XeFG 2× and use **Install selected** to replace it.
+
+Existing graphics files are checked against the installation record and verified component hashes. Missing owned files can be repaired, and recognized files without a record are backed up before replacement. An unrecognized DLL is preserved: the error names the file and explains how to remove its ReShade/Toolbox/mod before retrying. Keep the `.azur-graphics-setup` recovery folder and its backups.
+
+### Graphics credits
+
+Our DLSS 5 integration uses the component package and Azur Promilia integration reference from [Azur Promilia Graphics Toolbox](https://github.com/modulus-dot/azurpromilia-toolbox), made by **MODULUS (模序)**. Thank you to MODULUS and the upstream developers whose work makes these options possible:
+
+- **DLSS 5 NR**, a RenoDX plugin, by **Lecram**.
+- [ReShade](https://reshade.me/) — the framework that hosts the DLSS 5 add-on and its in-game interface.
+- [OptiScaler](https://github.com/optiscaler/OptiScaler) — upscaler and frame-generation integration, licensed under [GPL-3.0](https://github.com/optiscaler/OptiScaler/blob/a1e0e193/LICENSE).
+- [Intel XeSS](https://github.com/intel/xess) — XeSS upscaling, XeSS Frame Generation (XeFG) and Xe Low Latency (XeLL), by Intel.
+- [NVIDIA DLSS](https://github.com/NVIDIA/DLSS) and [Streamline](https://github.com/NVIDIA-RTX/Streamline) — NVIDIA's rendering and frame-generation components.
+- [AMD FidelityFX / FSR](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) — AMD's upscaling technology used by the FSR preset.
+- **ShortFuse** and the [RHI compatibility package](https://github.com/RankFTW/rhi-repo/releases/tag/dlssnr-310.9.16) — the optional RTX 40 DLSS 5 compatibility runtime.
+
+Earlier standalone graphics setups also used [Artur's DLSS Enabler](https://www.nexusmods.com/site/mods/757). Those Enabler modes are no longer offered by the patcher.
+
+The patcher provides installation, configuration and removal for these components. Their rendering technologies and in-game interfaces remain the work of their respective authors. See the linked projects for their licenses and additional acknowledgements.
 
 ## Data location
 
