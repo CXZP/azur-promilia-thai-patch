@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "sequence": 1795853801265,
+  "sequence": 1795890066584,
   "state": "ready",
-  "minimum_patcher": "0.6.13",
-  "latest_patcher": "0.6.13",
+  "minimum_patcher": "0.6.14",
+  "latest_patcher": "0.6.14",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
     "camera-npc-mount-pitch-v1",
+    "camera-smoothing-mod-v1",
     "declarative-mapping-v1",
     "declarative-static-ui-locations-v1",
     "gameplay-label-wrap-v1",
@@ -30,21 +31,21 @@
     "unity-ui-layout-sizing-v1",
     "unity-ui-layout-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.13",
-  "reason": "Required support for the five additional approved English graphics and their exact restoration.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.14",
+  "reason": "Required Gacha Details renderer correction, text layouts and optional camera-smoothing support.",
   "data": {
-    "version": "content-3273853-spacing-artwork-20261128",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-content-3273853-spacing-artwork-20261128/english-data.zip",
-    "size": 12612964,
-    "sha256": "20c1da4d7ea5394bc0e93ca2d491eb0ceb1faa29dcd52587a9ddb7a0e74e4d49",
+    "version": "content-3273853-ui-camera-20261129",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-content-3273853-ui-camera-20261129/english-data.zip",
+    "size": 12613935,
+    "sha256": "fd32160d94a673b935f3b0944715a104f74b28cd95a994d1206b9c0f39c41ebc",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12565251,
-        "sha256": "a0ebccfc835c609bc5a9efdba109dfe0b35fed38069d9b1a87764b942c79afcd"
+        "size": 12565276,
+        "sha256": "c351dc3c352e060c33e3d71aeaa561d7bd5732b99303655e425e288eb99b076a"
       },
       "mapping.json": {
-        "size": 257903,
-        "sha256": "7b6d83aa15e9b78ee63c8bf757a83240e19b2d8e018faed7ee63e90ebe24370b"
+        "size": 274101,
+        "sha256": "304733092eeb9f21ce3dd4a274a6ae5e17d489752db1e48c90927349501e5b25"
       }
     },
     "news": {
