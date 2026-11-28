@@ -1,16 +1,16 @@
-name: Thai UI Graphics Contribution
-description: "Submit Thai PNG textures for in-game UI graphics (titles, banners, buttons, badges)"
+name: Thai UI Graphics
+description: "Send Thai versions of in-game UI images (titles, banners, buttons, badges)"
 title: "[Thai UI Graphics] "
 labels: ["thai-ui-graphics", "contribution"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping localize the in-game UI graphics into Thai.
-        - **Asset list, original text and exact sizes**: [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md)
-        - Take the original images from your own game installation. Thai wording must come from the new translation or be your own translation of the Japanese text, not from the withdrawn Thai patch.
+        Thanks for helping with the Thai UI images!
+        - The image list, original text and sizes are in [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md).
+        - The originals are inside the game's encrypted files. If you don't have the one you need, open an issue and ask; we'll help.
 
-        ขอบคุณที่ช่วยทำรูป UI ภาษาไทยครับ ดูรายการรูป ข้อความต้นฉบับ และขนาดภาพได้ที่ [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md) ใช้ภาพต้นฉบับจากเกมในเครื่องของคุณเอง และใช้คำไทยจากคำแปลชุดใหม่หรือที่คุณแปลเองจากต้นฉบับญี่ปุ่น ห้ามใช้คำจากแพตช์ไทยชุดที่ถอนออกไป
+        ขอบคุณที่ช่วยทำรูป UI ภาษาไทยครับ ดูรายการรูป ข้อความต้นฉบับ และขนาดภาพได้ที่ [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md) รูปต้นฉบับอยู่ในไฟล์เกมที่เข้ารหัสไว้ ถ้ายังไม่มีรูปที่ต้องใช้ เปิด issue มาถามได้เลย เดี๋ยวช่วยหาให้
 
   - type: input
     id: asset_ids
@@ -48,15 +48,15 @@ body:
     id: checklist
     attributes:
       label: Technical Checklist
-      description: "Please confirm the submitted artwork matches the game texture requirements."
+      description: "A quick check so the image fits in the game."
       options:
-        - label: "Exact same canvas dimensions (width × height in pixels) as the original JP/EN texture"
+        - label: "Same pixel size (width × height) as the original image"
           required: true
-        - label: "Saved as lossless PNG (RGBA with transparent background where applicable)"
+        - label: "Saved as PNG (RGBA, transparent background where the original has one)"
           required: true
-        - label: "The Thai wording is from the new translation or my own translation, not from the withdrawn Thai patch"
+        - label: "The Thai wording isn't copied from someone else's translation"
           required: true
-        - label: "I made this artwork and allow it to be bundled in Azur Promilia Thai Patcher"
+        - label: "OK to include it in this patcher and pass it on to CPDD"
           required: true
 
   - type: input

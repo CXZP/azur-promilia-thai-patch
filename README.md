@@ -37,7 +37,7 @@ repo นี้คือโค้ดของ **Azur Promilia Thai Patcher** ส�
   <img src="docs/metrics.svg" alt="Project status" width="100%"/>
 </p>
 
-- **Thai text:** none is included. The previous Thai translation was withdrawn after a redistribution report ([Lani27/azur-promilia-english-patch#8](https://github.com/Lani27/azur-promilia-english-patch/issues/8)): part of it came from another team's work without permission. Everything built on it is gone from this repository, including the embedded text payload, the Thai news catalog and the Thai wording list for UI graphics.
+- **Thai text:** none is included. The previous Thai translation was withdrawn after a redistribution report ([Lani27/azur-promilia-english-patch#8](https://github.com/Lani27/azur-promilia-english-patch/issues/8)): part of it was built on someone else's translation without asking them first. Everything built on it is gone from this repository, including the embedded text payload, the Thai news catalog and the Thai wording list for UI graphics.
 - **New translation:** being translated from CPDD's blank kit. It will be added only when it is complete and checked. No date is promised.
 - **Old releases:** v2.2.0 to v2.5.0 embedded the withdrawn text and are no longer distributed. If you installed one, use **คืนค่า JP** (Restore JP) in the patcher, or **Restore Japanese** in CPDD.
 - **What works in this source tree:** backup and restore, crash recovery, integrity checks and the optional mods below. Installing Thai text needs a translated mod folder or ZIP that you supply yourself; the built-in Thai package and the CPDD font add-on are disabled until new files exist.
@@ -114,9 +114,11 @@ The `--self-test` command verifies the embedded Thai payload, so it has nothing 
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 
-- **Thai translation:** only text you translated yourself, starting from CPDD's blank kit. Text copied from earlier Thai patches, other projects or machine translation you have no right to share will not be accepted.
-- **Thai UI graphics:** the asset list and original sizes are in [docs/THAI_UI_GRAPHICS.md](docs/THAI_UI_GRAPHICS.md).
-- **Code:** pull requests are welcome; the build must have zero warnings.
+- **Thai translation:** send it straight to [CPDD](https://github.com/Lani27/azur-promilia-english-patch/blob/main/CONTRIBUTING.md), or here first if you'd like it polished. This fork keeps a second version tuned to *try* to display well in the game: nothing cut off or overflowing, the right size and font, and natural wording.
+- **Thai UI graphics:** welcome here; CPDD's artwork is English only so far.
+- **Patcher bugs and code:** issues and pull requests are welcome.
+
+This is a spare-time project, so replies can be slow and work may pause now and then.
 
 ---
 

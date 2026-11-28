@@ -1,19 +1,21 @@
 ---
-name: Translation Fix
-about: Report a problem in the new Thai translation, or a clipped/overflowing UI text
-title: "[Translation] "
+name: Thai Translation
+about: Send Thai translation (rough is fine), a correction, or text that looks wrong in the game
+title: "[Thai] "
 labels: translation
 ---
 
-<!-- Only the new translation is accepted. Do not paste wording from earlier Thai patches or other projects. -->
+<!-- Thanks for helping! Unfinished work is welcome; it'll be polished here. -->
 
-### Current Thai text
-> 
+### What you're sending
+A translation file (drag a ZIP here), a correction, or a display problem (text cut off, overflowing, wrong size or font):
 
-### Suggested wording
-> 
 
 ### Where it appears
-Menu / quest / NPC / item, plus a screenshot if possible:
+Menu / quest / NPC / item, plus a screenshot if you can:
 
-- [ ] The suggested wording is my own translation.
+
+### Current text and your suggestion (for corrections)
+>
+
+- [ ] This isn't copied from someone else's translation.
