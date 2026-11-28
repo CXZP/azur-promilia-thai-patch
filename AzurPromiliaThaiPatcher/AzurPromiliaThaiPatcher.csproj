@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AzurPromiliaThaiPatcher</AssemblyName>
+    <Version>2.5.0</Version>
+    <Product>Azur Promilia Thai Patcher</Product>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Assets\AppIcon.ico" />
+    <EmbeddedResource Include="Assets\OptionalModsPayload.bin" LogicalName="OptionalModsPayload.bin" />
+  </ItemGroup>
+</Project>

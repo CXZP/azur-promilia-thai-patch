@@ -1,0 +1,799 @@
+<Window x:Class="AzurPromiliaThaiPatcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ตั้งค่าแพตช์ · Azur Promilia Thai"
+        Icon="pack://application:,,,/Assets/AppIcon.ico"
+        Width="920" Height="610" MinWidth="840" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="CanResizeWithGrip"
+        FontFamily="pack://application:,,,/Fonts/#LINE Seed Sans TH, Leelawadee UI, Segoe UI">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="HeaderBarBg" Color="#343840"/>
+        <SolidColorBrush x:Key="TextRow" Color="#23272F"/>
+        <SolidColorBrush x:Key="TextSub" Color="#565D6B"/>
+        <SolidColorBrush x:Key="DividerLine" Color="#38738096"/>
+        <SolidColorBrush x:Key="PillText" Color="#324B74"/>
+        <SolidColorBrush x:Key="PillBorder" Color="#889AB6"/>
+
+        <!-- Primary Indigo CTA Pill (Apply / Launch) -->
+        <Style x:Key="GamePrimaryPill" TargetType="Button">
+            <Setter Property="Background" Value="#36507A"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#2A4064"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="31"/>
+            <Setter Property="MinWidth" Value="116"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="15.5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#2B4266"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#213452"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.40"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary Translucent Periwinkle Pill -->
+        <Style x:Key="GameActionPill" TargetType="Button">
+            <Setter Property="Background" Value="#52FFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource PillText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PillBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="MinWidth" Value="112"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="15" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#88FFFFFF"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#5C749E"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#A8DCE6F5"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.38"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Compact Pill for multi-button rows -->
+        <Style x:Key="GameCompactPill" TargetType="Button" BasedOn="{StaticResource GameActionPill}">
+            <Setter Property="MinWidth" Value="96"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="29"/>
+        </Style>
+
+        <!-- Active Emerald Pill (Optional Mod ON) -->
+        <Style x:Key="GameActivePill" TargetType="Button" BasedOn="{StaticResource GameActionPill}">
+            <Setter Property="Background" Value="#261F824F"/>
+            <Setter Property="Foreground" Value="#145A37"/>
+            <Setter Property="BorderBrush" Value="#489E72"/>
+        </Style>
+
+        <!-- Danger / Recovery Pill -->
+        <Style x:Key="GameDangerPill" TargetType="Button" BasedOn="{StaticResource GamePrimaryPill}">
+            <Setter Property="Background" Value="#B8442A"/>
+            <Setter Property="BorderBrush" Value="#96341E"/>
+        </Style>
+
+        <!-- Sleek Modern Thin Pill ScrollBar (Global for all ScrollViewers & TextBoxes) -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="7"/>
+            <Setter Property="MinWidth" Value="7"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Margin" Value="4,2,0,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Cursor="Hand">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="thumbBd" Background="#5853647D" CornerRadius="3.5" Margin="1,0"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="thumbBd" Property="Background" Value="#9636507A"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="thumbBd" Property="Background" Value="#CC2A4064"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Bottom Tab Capsule -->
+        <Style x:Key="BottomNavTab" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#48505E"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="MinWidth" Value="112"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Atmospheric Frosted Indigo-Sky Backdrop -->
+    <Border CornerRadius="12" BorderBrush="#7A8AA0" BorderThickness="1" ClipToBounds="True">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0.2,0" EndPoint="0.8,1">
+                <GradientStop Color="#4E6078" Offset="0"/>
+                <GradientStop Color="#7C8FA6" Offset="0.30"/>
+                <GradientStop Color="#B0BDCB" Offset="0.68"/>
+                <GradientStop Color="#D6DBE0" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid>
+            <!-- Soft atmospheric sunlit mist glow -->
+            <Canvas IsHitTestVisible="False">
+                <Ellipse Width="420" Height="420" Canvas.Left="260" Canvas.Top="120">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#66EEF5FF" Offset="0"/>
+                            <GradientStop Color="#22C8DCFA" Offset="0.5"/>
+                            <GradientStop Color="#00FFFFFF" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Width="480" Height="220" Canvas.Left="200" Canvas.Top="-80">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#3AFFFFFF" Offset="0"/>
+                            <GradientStop Color="#00FFFFFF" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Canvas>
+
+            <Grid Margin="22,14,22,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- TOP BAR -->
+                <Grid Grid.Row="0" Margin="0,0,0,14" Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Viewbox Width="30" Height="30" Margin="0,0,10,0">
+                            <Canvas Width="32" Height="32">
+                                <Ellipse Canvas.Left="2" Canvas.Top="2" Width="28" Height="28" Stroke="#75FFFFFF" StrokeThickness="1.2" Fill="Transparent"/>
+                                <Ellipse Canvas.Left="9" Canvas.Top="9" Width="14" Height="14" Stroke="#F5F8FC" StrokeThickness="2" Fill="Transparent"/>
+                                <Line X1="16" Y1="4" X2="16" Y2="8.5" Stroke="#F5F8FC" StrokeThickness="2"/>
+                                <Line X1="16" Y1="23.5" X2="16" Y2="28" Stroke="#F5F8FC" StrokeThickness="2"/>
+                                <Line X1="4" Y1="16" X2="8.5" Y2="16" Stroke="#F5F8FC" StrokeThickness="2"/>
+                                <Line X1="23.5" Y1="16" X2="28" Y2="16" Stroke="#F5F8FC" StrokeThickness="2"/>
+                            </Canvas>
+                        </Viewbox>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="ตั้งค่าแพตช์" FontSize="16.5" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="AZUR PROMILIA THAI" FontSize="8.5" Foreground="#D4E2F5" Margin="1,-2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button x:Name="BtnCheckUpdate" Content="v2.5.0 · ตรวจอัปเดต" Cursor="Hand" Margin="0,0,12,0" VerticalAlignment="Center" Click="BtnCheckUpdate_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" Background="#2EFFFFFF" BorderBrush="#66FFFFFF" BorderThickness="1" CornerRadius="11" Padding="11,3">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="#48FFFFFF"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <Button.Foreground>#F5F8FC</Button.Foreground>
+                            <Button.FontSize>11</Button.FontSize>
+                            <Button.FontWeight>Bold</Button.FontWeight>
+                        </Button>
+                        <Button Width="30" Height="30" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnMinimize_Click" Margin="0,0,4,0">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" Background="Transparent" CornerRadius="15">
+                                        <Rectangle Width="12" Height="1.8" Fill="#E8FFFFFF" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="#25FFFFFF"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Width="30" Height="30" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnClose_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" Background="Transparent" CornerRadius="15">
+                                        <Viewbox Width="17" Height="17">
+                                            <Canvas Width="24" Height="24">
+                                                <Path Fill="#F6F8FA" Data="M 4,4 L 12,10.2 L 20,4 L 13.8,12 L 20,20 L 12,13.8 L 4,20 L 10.2,12 Z"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="#28FFFFFF"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- CENTER FROSTED GLASS SHEET -->
+                <Border Grid.Row="1" Background="#84F1F4F8" BorderBrush="#9AFFFFFF" BorderThickness="1"
+                        CornerRadius="14" Padding="20,16" Margin="44,0,44,14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- TAB 1: PATCH ACTIONS -->
+                        <ScrollViewer Grid.Row="0" x:Name="PanelPatch" Visibility="Visible" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <!-- Live Status Card -->
+                                <Border Background="#78FFFFFF" BorderBrush="#789BB0CE" BorderThickness="1" CornerRadius="10" Padding="14,11" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Ellipse x:Name="DotStatus" Grid.Column="0" Width="11" Height="11" Fill="#6B7280" VerticalAlignment="Top" Margin="0,5,11,0"/>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                            <TextBlock x:Name="TxtStatusTitle" Text="กำลังตรวจสอบ..." FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextRow}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="TxtStatusBuild" Text="" FontSize="11.5" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="TxtStatusDetail" Text="" FontSize="11" Foreground="#647082" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button x:Name="BtnRecoverPatch" Content="กู้คืนแพตช์ค้าง" Style="{StaticResource GameDangerPill}" Visibility="Collapsed" Margin="0,0,8,0" Click="BtnRecoverPatch_Click"/>
+                                            <Button x:Name="BtnCheckGame" Content="ตรวจ SHA-256" Style="{StaticResource GameActionPill}" Click="BtnCheckGame_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Section 1: Thai Patch -->
+                                <Border Background="{StaticResource HeaderBarBg}" CornerRadius="6" Height="28" Padding="14,0" Margin="0,0,0,2" ClipToBounds="True">
+                                    <Grid>
+                                        <TextBlock Text="แพตช์ภาษาไทย" FontSize="12.5" FontWeight="Bold" Foreground="#F3F5F8" VerticalAlignment="Center"/>
+                                        <Canvas Width="60" Height="28" HorizontalAlignment="Right" IsHitTestVisible="False" Opacity="0.16">
+                                            <Ellipse Canvas.Left="10" Canvas.Top="-16" Width="60" Height="60" Stroke="#FFFFFF" StrokeThickness="1"/>
+                                            <Line X1="40" Y1="0" X2="40" Y2="28" Stroke="#FFFFFF" StrokeThickness="1"/>
+                                            <Line X1="22" Y1="14" X2="58" Y2="14" Stroke="#FFFFFF" StrokeThickness="1"/>
+                                        </Canvas>
+                                    </Grid>
+                                </Border>
+
+                                <StackPanel Margin="6,0,6,10">
+                                    <!-- Row: Apply Thai (Primary CTA) -->
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock x:Name="TxtModReady" Text="ติดตั้งแพตช์ภาษาไทย" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="TxtModDetail" Text="" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnApplyThai" Content="ติดตั้ง" Style="{StaticResource GamePrimaryPill}" VerticalAlignment="Center" Click="BtnApplyThai_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <!-- Row: Restore JP -->
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="คืนค่าภาษาญี่ปุ่นต้นฉบับ" FontSize="13.5" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock x:Name="TxtBackupState" Text="" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnRestoreJp" Content="คืนค่า JP" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnRestoreJp_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <!-- Row: Launch Official Launcher (Primary CTA) -->
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="เปิดเกมผ่าน Official Launcher" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="เปิดผ่านตัว Launcher ทางการของ Yostar และเลือกภาษาญี่ปุ่นตามปกติ" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnLaunchGame" Content="เข้าเกม" Style="{StaticResource GamePrimaryPill}" VerticalAlignment="Center" Click="BtnLaunchGame_Click"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- Section 2: CPDD Coexistence -->
+                                <Border Background="#4B5565" CornerRadius="6" Height="26" Padding="14,0" Margin="0,2,0,2">
+                                    <TextBlock Text="ใช้งานร่วมกับ CPDD" FontSize="12" FontWeight="Bold" Foreground="#F0F3F7" VerticalAlignment="Center"/>
+                                </Border>
+
+                                <StackPanel Margin="6,0,6,0">
+                                    <!-- Row: CPDD Thai Font-Only -->
+                                    <Grid Height="52">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="ฟอนต์ไทยสำหรับ CPDD (LINE Seed Sans TH)" FontSize="13.5" Foreground="{StaticResource TextRow}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="TxtCpddFontsDetail" Text="ติดตั้งเฉพาะฟอนต์ไทย (static_package) ไม่ชนกับ CPDD" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnCpddFonts" Content="ติดตั้งฟอนต์" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnCpddFonts_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <!-- Row: Open CPDD -->
+                                    <Grid Height="50">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="สลับไปใช้ CPDD English Patcher" FontSize="13.5" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="คืนค่าภาษาญี่ปุ่นให้อัตโนมัติก่อนเปิด CPDD เพื่อไม่ให้ไฟล์สำรองชนกัน" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnOpenCpdd" Content="เปิด CPDD" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnOpenCpdd_Click"/>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- TAB 2: OPTIONAL MODS -->
+                        <Grid Grid.Row="0" x:Name="PanelMods" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Background="{StaticResource HeaderBarBg}" CornerRadius="6" Height="28" Padding="14,0" Margin="0,0,0,8">
+                                <TextBlock Text="ม็อดเสริมประสิทธิภาพและตัวเลือกเพิ่มเติม" FontSize="12.5" FontWeight="Bold" Foreground="#F3F5F8" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="4,0,6,0">
+                                    <TextBlock Text="ปิดตัวเกมและ Launcher ก่อนปรับแต่ง — ทุกม็อดเปิด-ปิดและคืนค่าได้ทุกเมื่อ และทำงานร่วมกับแพตช์ภาษาไทยได้ทันที"
+                                               FontSize="11" Foreground="{StaticResource TextSub}" Margin="4,0,4,8" TextWrapping="Wrap"/>
+
+                                    <!-- Group 1: Motion-Sickness Mods -->
+                                    <Border Background="#42D8E4F2" BorderBrush="#668FA4C2" BorderThickness="1" CornerRadius="10" Padding="10,8,10,4" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock Text="ลดอาการเวียนหัว (Motion-Sickness Mods)" FontSize="11.5" FontWeight="Bold" Foreground="#2E4A73" Margin="4,0,0,4"/>
+
+                                            <Grid Height="50">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                                    <TextBlock Text="ปิด Motion Blur" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                                    <TextBlock Text="ปิดเอฟเฟกต์ภาพเบลอเวลาหมุนกล้องเร็วๆ (ast_motion_blur_volume)" FontSize="10.5" Foreground="{StaticResource TextSub}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" x:Name="BtnModMotionBlur" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModMotionBlur_Click"/>
+                                                <Rectangle Grid.ColumnSpan="2" Height="1" Fill="{StaticResource DividerLine}" VerticalAlignment="Bottom" Margin="4,0,0,0"/>
+                                            </Grid>
+
+                                            <Grid Height="50">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                                    <TextBlock Text="ปิด Radial Blur" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                                    <TextBlock Text="ปิดเอฟเฟกต์เบลอขอบจอกระจายตอนใช้สกิลและคัตซีน (ast_effectpost / story_volume)" FontSize="10.5" Foreground="{StaticResource TextSub}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" x:Name="BtnModRadialBlur" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModRadialBlur_Click"/>
+                                                <Rectangle Grid.ColumnSpan="2" Height="1" Fill="{StaticResource DividerLine}" VerticalAlignment="Bottom" Margin="4,0,0,0"/>
+                                            </Grid>
+
+                                            <Grid Height="50">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                                    <TextBlock Text="ปิดกล้องสั่น (Shared Camera Shake)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                                    <TextBlock Text="ลดแรงสั่นสะเทือนกล้องร่วมในการต่อสู้ให้เป็น 0 (ast_camera6DShake)" FontSize="10.5" Foreground="{StaticResource TextSub}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" x:Name="BtnModCameraShake" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModCameraShake_Click"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Group 2: Visual & UI Mods -->
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="ปิด TAA (Anti-Aliasing)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="ปิดลบรอยหยักแบบ TAA เพื่อภาพคมชัดไม่ฟุ้งเบลอ (ปรับค่าใน Registry เกมโดยตรง)" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModTaa" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModTaa_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="ไม่ซ่อนตัวละครเมื่อซูมใกล้ + ปลดล็อกมุมกล้อง (Camera Expanded)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="ปิดการจางตัวละคร / NPC / พาหนะเมื่อซูมใกล้ พร้อมขยายมุมก้มเงยกล้อง (-89° ถึง 89°) ครบ 5 กล้อง" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModCameraFade" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModCameraFade_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="ซ่อนเลข UID บนหน้าจอ (Hide HUD UID)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="ซ่อนข้อความ UID มุมซ้ายล่างอย่างเนียนตา เหมาะสำหรับแคปรูปหรือสตรีม" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModHideUid" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModHideUid_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <!-- Group 3: Performance & CPDD -->
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="Async Shaders (DX11)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="เปิดการคอมไพล์เชดเดอร์แบบอะซิงโครนัส ช่วยลดอาการกระตุกตอนโหลดฉากใหม่" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModAsync" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModAsync_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="ลดเวลาหน่วง Async Shader (5ms → 2ms)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="ลดช่วงเวลารอเชดเดอร์ต่อเฟรม ช่วยให้เฟรมเรตลื่นนิ่งขึ้นเมื่อเปิด Async Shaders" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModShaderWait" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModShaderWait_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="ลดอาการเฟรมสะดุดจาก GC (3ms → 1ms)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="จำกัดเวลาทำงานของ Garbage Collector ต่อเฟรม ลดอาการกระตุกสั้นๆ ขณะวิ่งในแผนที่กว้าง" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModGcSlice" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModGcSlice_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="เปิดโหมด HDR Display" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="เปิดใช้งานการแสดงผลสีช่วงกว้าง HDR สำหรับหน้าจอที่เปิด Windows HDR ไว้" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModHdr" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModHdr_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="แปลประกาศข่าวในเกมเป็นภาษาไทย (In-Game News)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="แปลประกาศอีเวนต์และข่าวสารในแคชของเกมทั้ง 25 บทความเป็นภาษาไทย (เปิดหน้าประกาศในเกมอย่างน้อย 1 ครั้งก่อน)" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModThaiNews" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModThaiNews_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="ฟอนต์ไทยเฉพาะสำหรับ CPDD (LINE Seed Sans TH)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock x:Name="TxtModCpddFontsSub" Text="ลงเฉพาะ static_package (3 ไฟล์) โดยไม่แตะไฟล์ของ CPDD" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModCpddFonts" Content="ติดตั้งฟอนต์" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnCpddFonts_Click"/>
+                                    </Grid>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                <Button x:Name="BtnResetMods" Content="คืนค่าม็อดเสริมทั้งหมด" Style="{StaticResource GameActionPill}" Click="BtnResetMods_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- TAB 3: FILE PATHS & RECOVERY -->
+                        <Grid Grid.Row="0" x:Name="PanelPaths" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Background="{StaticResource HeaderBarBg}" CornerRadius="6" Height="28" Padding="14,0" Margin="0,0,0,6">
+                                <TextBlock Text="ตำแหน่งไฟล์และตัวเลือกเพิ่มเติม" FontSize="12.5" FontWeight="Bold" Foreground="#F3F5F8" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Row="1" Margin="6,2,6,0">
+                                <!-- Row 1: Game Folder -->
+                                <Grid Height="66">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                        <TextBlock Text="โฟลเดอร์ตัวเกม (AzurPromiliaJP.exe)" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                        <TextBox x:Name="TxtGamePath" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,2,0,0"
+                                                 Foreground="{StaticResource TextSub}" FontSize="11" IsReadOnly="True"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="BtnAutoDetect" Content="ค้นหาอัตโนมัติ" Style="{StaticResource GameCompactPill}" Margin="0,0,8,0" Click="BtnAutoDetect_Click"/>
+                                        <Button x:Name="BtnBrowseGame" Content="เลือกโฟลเดอร์" Style="{StaticResource GameCompactPill}" Click="BtnBrowseGame_Click"/>
+                                    </StackPanel>
+                                    <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                        <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                        <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Grid>
+
+                                <!-- Row 2: Thai Mod Source -->
+                                <Grid Height="66">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                        <TextBlock Text="แหล่งแพตช์ภาษาไทย" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                        <TextBlock x:Name="TxtModSourcePath" Text="" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="BtnUseEmbedded" Content="ใช้ในตัวแอป" Style="{StaticResource GameCompactPill}" Margin="0,0,6,0" Click="BtnUseEmbedded_Click"/>
+                                        <Button x:Name="BtnBrowseModFolder" Content="เลือกโฟลเดอร์" Style="{StaticResource GameCompactPill}" Margin="0,0,6,0" Click="BtnBrowseModFolder_Click"/>
+                                        <Button x:Name="BtnImportZip" Content="นำเข้า ZIP" Style="{StaticResource GameCompactPill}" Click="BtnImportZip_Click"/>
+                                    </StackPanel>
+                                    <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                        <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                        <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Grid>
+
+                                <!-- Row 3: Launcher & Direct Launch -->
+                                <Grid Height="66">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                        <TextBlock Text="Official Launcher และเปิดเกมโดยตรง" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                        <TextBlock x:Name="TxtLauncherPath" Text="" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="BtnSetLauncher" Content="ตั้งค่า Launcher" Style="{StaticResource GameCompactPill}" Margin="0,0,8,0" Click="BtnSetLauncher_Click"/>
+                                        <Button x:Name="BtnOpenDirect" Content="เปิด .exe ตรง" Style="{StaticResource GameCompactPill}" Click="BtnOpenDirect_Click"/>
+                                    </StackPanel>
+                                    <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                        <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                        <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Grid>
+
+                                <!-- Row 4: CPDD Path & Backups -->
+                                <Grid Height="66">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                        <TextBlock Text="CPDD English Patcher และข้อมูลสำรอง" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                        <TextBlock x:Name="TxtCpddPath" Text="" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="BtnSetCpdd" Content="ตั้งค่า CPDD" Style="{StaticResource GameCompactPill}" Margin="0,0,8,0" Click="BtnSetCpdd_Click"/>
+                                        <Button x:Name="BtnOpenBackups" Content="โฟลเดอร์สำรอง" Style="{StaticResource GameCompactPill}" Click="BtnOpenBackups_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- TAB 4: JOURNAL -->
+                        <Grid Grid.Row="0" x:Name="PanelLog" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Background="{StaticResource HeaderBarBg}" CornerRadius="6" Height="28" Padding="14,0" Margin="0,0,0,10">
+                                <TextBlock Text="บันทึกการทำงาน" FontSize="12.5" FontWeight="Bold" Foreground="#F3F5F8" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <Border Grid.Row="1" Background="#60FFFFFF" BorderBrush="#668C9AB3" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                                <TextBox x:Name="TxtJournal" Background="Transparent" BorderThickness="0"
+                                         Foreground="{StaticResource TextRow}" FontFamily="Consolas, pack://application:,,,/Fonts/#LINE Seed Sans TH" FontSize="12"
+                                         IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                            </Border>
+
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                <Button x:Name="BtnOpenAppDataLog" Content="เปิดโฟลเดอร์ข้อมูล" Style="{StaticResource GameCompactPill}" Margin="0,0,8,0" Click="BtnOpenBackups_Click"/>
+                                <Button x:Name="BtnClearLog" Content="ล้างบันทึก" Style="{StaticResource GameCompactPill}" Margin="0,0,8,0" Click="BtnClearLog_Click"/>
+                                <Button x:Name="BtnCopyLog" Content="คัดลอกบันทึก" Style="{StaticResource GamePrimaryPill}" Click="BtnCopyLog_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- SHARED PROGRESS STRIP (docked cleanly at bottom of glass sheet) -->
+                        <StackPanel Grid.Row="1" x:Name="ProgressPanel" Visibility="Collapsed" Margin="6,10,6,0">
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock x:Name="TxtProgressLabel" Text="" FontSize="11.5" Foreground="{StaticResource TextSub}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="TxtProgressPct" Text="" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource PillText}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar x:Name="PrgBar" Height="5" Minimum="0" Maximum="100" Value="0"
+                                         Background="#488C9AB3" Foreground="#36507A" BorderThickness="0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- BOTTOM TRANSLUCENT PILL BAR (4 Tabs) -->
+                <Border Grid.Row="2" Background="#74DFE3E9" BorderBrush="#94FFFFFF" BorderThickness="1"
+                        CornerRadius="19" Height="38" Margin="8,0,8,0">
+                    <Grid>
+                        <Ellipse Width="5" Height="5" Fill="#94FFFFFF" HorizontalAlignment="Left" Margin="14,0,0,0"/>
+                        <Ellipse Width="5" Height="5" Fill="#94FFFFFF" HorizontalAlignment="Right" Margin="0,0,14,0"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Button x:Name="TabBtnPatch" Content="แพตช์" Style="{StaticResource BottomNavTab}"
+                                    Background="#343840" Foreground="#F6F7F9" Margin="0,0,8,0" Click="TabBtnPatch_Click"/>
+                            <Button x:Name="TabBtnMods" Content="ม็อดเสริม" Style="{StaticResource BottomNavTab}"
+                                    Margin="0,0,8,0" Click="TabBtnMods_Click"/>
+                            <Button x:Name="TabBtnPaths" Content="ตำแหน่งไฟล์" Style="{StaticResource BottomNavTab}"
+                                    Margin="0,0,8,0" Click="TabBtnPaths_Click"/>
+                            <Button x:Name="TabBtnLog" Content="บันทึก" Style="{StaticResource BottomNavTab}"
+                                    Click="TabBtnLog_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- CUSTOM FROSTED GLASS MODAL DIALOG (Replaces Win32 MessageBox) -->
+            <Grid x:Name="ModalOverlay" Visibility="Collapsed" Background="#6E1E2736">
+                <Border Background="#F2F4F7FB" BorderBrush="#CCFFFFFF" BorderThickness="1.2"
+                        CornerRadius="14" MinWidth="360" MaxWidth="460"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Padding="0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#141C2B" BlurRadius="28" ShadowDepth="8" Opacity="0.32"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Modal Header -->
+                        <Border Grid.Row="0" Background="{StaticResource HeaderBarBg}" CornerRadius="13,13,0,0" Padding="18,12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="ModalIconDot" Width="10" Height="10" Fill="#4E95E6" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ModalTitle" Text="แจ้งเตือน" FontSize="14" FontWeight="Bold" Foreground="#F6F8FB" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Modal Message Body -->
+                        <ScrollViewer Grid.Row="1" MaxHeight="240" VerticalScrollBarVisibility="Auto" Margin="20,18,20,16">
+                            <TextBlock x:Name="ModalMessage" Text="" FontSize="13" Foreground="{StaticResource TextRow}"
+                                       TextWrapping="Wrap" LineHeight="21"/>
+                        </ScrollViewer>
+
+                        <!-- Modal Action Buttons -->
+                        <Border Grid.Row="2" Background="#40DCE3EE" CornerRadius="0,0,13,13" Padding="18,12">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="BtnModalCancel" Content="ยกเลิก" Style="{StaticResource GameActionPill}"
+                                        MinWidth="96" Margin="0,0,10,0" Visibility="Collapsed" Click="BtnModalCancel_Click"/>
+                                <Button x:Name="BtnModalOk" Content="ตกลง" Style="{StaticResource GamePrimaryPill}"
+                                        MinWidth="104" Click="BtnModalOk_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

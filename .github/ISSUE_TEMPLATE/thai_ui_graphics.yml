@@ -1,0 +1,74 @@
+name: Thai UI Graphics Contribution
+description: "Submit Thai PNG textures for in-game UI graphics (titles, banners, buttons, badges)"
+title: "[Thai UI Graphics] "
+labels: ["thai-ui-graphics", "contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping localize the in-game UI graphics into Thai.
+        - **Asset list, original text and exact sizes**: [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md)
+        - Take the original images from your own game installation. Thai wording must come from the new translation or be your own translation of the Japanese text, not from the withdrawn Thai patch.
+
+        ขอบคุณที่ช่วยทำรูป UI ภาษาไทยครับ ดูรายการรูป ข้อความต้นฉบับ และขนาดภาพได้ที่ [docs/THAI_UI_GRAPHICS.md](https://github.com/CXZP/azur-promilia-thai-patch/blob/main/docs/THAI_UI_GRAPHICS.md) ใช้ภาพต้นฉบับจากเกมในเครื่องของคุณเอง และใช้คำไทยจากคำแปลชุดใหม่หรือที่คุณแปลเองจากต้นฉบับญี่ปุ่น ห้ามใช้คำจากแพตช์ไทยชุดที่ถอนออกไป
+
+  - type: input
+    id: asset_ids
+    attributes:
+      label: Asset Number(s) or Filename(s)
+      description: "List the exact index number(s) or asset name(s) from docs/THAI_UI_GRAPHICS.md (e.g. [16] BattleSettle, [46] tex_dungeonentrust_chapter_logo_01)."
+      placeholder: "[16] BattleSettle, [46] tex_dungeonentrust_chapter_logo_01"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Graphic Category
+      options:
+        - System & Battle UI (SpriteAtlas)
+        - Main Quest Chapter Titles
+        - Event & Activity Banners
+        - Gacha / Observation Banners
+        - Shop / Reward / Misc Headers
+        - Multiple Categories (Batch)
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Artwork Files (PNG / ZIP)
+      description: "Drag and drop your PNG image(s) or a ZIP archive directly into this box, or paste a download link (Google Drive / GitHub / etc.)."
+      placeholder: "Attach PNG or ZIP files here..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Technical Checklist
+      description: "Please confirm the submitted artwork matches the game texture requirements."
+      options:
+        - label: "Exact same canvas dimensions (width × height in pixels) as the original JP/EN texture"
+          required: true
+        - label: "Saved as lossless PNG (RGBA with transparent background where applicable)"
+          required: true
+        - label: "The Thai wording is from the new translation or my own translation, not from the withdrawn Thai patch"
+          required: true
+        - label: "I made this artwork and allow it to be bundled in Azur Promilia Thai Patcher"
+          required: true
+
+  - type: input
+    id: credit
+    attributes:
+      label: Credit Name / Handle (Optional)
+      description: "How you would like to be credited in the README and release notes (e.g. GitHub username, Discord handle, or Anonymous)."
+      placeholder: "@yourname"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes (Optional)
+      description: "Font used, PSD/source link, or any wording/layout feedback."
+      placeholder: "Optional notes..."

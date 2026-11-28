@@ -1,11 +1,13 @@
 # Font licenses
 
-The withdrawn Thai language packs included glyph atlas additions derived from the official
-[LINE Seed Sans TH](https://seed.line.me/index_th.html) Game Bold font.
-This license notice is retained for previously distributed copies. The font is
-provided under the SIL Open Font License 1.1; original game font bundles were not distributed.
+The patcher's own interface uses [LINE Seed Sans TH](https://seed.line.me/index_th.html)
+(Regular and Bold), included as `AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf`.
 
-© LY Corporation
+No Thai game-font package is included in this repository. The Thai SDF fonts built for
+earlier releases (LINE Seed Sans TH and Noto Serif Thai) were part of the withdrawn
+payload and have been removed with it. Original game font bundles are not distributed.
+
+LINE Seed Sans TH © LY Corporation
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.cs text diff=csharp
+*.xaml text
+*.csproj text
+*.svg text
+*.md text
+
+# Binary files (stored directly; GitHub does not accept new LFS objects on public forks)
+*.bin binary
+*.ttf binary
+*.ico binary
+*.exe binary
+*.zip binary
