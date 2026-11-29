@@ -1,10 +1,10 @@
-# Azur Promilia English — v0.6.15
+# Azur Promilia English — v0.6.16
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.15/AzurPromiliaEnglish.exe)** from the [v0.6.15 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.15).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.16/AzurPromiliaEnglish.exe)** from the [v0.6.16 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.16).
 
 1. Install any client/executable update through the official launcher, then close the game and official launcher. The patcher can download supported in-game content updates.
 2. Open the patcher and select the folder containing `AzurPromiliaJP.exe`.
@@ -61,7 +61,15 @@ Send a completed or partial file as a ZIP through **[Translation submission on G
 
 English corrections, community translations, glossary changes, compatible new tables/IDs, supported interface locations, supported graphics and news articles can arrive as **data updates**, without downloading another executable. Each community language has independent releases. Updates are translated and prepared by maintainers; users apply them locally.
 
-**New in v0.6.15:**
+**New in v0.6.16:**
+
+- **NVIDIA frame generation:** RTX 40/50 now offer **XeFG 2× only**. Native NVIDIA DLSS FG choices were removed after failed in-game tests. The original **DLSS 4 + OptiScaler + XeFG 2×** setup remains available.
+- **Integrated Intel Arc detection:** fixes the requirements check for **130T, 140T, 130V and 140V**. The Intel preset remains experimental; this fixes GPU detection and does not establish in-game compatibility.
+- **Existing native-FG setups:** choose XeFG 2× and use **Install selected** to replace the old setup, or use **Remove upscaler setup** to restore it. RTX 50 and integrated Intel Arc gameplay still need confirmation.
+
+This is a PC executable update. English data, graphics, news and community language packs retain their existing releases.
+
+**Included from v0.6.15:**
 
 - **English terminology:** 2,010 translations normalized for Star Pole, Star Flash, Sigil, EX Intensity, Xiaoyu and Norfland. The class uses **Burst**, while prose keeps context-appropriate explosion wording. Seven additional spacing cases are fixed.
 - **Observation Details / Trial:** widens the actual button background and separates Trial so the controls no longer overlap in the reviewed layouts.
@@ -76,7 +84,7 @@ Validation: 359 Rust and 115 Python tests passed; 42 opt-in Rust tests were skip
 **Included from v0.6.14:**
 
 - **Upscaler Options:** a separate tab with install/remove controls, requirements checks, usage instructions and download progress. Selected components download once and remain cached. An installed setup uses DX11 through **Launch game**.
-- **RTX 40 uses XeFG 2× only:** native DLSS FG, including 2×, is blocked for RTX 40. RTX 50 retains its supported native FG choices. Broken DLSS Enabler 3×/4× choices are removed; existing installations remain removable. AMD stays on FSR 4 + XeFG 2×. DLSS 5 presets use **Runs: In game**.
+- **XeFG 2× frame generation:** current RTX 40/50 presets use XeFG 2× only. Native DLSS FG and broken DLSS Enabler 3×/4× choices are removed; existing installations remain removable. AMD stays on FSR 4 + XeFG 2×. DLSS 5 presets use **Runs: In game**.
 - **Disable Camera Smoothing:** a new optional mod for the reviewed overworld and photo cameras. It removes their acceleration/deceleration while preserving sensitivity and pitch settings; it also affects controllers. It does not provide raw mouse input or cover every scripted camera.
 - **Disable TAA reapplication:** detects changed saved AA settings or a different last-used profile and shows **Needs reapply**. Tick Disable TAA and select **Install selected** to refresh it.
 - **Gacha Details:** fixes the blank Details list introduced by the preview and adds English descriptions for five reviewed drop-rate sources. Changed source descriptions remain Japanese until reviewed.
@@ -244,12 +252,12 @@ Mod actions update only affected files, preserving English and other mods. **Rem
 
 **DO NOT USE UNLESS YOU KNOW WHAT THESE ARE.** This experimental tab is separate from English and Mods and shows the same red warning when opened.
 
-1. Select the matching GPU/preset and use **Check requirements**. AMD RX 6000/7000/9000 uses FSR 4 + XeFG 2×, including RX 6750 XT; dedicated Intel Arc A/B cards have XeSS + XeFG 2×. RX 6000 and Intel Arc presets are experimental and still need gameplay confirmation. **RTX 40 uses XeFG 2× only**. Native NVIDIA DLSS FG requires RTX 50. The DLSS 5 choices require Node.js 22.15 or newer and use **Runs: In game**.
+1. Select the matching GPU/preset and use **Check requirements**. AMD RX 6000/7000/9000 uses FSR 4 + XeFG 2×, including RX 6750 XT; dedicated Intel Arc A/B cards and integrated Arc 130T/140T/130V/140V have XeSS + XeFG 2×. RX 6000 and Intel Arc presets are experimental and still need gameplay confirmation. **RTX 40/50 use XeFG 2× only**; native NVIDIA DLSS FG is no longer offered. The original DLSS 4 + OptiScaler setup remains available. The DLSS 5 choices require Node.js 22.15 or newer and use **Runs: In game**.
 2. Close the game and official launcher, leave **Sign unsigned upscaler DLLs** checked, then select **Install selected**. Signing is enabled by default; unsigned loaders cannot be installed with it off. Windows may ask to trust a local code-signing certificate for this setup. Already trusted signed loaders keep their signatures. Only selected components download, with percentage, MB and progress shown. Verified cached downloads are reused.
 3. Use **Launch game** in the patcher. For FSR 4/DLSS 4/Intel XeSS, select **XeSS Quality** in the game and press **Insert** to check the active upscaler and FG. For DLSS 5, press **Home** and follow the Neural Rendering instructions. The tab includes a detailed guide.
 4. To repair or switch, close the game and select **Install selected**. Recognized setups are recovered and replaced automatically after the new components are verified. To uninstall, select **Remove upscaler setup**. This restores the previous setup and preserves English, mods and downloaded components. **Restore Japanese** and **Remove all mods** do not remove upscalers.
 
-If an older setup uses a removed Enabler mode or RTX 40 native DLSS FG, choose XeFG 2× and use **Install selected** to replace it.
+If an older setup uses a removed Enabler mode or native NVIDIA DLSS FG, choose XeFG 2× and use **Install selected** to replace it, or **Remove upscaler setup** to restore the previous files.
 
 Existing graphics files are checked against the installation record and verified component hashes. Missing owned files can be repaired, and recognized files without a record are backed up before replacement. An unrecognized DLL is preserved: the error names the file and explains how to remove its ReShade/Toolbox/mod before retrying. Keep the `.azur-graphics-setup` recovery folder and its backups.
 
