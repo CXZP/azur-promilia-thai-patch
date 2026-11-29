@@ -1,10 +1,12 @@
-# Azur Promilia English — v0.6.16
+# Azur Promilia English — v0.6.17
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.16/AzurPromiliaEnglish.exe)** from the [v0.6.16 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.16).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.17/AzurPromiliaEnglish.exe)** from the [v0.6.17 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.17).
+
+Version 0.6.17 corrects the message shown when content versions match without a full file scan. An English data update also fixes repeated dialogue endings and a visible formatting tag. The cause of duplicate game downloads is still being investigated.
 
 1. Install any client/executable update through the official launcher, then close the game and official launcher. The patcher can download supported in-game content updates.
 2. Open the patcher and select the folder containing `AzurPromiliaJP.exe`.
