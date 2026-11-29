@@ -1,10 +1,12 @@
-# Azur Promilia English — v0.6.17
+# Azur Promilia English — v0.6.20
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.17/AzurPromiliaEnglish.exe)** from the [v0.6.17 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.17).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.20/AzurPromiliaEnglish.exe)** from the [v0.6.20 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.20).
+
+Version 0.6.20 adds an optional **Mob Rendering Distance** mod with a +0 to +250 slider. The recommended increase brings the highest original ground distance to 100, and the selected total applies to both ground and flying monsters.
 
 Version 0.6.17 corrects the message shown when content versions match without a full file scan. An English data update also fixes repeated dialogue endings and a visible formatting tag. The cause of duplicate game downloads is still being investigated.
 
