@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1795901636349,
+  "sequence": 1795942291624,
   "state": "ready",
   "minimum_patcher": "0.6.15",
-  "latest_patcher": "0.6.15",
+  "latest_patcher": "0.6.16",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -31,7 +31,7 @@
     "unity-ui-layout-sizing-v1",
     "unity-ui-layout-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.15",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.16",
   "reason": "Required bundled-artwork coverage and restoration fixes; includes the combined terminology and button-layout update.",
   "data": {
     "version": "content-3273853-terminology-graphics-20261129",
