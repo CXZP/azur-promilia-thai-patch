@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sequence": 1795971373552,
+  "sequence": 1795971373553,
   "state": "ready",
   "minimum_patcher": "0.6.18",
   "latest_patcher": "0.6.18",
@@ -34,14 +34,14 @@
   "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.18",
   "reason": "Required support for the optional camera-smoothing mod and independent restoration.",
   "data": {
-    "version": "ui-dialogue-20261130",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-ui-dialogue-20261130/english-data.zip",
-    "size": 12624652,
-    "sha256": "945bd3d4289b662e977005d70a3eac537ea35f83f0bd4151075ab4c3fea130d2",
+    "version": "names-20261130",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-names-20261130/english-data.zip",
+    "size": 12624727,
+    "sha256": "e437c28ac3afe8b02c6b73b1c6a12cf03a3f9ac8316196ecb617e8b404b07e95",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12565954,
-        "sha256": "46e55b3705e6a04395a92ad15b5c7eab2b4107283e81c7bb263f421846bd7c04"
+        "size": 12566002,
+        "sha256": "76ded6a0b8da4110a34dc9d50ba0777ce2425eeaf42b15b415bb9bb5d924bbe4"
       },
       "mapping.json": {
         "size": 347575,
