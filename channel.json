@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1795961642958,
+  "sequence": 1795971373552,
   "state": "ready",
-  "minimum_patcher": "0.6.15",
-  "latest_patcher": "0.6.17",
+  "minimum_patcher": "0.6.18",
+  "latest_patcher": "0.6.18",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -31,21 +31,21 @@
     "unity-ui-layout-sizing-v1",
     "unity-ui-layout-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.17",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.18",
   "reason": "Required support for the optional camera-smoothing mod and independent restoration.",
   "data": {
-    "version": "dialogue-20261129",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-dialogue-20261129/english-data.zip",
-    "size": 12615059,
-    "sha256": "9cc3b5d1ac7b4b2cabd9274f2c7c21190b96ee7e31aa102277a534674a9d62a8",
+    "version": "ui-dialogue-20261130",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-ui-dialogue-20261130/english-data.zip",
+    "size": 12624652,
+    "sha256": "945bd3d4289b662e977005d70a3eac537ea35f83f0bd4151075ab4c3fea130d2",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12566214,
-        "sha256": "6f7bc3398a2cd976421e275db70267f9d93b247396b3a84bffd12fe091087d1b"
+        "size": 12565954,
+        "sha256": "46e55b3705e6a04395a92ad15b5c7eab2b4107283e81c7bb263f421846bd7c04"
       },
       "mapping.json": {
-        "size": 274101,
-        "sha256": "304733092eeb9f21ce3dd4a274a6ae5e17d489752db1e48c90927349501e5b25"
+        "size": 347575,
+        "sha256": "f0c1f11bbd3efac4ccf28adeda5c5780323ec784391654700e6f92eb0740f755"
       }
     },
     "news": {
