@@ -36,11 +36,11 @@
         "community-language-v1",
         "hosted-language-updates-v1"
       ],
-      "revision": 4,
-      "sha256": "dbd56dc86e5771cf9b36c757107982104b9a6aa9f9888ca934533dbc142247bd",
-      "size": 10008779,
-      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-id-20261129.1/id.language-pack.json.gz",
-      "version": "20261129.1"
+      "revision": 5,
+      "sha256": "497efff1e75dbacf362aa7c9c030e01c13c4fc503f7500829737f5e6a5a394e4",
+      "size": 10015009,
+      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-id-20261129.2/id.language-pack.json.gz",
+      "version": "20261129.2"
     },
     "pt-BR": {
       "minimum_engine": 1,
@@ -58,5 +58,5 @@
     }
   },
   "schema": 1,
-  "sequence": 1795946553491
+  "sequence": 1795946555806
 }
