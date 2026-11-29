@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1795971373554,
+  "sequence": 1795987599583,
   "state": "ready",
   "minimum_patcher": "0.6.19",
-  "latest_patcher": "0.6.19",
+  "latest_patcher": "0.6.20",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -32,7 +32,7 @@
     "unity-ui-layout-sizing-v1",
     "unity-ui-layout-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.19",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.20",
   "reason": "Required support for stacked Kibo duel type labels.",
   "data": {
     "version": "duel-types-20261130",
