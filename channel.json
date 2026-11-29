@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1795971373553,
+  "sequence": 1795971373554,
   "state": "ready",
-  "minimum_patcher": "0.6.18",
-  "latest_patcher": "0.6.18",
+  "minimum_patcher": "0.6.19",
+  "latest_patcher": "0.6.19",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -21,6 +21,7 @@
     "public-news-http-cache-v1",
     "reviewed-full-text-camera-v1",
     "source-context-sha256",
+    "unity-duel-tag-stacking-v1",
     "unity-graphics-bc3-v1",
     "unity-packed-csv-jp-v1",
     "unity-packed-static-ui-v1",
@@ -31,21 +32,21 @@
     "unity-ui-layout-sizing-v1",
     "unity-ui-layout-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.18",
-  "reason": "Required support for the optional camera-smoothing mod and independent restoration.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.19",
+  "reason": "Required support for stacked Kibo duel type labels.",
   "data": {
-    "version": "names-20261130",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-names-20261130/english-data.zip",
-    "size": 12624727,
-    "sha256": "e437c28ac3afe8b02c6b73b1c6a12cf03a3f9ac8316196ecb617e8b404b07e95",
+    "version": "duel-types-20261130",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-duel-types-20261130/english-data.zip",
+    "size": 12641394,
+    "sha256": "095ee822e4eb1a0318a5e8820c171e88847c34e96414508e53460018fdbd907f",
     "files": {
       "english.catalog.json.gz": {
         "size": 12566002,
         "sha256": "76ded6a0b8da4110a34dc9d50ba0777ce2425eeaf42b15b415bb9bb5d924bbe4"
       },
       "mapping.json": {
-        "size": 347575,
-        "sha256": "f0c1f11bbd3efac4ccf28adeda5c5780323ec784391654700e6f92eb0740f755"
+        "size": 481375,
+        "sha256": "e1d41a6a84afb17e4aa726a542488e45ed3d7ef367f21f4dde3c8b10a0ba32af"
       }
     },
     "news": {
