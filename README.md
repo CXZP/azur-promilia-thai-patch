@@ -1,10 +1,12 @@
-# Azur Promilia English — v0.6.21
+# Azur Promilia English — v0.6.23
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.21/AzurPromiliaEnglish.exe)** from the [v0.6.21 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.21).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.23/AzurPromiliaEnglish.exe)** from the [v0.6.23 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.23).
+
+Version 0.6.23 adds German, Thai and Korean, integrates French and Indonesian updates, and supports the larger language packs. It keeps the performance and English fixes from 0.6.22.
 
 Version 0.6.21 fixes the reproduced extra-download and repeat-scan loop after game updates, improves patcher responsiveness and black-window compatibility, corrects mod disabling/status, and adds approved English corrections and layout fixes. The new **Skill triggered shake and blur** option is in Mods.
 
@@ -14,56 +16,73 @@ Version 0.6.17 corrects the message shown when content versions match without a 
 
 1. Install any client/executable update through the official launcher, then close the game and official launcher. The patcher can download supported in-game content updates.
 2. Open the patcher and select the folder containing `AzurPromiliaJP.exe`.
-3. For English, select **Apply English**. For another language, choose **Settings → Game language → Français / Bahasa Indonesia / Español / Português (Brasil)**, wait for its download, then select **Apply translation**.
+3. For English, select **Apply English**. For another language, choose **Settings → Game language**, wait for its download, then select **Apply translation**.
 4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.21, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.23, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-feedback-20261202) contains **72,190 supported game/interface translations**, **89 approved English graphics** and the existing **25 news article bodies**. This update includes **821 reviewed text corrections**, one clue-formatting correction, and improved English layouts. Use **patcher 0.6.21 or newer**. The executable includes this English data for first use; subsequent data updates arrive through the patcher. The current live-game test applied **71,981 matching strings**, leaving **232 new or changed strings in Japanese**. Catalog coverage describes the supported source set, not a promise that every current-game line is translated. News is unchanged; unsupported image lettering and unmatched source text remain untranslated.
+The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-patcher-0.6.23-20261202) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves the reviewed text and layout fixes, the 232 added or updated game strings, and the Charlulu corrections. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
 
 ## Game languages
 
-Indonesian contributor: **rukathebest (Discord)**.
+English and seven community languages use the same patcher. Select **Settings → Game language**, wait for the download, then **Apply translation**. Use **0.6.23 or newer** for the new French, Indonesian, German, Thai and Korean packs. No separate language-specific patcher is needed.
+
+Indonesian contributors: **rukathebest (Discord)** and **[iotagumi-bit](https://github.com/iotagumi-bit)** ([#27](https://github.com/Lani27/azur-promilia-english-patch/issues/27)).
 French contributors: **tonax. (Discord) / [TonySanchezD](https://github.com/TonySanchezD) (GitHub)** and **[pedrokarim](https://github.com/pedrokarim) (GitHub)**.
 Brazilian Portuguese contributor: **reinhardwq**.
-Spanish contributor: **[KarloZ7715](https://github.com/KarloZ7715) (GitHub)**.
+Spanish contributor: **[KarloZ7715](https://github.com/KarloZ7715)**.
+New independent Thai translation: **[CXZP](https://github.com/CXZP)** ([#28](https://github.com/Lani27/azur-promilia-english-patch/issues/28)).
+German translation: **[Y4mikuro](https://github.com/Y4mikuro)** and their assisting friend ([#4](https://github.com/Lani27/azur-promilia-english-patch/issues/4)).
+Korean translation: **[jinhhyoun-ctrl](https://github.com/jinhhyoun-ctrl)** ([#20](https://github.com/Lani27/azur-promilia-english-patch/issues/20)).
 
-English, Français, Bahasa Indonesia, Español and Português (Brasil) use the same patcher. Version 0.6.0 and newer download the selected community language from this repository; later translation revisions arrive through the normal update and pre-launch checks. No separate language-specific patcher or manual JSON installation is needed.
-
-Community pack coverage against the **content-3273853-20261128** English catalog (72,190 entries):
+Exact-match coverage against the current **72,213-entry English catalog**:
 
 | Language | Translated | English fallback |
 | --- | ---: | ---: |
-| Bahasa Indonesia | 69,512 | 2,678 |
-| Français | 72,190 | 0 |
-| Español | 72,190 | 0 |
-| Português (Brasil) | 70,013 | 2,177 |
+| Français | 68,790 | 3,423 |
+| Bahasa Indonesia | 69,184 | 3,029 |
+| Deutsch | 65,553 | 6,660 |
+| ไทย | 68,174 | 4,039 |
+| 한국어 | 65,835 | 6,378 |
+| Español | 68,440 | 3,773 |
+| Português (Brasil) | 66,451 | 5,762 |
 
-The table above counts exact matches against the named `content-3273853-20261128` baseline. The contributor kits still use that 72,190-entry English base and have not been regenerated for the later spacing and UI updates. Community entries with changed references use matching English until each language is updated.
+Missing, conflicting and changed-reference entries use matching English; their previous wording remains available in the contributor review files. Spanish and Brazilian Portuguese keep their existing published packs; the table shows their matches against the updated English reference.
 
-The latest Brazilian Portuguese update from reinhardwq adds 941 translated entries and corrects 6,829 existing targets. Formatting was corrected in 442 entries; 2,177 entries without supplied translations continue to use English.
+**Visual checks pending:** Thai shaping, combining marks, wrapping and legacy interface text, and Korean legacy interface text still need in-game confirmation. The new Thai pack is an independent clean-room contribution from CXZP; the previously withdrawn submission remains withdrawn ([#8](https://github.com/Lani27/azur-promilia-english-patch/issues/8#issuecomment-7229327535)).
 
-French [#13](https://github.com/Lani27/azur-promilia-english-patch/issues/13) completes 2,388 pending entries. Spanish [#15](https://github.com/Lani27/azur-promilia-english-patch/issues/15) completes 2,678 pending entries and corrects 55 existing targets. Both now cover all 72,190 entries in the current kit. These Windows updates require patcher **v0.6.11 or newer**. Missing or outdated community translations fall back to matching English. Changed Japanese source text stays Japanese until matching English is available; catalog coverage is not a guarantee of current-game coverage.
+News remains English. Community text uses its own compatible font and layout support; English-specific wording and artwork are not translated by selecting a community language.
 
-The same French, Spanish and Brazilian Portuguese submissions are available as [Android data updates](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/android-data-3273851-20261128.2). Use Android patcher **0.4.1 or newer**, select the language and tap **Apply**. Android coverage depends on exact matches with its own game resources.
+Downloads verify size, SHA-256 and language identity. A previously verified compatible pack remains usable offline. Downloading does not install the language until **Apply translation** or an accepted pre-launch update. Select English and apply to switch back, or use **Restore Japanese** for exact originals.
 
-**Thai translation withdrawn:** The Thai packs, contributor files and update-channel entry have been removed following the redistribution report and submitter's acknowledgement in [issue #8](https://github.com/Lani27/azur-promilia-english-patch/issues/8#issuecomment-7229327535). Older patcher builds may still list Thai or retain previously downloaded copies. If Thai is installed, select English or another supported language and apply, or use **Restore Japanese**.
+**Import language pack** is available for local testing and pauses online updates for that language. **Use online language updates** resumes hosted releases.
 
-News stays English; English-specific graphics and layout overrides are excluded from community-language text.
-
-Downloads verify size, SHA-256 and language identity. A previously verified compatible pack remains usable offline. Downloading never changes game files until **Apply translation** or an accepted pre-launch update. Select English and apply to switch back, or use **Restore Japanese** for exact originals.
-
-**Import language pack** is available for local testing and pauses online updates for that language. **Use online language updates** resumes the hosted releases.
+These are Windows updates. Existing [Android data releases](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/android-data-3273851-20261128.2) remain separate and use their own game references.
 
 ## Contribute translations
 
-Download the **[translation kits and editable Japanese → English → target JSON files](CONTRIBUTING.md)** for a new language, Indonesian, French, Spanish or Brazilian Portuguese. **English is the maintained base**, updated by the maintainer; contributors translate or correct the target fields. Keep Japanese, English, context and entry IDs unchanged.
+Download the **[eight refreshed kits and editable Japanese → English → target JSON files](CONTRIBUTING.md)**: seven prefilled community languages and one blank kit. Each contains **72,213 entries** from the current English catalog. Keep Japanese, English, context and entry IDs unchanged; edit target text only.
 
-The refreshed **[72,190-entry contributor kits](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/translator-files-20261128.7)** use the published `content-3273853-20261128` English base. Existing translations carry over where references match. Every language ZIP includes `REVIEW.html` and `review.json`, highlighting new or changed entries and preserving previous wording for review.
+The [20261202.5 contributor release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/translator-files-20261202.5) includes review reports that preserve previous and conflicting wording. Missing files in an older kit do not need to be recreated manually; use the current complete kit.
 
-Send a completed or partial file as a ZIP through **[Translation submission on GitHub](https://github.com/Lani27/azur-promilia-english-patch/issues/new?template=translation.yml)**. Small corrections can be submitted directly in the form. Include your language and kit version so changes can be merged without overwriting other work. Submissions are reviewed before a patcher language update is published.
+Submit a complete or partial ZIP through **[Translation submission](https://github.com/Lani27/azur-promilia-english-patch/issues/new?template=translation.yml)**, including the language and kit version. Submissions are reviewed before publication.
 
 ## Updates
+
+**New in v0.6.23:**
+
+- Added German, a new independent Thai translation from CXZP, and Korean.
+- Integrated both French updates and the Indonesian update.
+- Fixed loading larger language packs, including the Thai and Korean font support.
+- Refreshed all eight contributor kits against the current 72,213-entry English catalog, with contributor credits and previous wording retained for review.
+- Preserved the faster file checks, full-English exploration reward and dialogue layouts, scrolling quest titles, Charlulu corrections, 89 English graphics and 32 news articles from the current release.
+
+Missing, conflicting or outdated community translations use matching English. **Thai shaping, combining marks and wrapping, and Korean legacy interface text still need in-game visual checks.** These checks are separate from automated installation and restoration tests.
+
+**Included from v0.6.22:**
+
+- Faster repeated integrity checks, fewer duplicate file reads, and progress during final verification. Warm-cache tests measured the final unchanged-file check at 0.51 seconds instead of 2.40 seconds; complete update times vary.
+- Full-English exploration reward and dialogue-choice layouts, scrolling quest titles with a › indicator, and Charlulu naming corrections. In-game confirmation of the newest layout changes remains pending.
 
 **New in v0.6.21:**
 
@@ -311,3 +330,4 @@ The patcher verifies the Japanese client's identity before checking compatibilit
 This repository contains player instructions, contribution instructions, the translation submission form, the update channel, the community-language index and the font license. Player releases contain the executable, checksums, English/mapping/news data and prepared community-language packs. Separate contributor releases contain editable Japanese/English/target JSON files, review reports and instructions. No complete game archives, maintainer source, API tools, credentials or translation memory are published. Original game files and recovery records stay on each user's computer.
 
 Downloads use this repository's HTTPS channel and release assets with SHA-256 and size verification. The channel is not separately signed; the publishing GitHub account is the update trust boundary. Version 0.6.10 also checks the live public JP game-content service without an account login. Official manifest MD5 and archive size/CRC checks must pass before downloaded content is activated.
+
