@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sequence": 1796216959910,
+  "sequence": 1796220712580,
   "state": "ready",
   "minimum_patcher": "0.6.21",
   "latest_patcher": "0.6.21",
@@ -34,20 +34,20 @@
     "unity-ui-text-flow-v1"
   ],
   "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.21",
-  "reason": "Required fixes for repeated game downloads, mod status, and the updated English layouts.",
+  "reason": "English translations for the updated Japanese game build 3330236.",
   "data": {
-    "version": "news-20261202",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-news-20261202/english-data.zip",
-    "size": 12663891,
-    "sha256": "c124cf0575b227a6221bce741bb60dc2489e4a14bdf4bb2ebed15bedcb9407d3",
+    "version": "game-update-3330236-20261202",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-game-update-3330236-20261202/english-data.zip",
+    "size": 12665909,
+    "sha256": "cd9a80088bdfc8be4084423d515667d84cf63cc625c08c1d6d9fde166341b5d9",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12566478,
-        "sha256": "658e5b3b0686e7a8a9cc5438f43443e2fd6cd45fb5d3d90daee6a51321ca79a2"
+        "size": 12569718,
+        "sha256": "11bde561ec67b7f9a10be9fe79f5fe9d179264d2dee02a74a68385c1223f8415"
       },
       "mapping.json": {
         "size": 577849,
-        "sha256": "069b1ef79c6081b7b7ff56917bb70e1b09c2edd78f4094d311301f5b80bcbb00"
+        "sha256": "21dd90645ffbbf54d4772b724f5a7e9b8d9a0597e8265ca17686db378f429d2f"
       }
     },
     "news": {
