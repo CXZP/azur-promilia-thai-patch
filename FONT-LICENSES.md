@@ -1,5 +1,16 @@
 # Font licenses
 
+The new clean-room Thai pack uses glyph artwork generated with **MiSans Thai
+Medium and Semibold by Xiaomi**, plus **Noto Serif Thai Bold**. MiSans attribution
+and its [official license](https://hyperos.mi.com/font/en/download/) accompany
+the prepared pack. Noto Serif Thai is copyright 2022 The Noto Project Authors;
+its complete SIL Open Font License 1.1 is embedded in the pack.
+
+The Korean pack uses glyph artwork generated with **Noto Sans CJK KR Medium**.
+Copyright © 2014-2021 Adobe (http://www.adobe.com/).
+Its complete [SIL Open Font License](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE)
+is embedded in the pack. Neither pack distributes original game font bundles.
+
 The withdrawn Thai language packs included glyph atlas additions derived from the official
 [LINE Seed Sans TH](https://seed.line.me/index_th.html) Game Bold font.
 This license notice is retained for previously distributed copies. The font is
