@@ -16,17 +16,18 @@
     },
     "fr": {
       "minimum_engine": 1,
-      "minimum_patcher": "0.6.18",
+      "minimum_patcher": "0.6.23",
       "name": "Français",
       "required_capabilities": [
         "community-language-v1",
+        "community-text-growth-v1",
         "hosted-language-updates-v1"
       ],
-      "revision": 9,
-      "sha256": "53d2d12a735947c738d6d7c9b1d77f861e3aeabd255d562b52f6e3a2ab81c0da",
-      "size": 11681141,
-      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-fr-20261130-ui.1/fr.language-pack.json.gz",
-      "version": "20261130-ui.1"
+      "revision": 10,
+      "sha256": "c77ad47abd28571198a291dec282ce3910c53626e014e0d03bbd26de7897959a",
+      "size": 10988789,
+      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-fr-20261202-v0.6.23/fr.language-pack.json.gz",
+      "version": "20261202-v0.6.23"
     },
     "id": {
       "minimum_engine": 1,
@@ -58,5 +59,5 @@
     }
   },
   "schema": 1,
-  "sequence": 1795971474361
+  "sequence": 1796226149110
 }
