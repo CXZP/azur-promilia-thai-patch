@@ -1,5 +1,20 @@
 {
   "languages": {
+    "de": {
+      "minimum_engine": 1,
+      "minimum_patcher": "0.6.23",
+      "name": "Deutsch",
+      "required_capabilities": [
+        "community-language-v1",
+        "community-text-growth-v1",
+        "hosted-language-updates-v1"
+      ],
+      "revision": 1,
+      "sha256": "0bbb4cece4d25ef20ad13a3635280be91f62949fe9dd9ef88efeec8ab0289d77",
+      "size": 10438740,
+      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-de-20261202-v0.6.23/de.language-pack.json.gz",
+      "version": "20261202-v0.6.23"
+    },
     "es": {
       "minimum_engine": 1,
       "minimum_patcher": "0.6.18",
@@ -60,5 +75,5 @@
     }
   },
   "schema": 1,
-  "sequence": 1796226154728
+  "sequence": 1796226159925
 }
