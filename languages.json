@@ -59,6 +59,22 @@
       "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-id-20261202-v0.6.23/id.language-pack.json.gz",
       "version": "20261202-v0.6.23"
     },
+    "ko": {
+      "minimum_engine": 1,
+      "minimum_patcher": "0.6.23",
+      "name": "한국어",
+      "required_capabilities": [
+        "community-korean-sdf-v1",
+        "community-language-v1",
+        "community-text-growth-v1",
+        "hosted-language-updates-v1"
+      ],
+      "revision": 1,
+      "sha256": "977d9d834780504b621668ea7233142af3a4107d0be8533fc8d08ca4e1c8bb76",
+      "size": 20726802,
+      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-ko-20261202-v0.6.23/ko.language-pack.json.gz",
+      "version": "20261202-v0.6.23"
+    },
     "pt-BR": {
       "minimum_engine": 1,
       "minimum_patcher": "0.6.18",
@@ -91,5 +107,5 @@
     }
   },
   "schema": 1,
-  "sequence": 1796226166331
+  "sequence": 1796226176733
 }
