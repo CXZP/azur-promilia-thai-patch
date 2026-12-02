@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609581,
+  "sequence": 1796224609582,
   "state": "ready",
   "minimum_patcher": "0.6.22",
-  "latest_patcher": "0.6.22",
+  "latest_patcher": "0.6.23",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -33,13 +33,13 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.22",
-  "reason": "Quest title scrolling, full-English layout fixes and Charlulu corrections; use patcher 0.6.22.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.23",
+  "reason": "Patcher 0.6.23 supports the updated French and Indonesian packs and new German, Thai and Korean packs.",
   "data": {
-    "version": "patcher-0.6.22-20261202",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.22-20261202/english-data.zip",
+    "version": "patcher-0.6.23-20261202",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.23-20261202/english-data.zip",
     "size": 12667148,
-    "sha256": "3c99e4bbb010024bb0c6fde931f19cbb3ef3f557a92ca6011a43aba56550bf9e",
+    "sha256": "ad8ed6172684b5b9cf2425d7c1d3f42f5c74efdec3bc8c2f7daa31cb4b119043",
     "files": {
       "english.catalog.json.gz": {
         "size": 12569694,
