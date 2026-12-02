@@ -72,8 +72,24 @@
       "size": 11031097,
       "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-pt-BR-20261130-ui.1/pt-BR.language-pack.json.gz",
       "version": "20261130-ui.1"
+    },
+    "th": {
+      "minimum_engine": 1,
+      "minimum_patcher": "0.6.23",
+      "name": "ไทย",
+      "required_capabilities": [
+        "community-language-v1",
+        "community-text-growth-v1",
+        "community-thai-sdf-v1",
+        "hosted-language-updates-v1"
+      ],
+      "revision": 1,
+      "sha256": "49086b2799df50b5f3bd2d9965243f134859252e2274ae70f6f9573f02d89e84",
+      "size": 11801630,
+      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-th-20261202-v0.6.23/th.language-pack.json.gz",
+      "version": "20261202-v0.6.23"
     }
   },
   "schema": 1,
-  "sequence": 1796226159925
+  "sequence": 1796226166331
 }
