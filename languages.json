@@ -31,17 +31,18 @@
     },
     "id": {
       "minimum_engine": 1,
-      "minimum_patcher": "0.6.18",
+      "minimum_patcher": "0.6.23",
       "name": "Bahasa Indonesia",
       "required_capabilities": [
         "community-language-v1",
+        "community-text-growth-v1",
         "hosted-language-updates-v1"
       ],
-      "revision": 8,
-      "sha256": "08035cdc77d668d3e5a3354268db1b445543c462f1b6d854ef0ba4445fba57d5",
-      "size": 10179688,
-      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-id-20261130-ui.1/id.language-pack.json.gz",
-      "version": "20261130-ui.1"
+      "revision": 9,
+      "sha256": "a553f1aaffb1c7a52421674a7c9e5c595626efbe527a57c535d9a700df106b8d",
+      "size": 10771629,
+      "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/language-id-20261202-v0.6.23/id.language-pack.json.gz",
+      "version": "20261202-v0.6.23"
     },
     "pt-BR": {
       "minimum_engine": 1,
@@ -59,5 +60,5 @@
     }
   },
   "schema": 1,
-  "sequence": 1796226149110
+  "sequence": 1796226154728
 }
