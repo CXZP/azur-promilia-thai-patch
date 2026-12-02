@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796220712580,
+  "sequence": 1796224609581,
   "state": "ready",
-  "minimum_patcher": "0.6.21",
-  "latest_patcher": "0.6.21",
+  "minimum_patcher": "0.6.22",
+  "latest_patcher": "0.6.22",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -33,21 +33,21 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.21",
-  "reason": "English translations for the updated Japanese game build 3330236.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.22",
+  "reason": "Quest title scrolling, full-English layout fixes and Charlulu corrections; use patcher 0.6.22.",
   "data": {
-    "version": "game-update-3330236-20261202",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-game-update-3330236-20261202/english-data.zip",
-    "size": 12665909,
-    "sha256": "cd9a80088bdfc8be4084423d515667d84cf63cc625c08c1d6d9fde166341b5d9",
+    "version": "patcher-0.6.22-20261202",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.22-20261202/english-data.zip",
+    "size": 12667148,
+    "sha256": "3c99e4bbb010024bb0c6fde931f19cbb3ef3f557a92ca6011a43aba56550bf9e",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12569718,
-        "sha256": "11bde561ec67b7f9a10be9fe79f5fe9d179264d2dee02a74a68385c1223f8415"
+        "size": 12569694,
+        "sha256": "147816e976994a64813323de29d629ea4d56b90a06d9e79923ca1effc1250a3b"
       },
       "mapping.json": {
-        "size": 577849,
-        "sha256": "21dd90645ffbbf54d4772b724f5a7e9b8d9a0597e8265ca17686db378f429d2f"
+        "size": 586419,
+        "sha256": "a5c9a98b310fb0df72c3d781b12b8c413b1fe92ee1939676afbd5aa31124751a"
       }
     },
     "news": {
