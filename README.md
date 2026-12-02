@@ -1,23 +1,25 @@
-# Azur Promilia English — v0.6.20
+# Azur Promilia English — v0.6.21
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.20/AzurPromiliaEnglish.exe)** from the [v0.6.20 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.20).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.21/AzurPromiliaEnglish.exe)** from the [v0.6.21 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.21).
 
-Version 0.6.20 adds an optional **Mob Rendering Distance** mod with a +0 to +250 slider. The recommended increase brings the highest original ground distance to 100, and the selected total applies to both ground and flying monsters.
+Version 0.6.21 fixes the reproduced extra-download and repeat-scan loop after game updates, improves patcher responsiveness and black-window compatibility, corrects mod disabling/status, and adds approved English corrections and layout fixes. The new **Skill triggered shake and blur** option is in Mods.
 
-Version 0.6.17 corrects the message shown when content versions match without a full file scan. An English data update also fixes repeated dialogue endings and a visible formatting tag. The cause of duplicate game downloads is still being investigated.
+Version 0.6.20 added an optional **Mob Rendering Distance** mod with a +0 to +250 slider. The recommended increase brings the highest original ground distance to 100, and the selected total applies to both ground and flying monsters.
+
+Version 0.6.17 corrects the message shown when content versions match without a full file scan. An English data update also fixes repeated dialogue endings and a visible formatting tag.
 
 1. Install any client/executable update through the official launcher, then close the game and official launcher. The patcher can download supported in-game content updates.
 2. Open the patcher and select the folder containing `AzurPromiliaJP.exe`.
 3. For English, select **Apply English**. For another language, choose **Settings → Game language → Français / Bahasa Indonesia / Español / Português (Brasil)**, wait for its download, then select **Apply translation**.
 4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.15, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.21, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-content-3273853-terminology-graphics-20261129) contains **72,190 supported game/interface translations**, **89 approved English graphics** and **25 news article bodies** for game content **3273853**. This update normalizes **2,010 translations**, fixes seven spacing cases, and corrects the Observation Details button background and its spacing from Trial. All 72,190 supported strings validate and match the verified source, with zero missing translations in that set. Use **patcher 0.6.15 or newer** for this data and the bundled-artwork coverage/restoration fixes. The catalog, graphics and news download separately from the executable. News is unchanged in this release; loading tooltips have been confirmed in English in-game, while news list/header titles remain Japanese. Unsupported image lettering and new or changed source strings remain untranslated until matching English is available. Not every scene or text layout has been tested.
+The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-feedback-20261202) contains **72,190 supported game/interface translations**, **89 approved English graphics** and the existing **25 news article bodies**. This update includes **821 reviewed text corrections**, one clue-formatting correction, and improved English layouts. Use **patcher 0.6.21 or newer**. The executable includes this English data for first use; subsequent data updates arrive through the patcher. The current live-game test applied **71,981 matching strings**, leaving **232 new or changed strings in Japanese**. Catalog coverage describes the supported source set, not a promise that every current-game line is translated. News is unchanged; unsupported image lettering and unmatched source text remain untranslated.
 
 ## Game languages
 
@@ -62,6 +64,18 @@ The refreshed **[72,190-entry contributor kits](https://github.com/Lani27/azur-p
 Send a completed or partial file as a ZIP through **[Translation submission on GitHub](https://github.com/Lani27/azur-promilia-english-patch/issues/new?template=translation.yml)**. Small corrections can be submitted directly in the form. Include your language and kit version so changes can be merged without overwriting other work. Submissions are reviewed before a patcher language update is published.
 
 ## Updates
+
+**New in v0.6.21:**
+
+- Fixed the reproduced 313.71 MB extra download after a patcher-managed update. First launch and relaunch after restarting the patcher passed without another download or full scan.
+- Reduced repeated file checks and disk reading; improved window dragging and input responsiveness.
+- Added DirectX 12 window rendering with hardware preference and software fallback for black-window compatibility. If needed, close the patcher and run `AzurPromiliaEnglish.exe --software-rendering`.
+- Improved English artwork/font installation for normal official-launcher Start, and reduced repeated artwork checks. Full Repair can still replace patched files.
+- Added **Skill triggered shake and blur**; fixed async shader disabling, legacy disabled settings, mod status, TAA removal, and mod-removal recovery.
+- Added 821 reviewed English corrections plus clue formatting, with improved dialogue choices, tooltips, chapter/Kibo Archive labels, skill/mutation descriptions, accessories, and event layouts.
+- Added the TAA and async shader warnings shown below. Full file verification can still take time.
+
+Update the patcher, close the game and official launcher, then select **Apply English / Apply translation**. Community language packs retain their existing releases and use matching English where needed. [Full changes and download](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.21).
 
 English corrections, community translations, glossary changes, compatible new tables/IDs, supported interface locations, supported graphics and news articles can arrive as **data updates**, without downloading another executable. Each community language has independent releases. Updates are translated and prepared by maintainers; users apply them locally.
 
@@ -235,18 +249,19 @@ New binary formats or unsupported decoder changes may require another executable
 
 Open the **Mods** tab, tick the features you want to change, then choose **Install selected** or **Uninstall selected** at the bottom. Checkboxes select the action's targets; installed status is shown separately. Selected changes run together while preserving translated text and unselected mods. Mods can be used before or after applying English and start off by default.
 
-The **motion-sickness mods** group contains three independent options:
+The **motion-sickness mods** group contains four independent options:
 
 - **Disable Motion Blur:** disables the shared camera-motion-blur volume; separate combat blur can remain.
 - **Disable Radial Blur:** disables radial and scan blur in the supported effect/story volumes; separate or runtime-controlled blur may remain.
 - **Disable Shared Camera Shake:** disables the shared shake profile; other camera-shake effects may remain.
+- **Skill triggered shake and blur:** experimental suppression of skill-triggered camera shake, radial blur and the brief double-image effect. Confirmed on all characters available to the tester; untested characters are not claimed. Users of the separate Combat Comfort trial must restore it with its own restore tool before normal patcher operations, then enable this integrated option.
 
 The other mods remain separate:
 
 - **English Graphic Replacement:** 89 English UI graphics, including the five achievement-book titles and five additional larger replacements. Uninstall restores the original graphics.
-- **Disable TAA:** changes the last-used anti-aliasing profile, leaving DLSS/FSR/XeSS and FPS settings alone.
+- **Disable TAA:** changes the last-used anti-aliasing profile, leaving DLSS/FSR/XeSS and FPS settings alone. Removing it restores the saved setting; if that was also disabled, it enables TAA. **Will break shadows in cutscenes and menus.**
 - **Disable Camera Smoothing:** removes acceleration/deceleration from reviewed overworld and photo cameras. Sensitivity and pitch stay unchanged; controllers are affected too. It is optional and can be uninstalled independently.
-- **Async shaders (DX11):** experimental; uninstall if graphical errors appear.
+- **Async shaders (DX11):** experimental. **Disable async shaders** explicitly turns it off; **Restore original** is separate and may restore an enabled setting. Status reads the actual setting, and older tracked disabled choices are corrected automatically. **May introduce stuttering or loading screen freeze/ crash.**
 - **No zoomed-in character fade:** disables angle and distance fading/hiding in overworld and photo cameras. Special runtime-controlled fades may remain.
 - **Hide HUD UID:** hides the HUD identifier through opacity while preserving ping and signal bars. Apply English also repairs the previous method, including when the option is now off. This does not cover identifiers separately stamped into exported photos.
 
@@ -289,7 +304,7 @@ Use **Settings → Change folder** to move the patcher's downloads, recovery fil
 
 If an error occurs, use **Copy log** or **Open log** and send the sanitized patcher log through **[Get help on Discord](https://discord.gg/yyds)**. Errors include a specific next step. Share the patcher's log, rather than the game's account or launcher logs.
 
-The patcher verifies the Japanese client's identity before checking compatibility. Automatic discovery uses local fixed drives and skips network paths and junctions. The Rust interface sleeps between events, uses VSync and caps redraws at 30 FPS.
+The patcher verifies the Japanese client's identity before checking compatibility. Automatic discovery uses local fixed drives and skips network paths and junctions. The interface redraws on events and uses VSync without a blocking frame delay.
 
 ## Distribution
 
