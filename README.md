@@ -1,10 +1,16 @@
-# Azur Promilia English — v0.6.23
+# Azur Promilia English — v0.6.24
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.23/AzurPromiliaEnglish.exe)** from the [v0.6.23 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.23).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.24/AzurPromiliaEnglish.exe)** from the [v0.6.24 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.24).
+
+Version 0.6.24 adds optional **Special Kibo indicators** with **V/9 hotkeys**, fixes equipment and farm layouts while retaining full English wording, corrects Xiangzi/Balni name inconsistencies, and automatically uses OpenGL under Wine/Proton to address the startup regression reported after 0.6.20.
+
+For Kibo indicators, close the game, select **Mods → Special Kibo indicators**, optionally enable **Use hotkeys: V scan / 9 toggle**, and choose **Install selected**. Restart the game after installation or changing modes. **V** scans for five seconds; **9** toggles persistent indicators. Leave hotkeys unchecked for always-on extended indicators. Persistent hotkey mode resets on restart. The range setting changes from 35 m to 5,000 m and preserves nearby markers and rendering-distance settings. The game still controls which Kibo are available to display. The hotkeys use the existing managed helper, with no Lua added.
+
+**Verification pending:** actual in-game Kibo coverage/hotkeys, the revised layouts and Linux/Proton startup. Automated Windows renderer, updater and temporary-copy installation/restoration checks passed. Under Wine/Proton the patcher now avoids the DirectX shader-compiler path implicated in [#33](https://github.com/Lani27/azur-promilia-english-patch/issues/33); `--opengl` also selects this renderer explicitly. Windows retains DirectX and the existing `--software-rendering` option.
 
 Version 0.6.23 adds German, Thai and Korean, integrates French and Indonesian updates, and supports the larger language packs. It keeps the performance and English fixes from 0.6.22.
 
@@ -19,9 +25,9 @@ Version 0.6.17 corrects the message shown when content versions match without a 
 3. For English, select **Apply English**. For another language, choose **Settings → Game language**, wait for its download, then select **Apply translation**.
 4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.23, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.24, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-patcher-0.6.23-20261202) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves the reviewed text and layout fixes, the 232 added or updated game strings, and the Charlulu corrections. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
+The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-patcher-0.6.24-20261203) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves the existing content and adds the equipment/farm layout fixes plus 35 source-checked Xiangzi/Balni name corrections. Farm labels and equipment descriptions retain their full English wording. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
 
 ## Game languages
 
@@ -39,15 +45,15 @@ Exact-match coverage against the current **72,213-entry English catalog**:
 
 | Language | Translated | English fallback |
 | --- | ---: | ---: |
-| Français | 68,790 | 3,423 |
-| Bahasa Indonesia | 69,184 | 3,029 |
-| Deutsch | 65,553 | 6,660 |
-| ไทย | 68,174 | 4,039 |
-| 한국어 | 65,835 | 6,378 |
-| Español | 68,440 | 3,773 |
-| Português (Brasil) | 66,451 | 5,762 |
+| Français | 68,756 | 3,457 |
+| Bahasa Indonesia | 69,150 | 3,063 |
+| Deutsch | 65,519 | 6,694 |
+| ไทย | 68,140 | 4,073 |
+| 한국어 | 65,802 | 6,411 |
+| Español | 68,409 | 3,804 |
+| Português (Brasil) | 66,456 | 5,757 |
 
-Missing, conflicting and changed-reference entries use matching English; their previous wording remains available in the contributor review files. Spanish and Brazilian Portuguese keep their existing published packs; the table shows their matches against the updated English reference.
+Missing, conflicting and changed-reference entries use matching English; their previous wording remains available in the contributor review files. All seven languages keep their published packs; the table shows their matches against the 0.6.24 English reference. Corrected name entries whose English reference changed fall back to the current English until their packs are refreshed.
 
 **Visual checks pending:** Thai shaping, combining marks, wrapping and legacy interface text, and Korean legacy interface text still need in-game confirmation. The new Thai pack is an independent clean-room contribution from CXZP; the previously withdrawn submission remains withdrawn ([#8](https://github.com/Lani27/azur-promilia-english-patch/issues/8#issuecomment-7229327535)).
 
@@ -61,7 +67,7 @@ These are Windows updates. Existing [Android data releases](https://github.com/L
 
 ## Contribute translations
 
-Download the **[eight refreshed kits and editable Japanese → English → target JSON files](CONTRIBUTING.md)**: seven prefilled community languages and one blank kit. Each contains **72,213 entries** from the current English catalog. Keep Japanese, English, context and entry IDs unchanged; edit target text only.
+Download the **[eight refreshed kits and editable Japanese → English → target JSON files](CONTRIBUTING.md)**: seven prefilled community languages and one blank kit. Each contains **72,213 entries** from the published 0.6.23 English reference. The 0.6.24 name corrections will be reconciled when submissions are reviewed. Keep Japanese, English, context and entry IDs unchanged; edit target text only.
 
 The [20261202.5 contributor release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/translator-files-20261202.5) includes review reports that preserve previous and conflicting wording. Missing files in an older kit do not need to be recreated manually; use the current complete kit.
 
@@ -69,7 +75,15 @@ Submit a complete or partial ZIP through **[Translation submission](https://gith
 
 ## Updates
 
-**New in v0.6.23:**
+**New in v0.6.24:**
+
+- Optional Special Kibo indicators: extended 5,000 m range and optional V scan / 9 toggle hotkeys.
+- Equipment skill window: all ten levels fit, with space for full descriptions.
+- Farm level-up window: wider labels and separate before/after values; no shortened wording.
+- Xiangzi and Balni names corrected and protected by the glossary.
+- Automatic OpenGL window renderer under Wine/Proton; Windows keeps DirectX.
+
+**Previous v0.6.23 changes:**
 
 - Added German, a new independent Thai translation from CXZP, and Korean.
 - Integrated both French updates and the Indonesian update.
