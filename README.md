@@ -1,10 +1,12 @@
-# Azur Promilia English — v0.6.25
+# Azur Promilia English — v0.6.26
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.25/AzurPromiliaEnglish.exe)** from the [v0.6.25 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.25).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.26/AzurPromiliaEnglish.exe)** from the [v0.6.26 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.26).
+
+Version 0.6.26 adds the dorm-only NPC camera override to **No Camera Fade + Wider Pitch** and fixes the misleading update-check failure caused by deferred cache cleanup. Existing no-fade users: close the game and launcher, keep the option selected, click **Install selected**, then restart. The dorm override uses the existing managed helper with no Lua; masks are restored when leaving the dorm or changing cameras. **In-game dorm verification remains pending.**
 
 Version 0.6.25 fixes the loading hang when Kibo hotkeys are installed, adds brief on-screen scan/toggle notices, and automatically cleans obsolete translation downloads. Keep **Special Kibo indicators** and **Use hotkeys** selected, close the game and launcher, then click **Install selected** to upgrade the old helper. Restart the game afterward.
 
@@ -27,7 +29,7 @@ Version 0.6.17 corrects the message shown when content versions match without a 
 3. For English, select **Apply English**. For another language, choose **Settings → Game language**, wait for its download, then select **Apply translation**.
 4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.25, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.26, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
 The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-patcher-0.6.24-20261203) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves the existing content and adds the equipment/farm layout fixes plus 35 source-checked Xiangzi/Balni name corrections. Farm labels and equipment descriptions retain their full English wording. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
 
@@ -77,7 +79,13 @@ Submit a complete or partial ZIP through **[Translation submission](https://gith
 
 ## Updates
 
-**New in v0.6.25:**
+**New in v0.6.26:**
+
+- **No Camera Fade + Wider Pitch:** adds a dorm-only NPC camera override, with camera-mask restoration on exit and camera changes. Existing installations can upgrade through **Install selected** without toggling the option off. In-game dorm behavior remains unverified.
+- **Update-check warning fixed:** deferred cache cleanup is recorded in the journal instead of incorrectly showing “Update check could not be completed.” Genuine online update failures still offer verified saved data.
+- Keeps the existing cache retention policy, Kibo hotkeys and on-screen notices.
+
+**Previous v0.6.25 changes:**
 
 - Fixed the game-loading hang with Special Kibo indicator hotkeys enabled.
 - Added brief on-screen confirmation for V scans and 9 on/off toggles.
@@ -304,7 +312,7 @@ The other mods remain separate:
 - **Disable TAA:** changes the last-used anti-aliasing profile, leaving DLSS/FSR/XeSS and FPS settings alone. Removing it restores the saved setting; if that was also disabled, it enables TAA. **Will break shadows in cutscenes and menus.**
 - **Disable Camera Smoothing:** removes acceleration/deceleration from reviewed overworld and photo cameras. Sensitivity and pitch stay unchanged; controllers are affected too. It is optional and can be uninstalled independently.
 - **Async shaders (DX11):** experimental. **Disable async shaders** explicitly turns it off; **Restore original** is separate and may restore an enabled setting. Status reads the actual setting, and older tracked disabled choices are corrected automatically. **May introduce stuttering or loading screen freeze/ crash.**
-- **No zoomed-in character fade:** disables angle and distance fading/hiding in overworld and photo cameras. Special runtime-controlled fades may remain.
+- **No Camera Fade + Wider Pitch:** disables angle and distance fading/hiding in reviewed overworld and photo cameras and adds a dorm-only NPC camera-mask override. Dorm masks are restored on exit and camera changes, preserving subsequent game/other-mod changes. Uses the existing managed helper without Lua. **In-game dorm verification remains pending; special runtime-controlled fades may remain.** Dorm behavior was referenced from [MODULUS’s Azur Promilia Toolbox](https://github.com/modulus-dot/azurpromilia-toolbox), specifically `camera.nofade/dorm.lua`.
 - **Hide HUD UID:** hides the HUD identifier through opacity while preserving ping and signal bars. Apply English also repairs the previous method, including when the option is now off. This does not cover identifiers separately stamped into exported photos.
 
 Mod actions update only affected files, preserving English and other mods. **Remove all mods / Restore defaults** removes optional mods and graphics while keeping English text. **Restore Japanese** also restores owned mod files and saved anti-aliasing values. Close the game and official launcher before installing or uninstalling mods.
