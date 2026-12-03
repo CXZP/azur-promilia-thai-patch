@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609584,
+  "sequence": 1796224609585,
   "state": "ready",
-  "minimum_patcher": "0.6.25",
-  "latest_patcher": "0.6.25",
+  "minimum_patcher": "0.6.26",
+  "latest_patcher": "0.6.26",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -33,8 +33,8 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.25",
-  "reason": "Required fix for the game-loading hang with Kibo hotkeys enabled. Adds on-screen scan/toggle confirmation and automatic translation-cache cleanup.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.26",
+  "reason": "Fixes the false update-check failure when cache cleanup is deferred during launch, and adds the optional dorm NPC camera override.",
   "data": {
     "version": "patcher-0.6.24-20261203",
     "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.24-20261203/english-data.zip",
