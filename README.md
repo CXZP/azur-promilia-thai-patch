@@ -1,16 +1,18 @@
-# Azur Promilia English — v0.6.24
+# Azur Promilia English — v0.6.25
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.24/AzurPromiliaEnglish.exe)** from the [v0.6.24 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.24).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.25/AzurPromiliaEnglish.exe)** from the [v0.6.25 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.25).
+
+Version 0.6.25 fixes the loading hang when Kibo hotkeys are installed, adds brief on-screen scan/toggle notices, and automatically cleans obsolete translation downloads. Keep **Special Kibo indicators** and **Use hotkeys** selected, close the game and launcher, then click **Install selected** to upgrade the old helper. Restart the game afterward.
 
 Version 0.6.24 adds optional **Special Kibo indicators** with **V/9 hotkeys**, fixes equipment and farm layouts while retaining full English wording, corrects Xiangzi/Balni name inconsistencies, and automatically uses OpenGL under Wine/Proton to address the startup regression reported after 0.6.20.
 
-For Kibo indicators, close the game, select **Mods → Special Kibo indicators**, optionally enable **Use hotkeys: V scan / 9 toggle**, and choose **Install selected**. Restart the game after installation or changing modes. **V** scans for five seconds; **9** toggles persistent indicators. Leave hotkeys unchecked for always-on extended indicators. Persistent hotkey mode resets on restart. The range setting changes from 35 m to 5,000 m and preserves nearby markers and rendering-distance settings. The game still controls which Kibo are available to display. The hotkeys use the existing managed helper, with no Lua added.
+For Kibo indicators, close the game, select **Mods → Special Kibo indicators**, optionally enable **Use hotkeys: V scan / 9 toggle**, and choose **Install selected**. Restart the game after installation or changing modes. **V** scans for five seconds and shows “Kibo scan started (5 seconds).” **9** toggles persistent indicators and shows “Special Kibo indicators: ON.” or “OFF.” V while persistent indicators are on confirms they are already on. Leave hotkeys unchecked for always-on extended indicators. Persistent hotkey mode resets on restart. The range setting changes from 35 m to 5,000 m and preserves nearby markers and rendering-distance settings. The game still controls which Kibo are available to display. The hotkeys use the existing managed helper, with no Lua added.
 
-**Verification pending:** actual in-game Kibo coverage/hotkeys, the revised layouts and Linux/Proton startup. Automated Windows renderer, updater and temporary-copy installation/restoration checks passed. Under Wine/Proton the patcher now avoids the DirectX shader-compiler path implicated in [#33](https://github.com/Lani27/azur-promilia-english-patch/issues/33); `--opengl` also selects this renderer explicitly. Windows retains DirectX and the existing `--software-rendering` option.
+Game loading with hotkeys and the new on-screen notices were confirmed in-game on the tested setup. **Verification pending:** broader Kibo coverage, the revised layouts and Linux/Proton startup. Automated Windows renderer, updater and temporary-copy installation/restoration checks passed. Under Wine/Proton the patcher now avoids the DirectX shader-compiler path implicated in [#33](https://github.com/Lani27/azur-promilia-english-patch/issues/33); `--opengl` also selects this renderer explicitly. Windows retains DirectX and the existing `--software-rendering` option.
 
 Version 0.6.23 adds German, Thai and Korean, integrates French and Indonesian updates, and supports the larger language packs. It keeps the performance and English fixes from 0.6.22.
 
@@ -25,7 +27,7 @@ Version 0.6.17 corrects the message shown when content versions match without a 
 3. For English, select **Apply English**. For another language, choose **Settings → Game language**, wait for its download, then select **Apply translation**.
 4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.24, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.25, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
 The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-patcher-0.6.24-20261203) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves the existing content and adds the equipment/farm layout fixes plus 35 source-checked Xiangzi/Balni name corrections. Farm labels and equipment descriptions retain their full English wording. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
 
@@ -75,7 +77,14 @@ Submit a complete or partial ZIP through **[Translation submission](https://gith
 
 ## Updates
 
-**New in v0.6.24:**
+**New in v0.6.25:**
+
+- Fixed the game-loading hang with Special Kibo indicator hotkeys enabled.
+- Added brief on-screen confirmation for V scans and 9 on/off toggles.
+- Automatically keeps the current translation download, one usable fallback, and any older versions still required by installed patches or recovery. Obsolete downloads are cleaned after successful update checks and completed patch/mod operations.
+- Existing hotkey installations upgrade through **Install selected** or **Apply English / Apply translation** without first toggling the option off.
+
+**Previous v0.6.24 changes:**
 
 - Optional Special Kibo indicators: extended 5,000 m range and optional V scan / 9 toggle hotkeys.
 - Equipment skill window: all ten levels fit, with space for full descriptions.
@@ -333,6 +342,8 @@ The patcher provides installation, configuration and removal for these component
 
 Use **Settings → Change folder** to move the patcher's downloads, recovery files, preferences and logs to a dedicated folder on another local drive. **Use default location** moves them back. The default location is unchanged, and this setting does not move the game installation.
 
+Translation download cleanup keeps the current version and one usable fallback, plus versions referenced by installed patches or recovery. Cleanup runs after successful update checks and completed patch/mod operations. Busy installations or unreadable recovery records defer cleanup; recovery backups and community-language caches are preserved.
+
 ## Help
 
 If an error occurs, use **Copy log** or **Open log** and send the sanitized patcher log through **[Get help on Discord](https://discord.gg/yyds)**. Errors include a specific next step. Share the patcher's log, rather than the game's account or launcher logs.
@@ -344,4 +355,3 @@ The patcher verifies the Japanese client's identity before checking compatibilit
 This repository contains player instructions, contribution instructions, the translation submission form, the update channel, the community-language index and the font license. Player releases contain the executable, checksums, English/mapping/news data and prepared community-language packs. Separate contributor releases contain editable Japanese/English/target JSON files, review reports and instructions. No complete game archives, maintainer source, API tools, credentials or translation memory are published. Original game files and recovery records stay on each user's computer.
 
 Downloads use this repository's HTTPS channel and release assets with SHA-256 and size verification. The channel is not separately signed; the publishing GitHub account is the update trust boundary. Version 0.6.10 also checks the live public JP game-content service without an account login. Official manifest MD5 and archive size/CRC checks must pass before downloaded content is activated.
-
