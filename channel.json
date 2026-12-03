@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "sequence": 1795844747269,
+  "sequence": 1796224609582,
   "state": "ready",
-  "minimum_patcher": "0.6.11",
-  "latest_patcher": "0.6.12",
+  "minimum_patcher": "0.6.22",
+  "latest_patcher": "0.6.23",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
     "camera-npc-mount-pitch-v1",
+    "camera-smoothing-mod-v1",
     "declarative-mapping-v1",
     "declarative-static-ui-locations-v1",
     "gameplay-label-wrap-v1",
@@ -20,47 +21,50 @@
     "public-news-http-cache-v1",
     "reviewed-full-text-camera-v1",
     "source-context-sha256",
+    "unity-duel-tag-stacking-v1",
     "unity-graphics-bc3-v1",
     "unity-packed-csv-jp-v1",
     "unity-packed-static-ui-v1",
+    "unity-relocated-artwork-v1",
     "unity-reviewed-artwork-v2",
     "unity-startup-sdk-v1",
     "unity-ui-layout-fixed-height-v1",
     "unity-ui-layout-sizing-v1",
-    "unity-ui-layout-v1"
+    "unity-ui-layout-v1",
+    "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.12",
-  "reason": "Required fix for validating compound numeric quantities in the refreshed English translations.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.23",
+  "reason": "Patcher 0.6.23 supports the updated French and Indonesian packs and new German, Thai and Korean packs.",
   "data": {
-    "version": "content-3273853-20261128",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-content-3273853-20261128/english-data.zip",
-    "size": 12093591,
-    "sha256": "d8cca6b8ad89cb36771fb6c235dc22bf19ec99a44c0ad1d1d75040d7817ffd44",
+    "version": "patcher-0.6.23-20261202",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.23-20261202/english-data.zip",
+    "size": 12667148,
+    "sha256": "ad8ed6172684b5b9cf2425d7c1d3f42f5c74efdec3bc8c2f7daa31cb4b119043",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12045672,
-        "sha256": "d4d25b30530a233019960b55e78de0b2d3eaaef3f91ad38c0d7a9240b435f58c"
+        "size": 12569694,
+        "sha256": "147816e976994a64813323de29d629ea4d56b90a06d9e79923ca1effc1250a3b"
       },
       "mapping.json": {
-        "size": 257903,
-        "sha256": "7b6d83aa15e9b78ee63c8bf757a83240e19b2d8e018faed7ee63e90ebe24370b"
+        "size": 586419,
+        "sha256": "a5c9a98b310fb0df72c3d781b12b8c413b1fe92ee1939676afbd5aa31124751a"
       }
     },
     "news": {
-      "size": 55447,
-      "sha256": "64e38de13d3fbf5da54d1e20deb11d452677097b65145189ae44a9b70c5b23fa"
+      "size": 79252,
+      "sha256": "80c996a1606d88dd3e844f2da5971f82319197942b3b2366f0647326ff761dd3"
     }
   },
   "game_content": {
     "schema": 1,
-    "launcher_version": "1.0.1",
+    "launcher_version": "1.0.2",
     "packages": {
-      "default_package": 3273853,
-      "raw_base_package": 3273853,
-      "raw_nostreaming_package": 3219598,
-      "raw_streaming_package": 3273853,
+      "default_package": 3330236,
+      "raw_base_package": 3330236,
+      "raw_nostreaming_package": 3330236,
+      "raw_streaming_package": 3330236,
       "static_package": 3075915
     },
-    "verified_at": "2026-11-27T19:30:13+00:00"
+    "verified_at": "2026-12-02T11:45:37+00:00"
   }
 }

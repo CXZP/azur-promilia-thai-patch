@@ -1,17 +1,29 @@
 # Font licenses
 
-The patcher's own interface uses [LINE Seed Sans TH](https://seed.line.me/index_th.html)
-(Regular and Bold), included as `AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf`.
+The new clean-room Thai pack uses glyph artwork generated with **MiSans Thai
+Medium and Semibold by Xiaomi**, plus **Noto Serif Thai Bold**. MiSans attribution
+and its [official license](https://hyperos.mi.com/font/en/download/) accompany
+the prepared pack. Noto Serif Thai is copyright 2022 The Noto Project Authors;
+its complete SIL Open Font License 1.1 is embedded in the pack.
 
-No Thai game-font package is included in this repository. The Thai SDF fonts built for
-earlier releases (LINE Seed Sans TH and Noto Serif Thai) were part of the withdrawn
-payload and have been removed with it. Original game font bundles are not distributed.
+The Korean pack uses glyph artwork generated with **Noto Sans CJK KR Medium**.
+Copyright © 2014-2021 Adobe (http://www.adobe.com/).
+Its complete [SIL Open Font License](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE)
+is embedded in the pack. Neither pack distributes original game font bundles.
 
-**ภาษาไทย:** หน้าต่างของ patcher ใช้ฟอนต์ LINE Seed Sans TH (Regular และ Bold) อยู่ที่
-`AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf` repo นี้ไม่มีฟอนต์ไทยสำหรับในเกม
-ฟอนต์ SDF ไทยที่ทำไว้ในรุ่นเก่า (LINE Seed Sans TH และ Noto Serif Thai) อยู่ใน payload
-ชุดที่ถอนออกไป จึงถูกเอาออกไปด้วย และไม่ได้แจกไฟล์ฟอนต์ต้นฉบับของเกม สัญญาอนุญาตด้านล่าง
-เป็นต้นฉบับภาษาอังกฤษ
+The patcher's own interface in `AzurPromiliaThaiPatcher/` uses
+[LINE Seed Sans TH](https://seed.line.me/index_th.html) (Regular and Bold),
+included as `AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf`.
+
+The withdrawn Thai language packs included glyph atlas additions derived from the official
+[LINE Seed Sans TH](https://seed.line.me/index_th.html) Game Bold font.
+This license notice is retained for previously distributed copies. The font is
+provided under the SIL Open Font License 1.1; original game font bundles were not distributed.
+
+**ภาษาไทย:** แพ็กภาษาไทยชุด clean-room ใช้ฟอนต์ **MiSans Thai Medium / Semibold** (Xiaomi)
+และ **Noto Serif Thai Bold** (SIL OFL 1.1) ส่วนหน้าต่างของ patcher ใน `AzurPromiliaThaiPatcher/`
+ใช้ฟอนต์ **LINE Seed Sans TH** (Regular และ Bold) อยู่ที่ `AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf`
+repo นี้ไม่ได้แจกไฟล์ฟอนต์ต้นฉบับของเกม สัญญาอนุญาตด้านล่างเป็นต้นฉบับภาษาอังกฤษ
 
 LINE Seed Sans TH © LY Corporation
 
@@ -53,7 +65,7 @@ distributed by the Copyright Holder(s).
 
 "Modified Version" refers to any derivative made by adding to, deleting,
 or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
+Original Version, by changing formats or by porting the Font Software to
 new environment.
 
 "Author" refers to any designer, engineer, programmer, technical
