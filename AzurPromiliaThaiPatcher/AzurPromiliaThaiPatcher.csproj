@@ -7,7 +7,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>AzurPromiliaThaiPatcher</AssemblyName>
-    <Version>2.5.0</Version>
+    <Version>0.6.26-th.1</Version>
+    <AssemblyVersion>0.6.26.1</AssemblyVersion>
+    <FileVersion>0.6.26.1</FileVersion>
     <Product>Azur Promilia Thai Patcher</Product>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
@@ -18,5 +20,8 @@
     <Resource Include="Fonts\*.ttf" />
     <Resource Include="Assets\AppIcon.ico" />
     <EmbeddedResource Include="Assets\OptionalModsPayload.bin" LogicalName="OptionalModsPayload.bin" />
+    <EmbeddedResource Include="Assets\NewsThaiCatalog.json" LogicalName="NewsThaiCatalog.json" />
+    <EmbeddedResource Include="Assets\HotfixFullText.dll" LogicalName="HotfixFullText.dll" />
+    <EmbeddedResource Include="Assets\HotfixFullText.xml" LogicalName="HotfixFullText.xml" />
   </ItemGroup>
 </Project>

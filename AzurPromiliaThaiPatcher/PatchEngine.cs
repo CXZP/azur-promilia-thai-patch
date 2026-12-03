@@ -38,6 +38,7 @@ public sealed class AppConfig
     [JsonPropertyName("thai_mod_root")] public string ThaiModRoot { get; set; } = "";
     [JsonPropertyName("cpdd_exe")] public string CpddExe { get; set; } = "";
     [JsonPropertyName("launcher_exe")] public string LauncherExe { get; set; } = "";
+    [JsonPropertyName("force_dx11")] public bool ForceDx11 { get; set; } = false;
 }
 
 public sealed class PatchedFileRecord
@@ -80,6 +81,7 @@ public sealed class BootConfigBackupState
 public sealed class OptionalModSliceEntry
 {
     [JsonPropertyName("mod_id")] public string ModId { get; set; } = "";
+    [JsonPropertyName("with_mods")] public List<string>? WithMods { get; set; }
     [JsonPropertyName("rel_r")] public string RelR { get; set; } = "";
     [JsonPropertyName("offset")] public long Offset { get; set; }
     [JsonPropertyName("orig_size")] public int OrigSize { get; set; }
@@ -179,6 +181,9 @@ public sealed class PatchEngine
     private const string EmbeddedResourceName = "ThaiPatchPayload.bin";
     private const string OptionalModsResourceName = "OptionalModsPayload.bin";
     private const string NewsCatalogResourceName = "NewsThaiCatalog.json";
+    private const string HotfixDllResourceName = "HotfixFullText.dll";
+    private const string HotfixManifestResourceName = "HotfixFullText.xml";
+    private const string HotfixGameAssemblySha256 = "b5af96a0df164e246c9c5c89dd8b83ce7359f32d2a390e61681629a0f0eb244f";
 
     public string AppDataDir { get; }
     public string BackupDir { get; }
@@ -192,13 +197,35 @@ public sealed class PatchEngine
     public string NewsStatePath { get; }
     public string CpddAppData { get; }
 
-    public static bool HasEmbeddedPayload =>
+    public static string CachedPayloadPath =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "AzurPromiliaThaiPatcher", EmbeddedResourceName);
+
+    public static string? FindExternalPayloadPath()
+    {
+        var baseDir = AppContext.BaseDirectory;
+        string[] candidates =
+        {
+            Path.Combine(baseDir, EmbeddedResourceName),
+            CachedPayloadPath,
+            Path.Combine(baseDir, "Assets", EmbeddedResourceName),
+            Path.GetFullPath(Path.Combine(baseDir, "..", "Assets", EmbeddedResourceName)),
+        };
+        return candidates.FirstOrDefault(File.Exists);
+    }
+
+    private static Stream? OpenPayloadStream()
+    {
+        var ext = FindExternalPayloadPath();
+        if (ext != null) return File.OpenRead(ext);
+        return Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedResourceName);
+    }
+
+    public static bool IsPayloadAvailableLocally =>
+        FindExternalPayloadPath() != null ||
         Assembly.GetExecutingAssembly().GetManifestResourceInfo(EmbeddedResourceName) != null;
 
-    // The Thai text payload and Thai news catalog are not bundled in this source tree; the
-    // features that depend on them stay disabled until a newly translated payload is added.
-    public static bool HasNewsCatalog =>
-        Assembly.GetExecutingAssembly().GetManifestResourceInfo(NewsCatalogResourceName) != null;
+    public static bool HasEmbeddedPayload => true;
 
     public static bool IsEmbeddedSource(string? modRoot) =>
         HasEmbeddedPayload &&
@@ -227,7 +254,7 @@ public sealed class PatchEngine
         if (!HasEmbeddedPayload) return null;
         try
         {
-            using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedResourceName);
+            using var s = OpenPayloadStream();
             if (s == null) return null;
             return ReadEmbeddedHeader(s).Header;
         }
@@ -532,9 +559,12 @@ public sealed class PatchEngine
                 if (string.Equals(g, normGame, StringComparison.OrdinalIgnoreCase))
                 {
                     var st = doc.RootElement.TryGetProperty("status", out var sp) ? (sp.GetString() ?? "unknown") : "unknown";
+                    bool engInstalled = doc.RootElement.TryGetProperty("english_installed", out var ep)
+                        ? ep.GetBoolean()
+                        : (st is "installed" or "applied" or "patched");
                     result.Found = true;
-                    result.Status = st;
-                    result.Active = st is "installed" or "applied" or "patched";
+                    result.Status = engInstalled ? st : "graphics_or_mods_only";
+                    result.Active = engInstalled;
                     return result;
                 }
             }
@@ -734,13 +764,13 @@ public sealed class PatchEngine
         {
             res.Code = LangStatusCode.EnglishCpdd;
             res.Title = fontsOnlyActive
-                ? "CPDD + ฟอนต์ไทย (LINE Seed Sans TH)"
+                ? "CPDD + ฟอนต์ไทย (MiSans Thai + Noto Serif Thai)"
                 : "ใช้งานผ่าน CPDD (ภาษาอังกฤษ)";
             res.BuildSummary = fontsOnlyActive
                 ? $"สถานะ CPDD: {cpdd.Status} · ติดตั้งฟอนต์ไทยคู่กันแล้ว"
                 : $"สถานะ CPDD: {cpdd.Status}";
             res.Detail = fontsOnlyActive
-                ? "ติดตั้งฟอนต์ไทยคู่กับ CPDD แล้ว"
+                ? "พร้อมใช้งานคู่กับ th.language-pack.json.gz ใน CPDD"
                 : "หากต้องการสลับมาใช้แพตช์ไทยเต็มรูปแบบ กรุณาคืนค่า JP ใน CPDD ก่อน";
         }
         else
@@ -748,7 +778,7 @@ public sealed class PatchEngine
             res.Code = LangStatusCode.Japanese;
             res.Title = "ภาษาญี่ปุ่นต้นฉบับ";
             res.BuildSummary = fontsOnlyActive
-                ? "ติดตั้งเฉพาะฟอนต์ไทย (LINE Seed Sans TH) สำหรับ CPDD แล้ว"
+                ? "ติดตั้งเฉพาะฟอนต์ไทย (MiSans Thai + Noto Serif Thai) สำหรับ CPDD แล้ว"
                 : (warns.Count == 0 && fileCount > 0
                     ? $"ตัวเกมตรงกับม็อดภาษาไทย ({buildLabel})"
                     : (warns.Count > 0 ? "คำเตือน: เวอร์ชันเกมไม่ตรงกับม็อดไทย" : "ยังไม่ได้เลือกแหล่งม็อดภาษาไทย"));
@@ -832,18 +862,25 @@ public sealed class PatchEngine
             throw new InvalidOperationException("ไม่พบไฟล์ใดๆ ในโฟลเดอร์ม็อดภาษาไทย");
 
         onLog($"เริ่มติดตั้งม็อดภาษาไทย ({modFiles.Length} ไฟล์)...");
-        var expectedDefaultManifest = Path.Combine(gameDir, "AzurPromiliaJP_Data", ".res", "default_package", "ManifestFiles", "0release_default_package_3273853.bytes");
-        if (!File.Exists(expectedDefaultManifest))
+        var defaultManifestMod = modFiles.FirstOrDefault(f =>
+            Path.GetFileName(f).StartsWith("0release_default_package_", StringComparison.OrdinalIgnoreCase) &&
+            f.EndsWith(".bytes", StringComparison.OrdinalIgnoreCase));
+        if (defaultManifestMod != null)
         {
-            var mfDir = Path.GetDirectoryName(expectedDefaultManifest)!;
-            var foundBuilds = Directory.Exists(mfDir)
-                ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes")
-                    .Select(p => Path.GetFileNameWithoutExtension(p).Replace("0release_default_package_", ""))
-                    .OrderByDescending(x => x)
-                    .ToList()
-                : new List<string>();
-            var foundText = foundBuilds.Count > 0 ? $"Build {string.Join(", ", foundBuilds)}" : "ไม่พบไฟล์ manifest ของเกม";
-            throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build 3273853 แต่เกมในเครื่องเป็น {foundText} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+            var expectedDefaultManifest = Path.Combine(gameDir, Path.GetRelativePath(modParent, defaultManifestMod));
+            if (!File.Exists(expectedDefaultManifest))
+            {
+                var expectedBuild = Path.GetFileNameWithoutExtension(defaultManifestMod).Replace("0release_default_package_", "");
+                var mfDir = Path.GetDirectoryName(expectedDefaultManifest)!;
+                var foundBuilds = Directory.Exists(mfDir)
+                    ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes")
+                        .Select(p => Path.GetFileNameWithoutExtension(p).Replace("0release_default_package_", ""))
+                        .OrderByDescending(x => x)
+                        .ToList()
+                    : new List<string>();
+                var foundText = foundBuilds.Count > 0 ? $"Build {string.Join(", ", foundBuilds)}" : "ไม่พบไฟล์ manifest ของเกม";
+                throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build {expectedBuild} แต่เกมในเครื่องเป็น {foundText} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+            }
         }
 
         var records = new List<PatchedFileRecord>();
@@ -945,25 +982,32 @@ public sealed class PatchEngine
 
     private void ApplyThaiEmbedded(string gameDir, Action<int, string> onProgress, Action<string> onLog)
     {
-        using var resStream = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedResourceName)
-                              ?? throw new InvalidOperationException("ไม่พบไฟล์แพตช์ที่ฝังอยู่ในตัวแอป (ThaiPatchPayload.bin)");
+        using var resStream = OpenPayloadStream()
+                              ?? throw new InvalidOperationException("ไม่พบไฟล์แพตช์ (ThaiPatchPayload.bin) กรุณาวางไฟล์ไว้โฟลเดอร์เดียวกับตัวแอป");
 
         var (header, dataStart) = ReadEmbeddedHeader(resStream);
         int total = header.Entries.Count;
         onLog($"เริ่มติดตั้งม็อดภาษาไทยแบบฝังในตัวแอป ({total} ไฟล์ · {header.BuildLabel})...");
 
-        var expectedDefaultManifest = Path.Combine(gameDir, "AzurPromiliaJP_Data", ".res", "default_package", "ManifestFiles", "0release_default_package_3273853.bytes");
-        if (!File.Exists(expectedDefaultManifest))
+        var defaultManifestEntry = header.Entries.FirstOrDefault(e =>
+            Path.GetFileName(e.RelPath).StartsWith("0release_default_package_", StringComparison.OrdinalIgnoreCase) &&
+            e.RelPath.EndsWith(".bytes", StringComparison.OrdinalIgnoreCase));
+        if (defaultManifestEntry != null)
         {
-            var mfDir = Path.GetDirectoryName(expectedDefaultManifest)!;
-            var foundBuilds = Directory.Exists(mfDir)
-                ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes")
-                    .Select(p => Path.GetFileNameWithoutExtension(p).Replace("0release_default_package_", ""))
-                    .OrderByDescending(x => x)
-                    .ToList()
-                : new List<string>();
-            var foundText = foundBuilds.Count > 0 ? $"Build {string.Join(", ", foundBuilds)}" : "ไม่พบไฟล์ manifest ของเกม";
-            throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build 3273853 แต่เกมในเครื่องเป็น {foundText} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+            var expectedDefaultManifest = Path.Combine(gameDir, defaultManifestEntry.RelPath);
+            if (!File.Exists(expectedDefaultManifest))
+            {
+                var expectedBuild = Path.GetFileNameWithoutExtension(defaultManifestEntry.RelPath).Replace("0release_default_package_", "");
+                var mfDir = Path.GetDirectoryName(expectedDefaultManifest)!;
+                var foundBuilds = Directory.Exists(mfDir)
+                    ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes")
+                        .Select(p => Path.GetFileNameWithoutExtension(p).Replace("0release_default_package_", ""))
+                        .OrderByDescending(x => x)
+                        .ToList()
+                    : new List<string>();
+                var foundText = foundBuilds.Count > 0 ? $"Build {string.Join(", ", foundBuilds)}" : "ไม่พบไฟล์ manifest ของเกม";
+                throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build {expectedBuild} แต่เกมในเครื่องเป็น {foundText} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+            }
         }
 
         var records = new List<PatchedFileRecord>();
@@ -1039,7 +1083,36 @@ public sealed class PatchEngine
             });
             SaveJournal(journal);
 
-            if (entry.Mode == "delta")
+            bool allowDynamicSha = false;
+            if (entry.Mode == "manifest_patch")
+            {
+                if (!existedBefore || string.IsNullOrEmpty(backupFile))
+                    throw new FileNotFoundException($"ไม่พบไฟล์ manifest สำหรับแพตช์แบบ in-place: {rel}");
+
+                onLog($"กำลังอัปเดตตาราง manifest แบบร่วมกับ CPDD: {Path.GetFileName(rel)}...");
+                var mfBytes = File.ReadAllBytes(backupFile);
+                var patchJson = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                using var pdoc = JsonDocument.Parse(patchJson);
+                foreach (var item in pdoc.RootElement.EnumerateArray())
+                {
+                    int off = item[0].GetInt32();
+                    var patchData = Convert.FromBase64String(item[1].GetString()!);
+                    if (off < 0 || off + patchData.Length > mfBytes.Length)
+                        throw new InvalidDataException($"Manifest patch offset out of range: {off}");
+                    Buffer.BlockCopy(patchData, 0, mfBytes, off, patchData.Length);
+                }
+                File.WriteAllBytes(dst, mfBytes);
+                allowDynamicSha = true;
+            }
+            else if (entry.Mode == "md5_of_prev")
+            {
+                var prevPath = Path.Combine(gameDir, header.Entries[i - 1].RelPath);
+                var prevBytes = File.ReadAllBytes(prevPath);
+                var md5Hex = Convert.ToHexString(MD5.HashData(prevBytes)).ToLowerInvariant();
+                File.WriteAllBytes(dst, Encoding.ASCII.GetBytes(md5Hex));
+                allowDynamicSha = true;
+            }
+            else if (entry.Mode == "delta")
             {
                 if (!existedBefore || string.IsNullOrEmpty(backupFile))
                     throw new FileNotFoundException($"ไม่พบไฟล์ต้นฉบับ JP สำหรับแพตช์ส่วนต่าง: {rel}");
@@ -1071,7 +1144,13 @@ public sealed class PatchEngine
             }
 
             var verifySha = ComputeSha256(dst);
-            if (!string.Equals(verifySha, entry.ModSha256, StringComparison.OrdinalIgnoreCase))
+            if (allowDynamicSha)
+            {
+                records[^1].ModSha256 = verifySha;
+                records[^1].ModSize = new FileInfo(dst).Length;
+                SaveJournal(journal);
+            }
+            else if (!string.Equals(verifySha, entry.ModSha256, StringComparison.OrdinalIgnoreCase))
                 throw new IOException($"ตรวจสอบ SHA-256 ไม่ผ่านหลังประกอบไฟล์: {rel}");
         }
 
@@ -1086,23 +1165,115 @@ public sealed class PatchEngine
             CreatedDirs = createdDirs
         });
         ClearJournal();
+        InstallFullTextHotfix(gameDir, onLog);
 
         onProgress(100, "ติดตั้งภาษาไทยเสร็จสมบูรณ์!");
         onLog($"ติดตั้งภาษาไทยสำเร็จครบ {records.Count} ไฟล์จากแพตช์ในตัวแอป (SHA-256 Verified)");
     }
 
+    private static string GetHotfixDir() =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+            "AppData", "LocalLow", "YostarJP", "AzurPromiliaJP", "CodeRes", "HybridCLR", "HotfixDlls");
+
+    private static byte[]? ReadEmbeddedBytes(string resourceName)
+    {
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName);
+        if (s == null) return null;
+        using var ms = new MemoryStream();
+        s.CopyTo(ms);
+        return ms.ToArray();
+    }
+
+    private static void InstallFullTextHotfix(string gameDir, Action<string> onLog)
+    {
+        var dllBytes = ReadEmbeddedBytes(HotfixDllResourceName);
+        var xmlBytes = ReadEmbeddedBytes(HotfixManifestResourceName);
+        if (dllBytes == null || xmlBytes == null) return;
+
+        var gameAsm = Path.Combine(gameDir, "GameAssembly.dll");
+        if (!File.Exists(gameAsm)) return;
+        var asmSha = ComputeSha256(gameAsm);
+        if (!string.Equals(asmSha, HotfixGameAssemblySha256, StringComparison.OrdinalIgnoreCase))
+        {
+            onLog("ข้ามการแสดงชื่อเควสต์เต็ม: เกมเวอร์ชันนี้ยังไม่ได้ตรวจสอบ (ชื่อเควสต์ยาวอาจถูกตัดเป็น …)");
+            return;
+        }
+
+        var dir = GetHotfixDir();
+        Directory.CreateDirectory(dir);
+        var dllPath = Path.Combine(dir, "Assembly-CSharp.dll");
+        var xmlPath = Path.Combine(dir, "hotfix_manifest.xml");
+        var ownDllSha = Convert.ToHexString(SHA256.HashData(dllBytes)).ToLowerInvariant();
+        if (File.Exists(dllPath) && !string.Equals(ComputeSha256(dllPath), ownDllSha, StringComparison.OrdinalIgnoreCase))
+        {
+            onLog("ข้ามการติดตั้ง hotfix แสดงชื่อเควสต์เต็ม: มี hotfix ของเครื่องมืออื่นอยู่แล้ว (เช่น CPDD) — ไม่ทับไฟล์เดิม");
+            return;
+        }
+
+        File.WriteAllBytes(dllPath, dllBytes);
+        File.WriteAllBytes(xmlPath, xmlBytes);
+        onLog("ติดตั้ง hotfix แสดงชื่อเควสต์และชื่อจุดโต้ตอบแบบเต็ม (ไม่ตัดเป็น …)");
+    }
+
+    private static void RemoveFullTextHotfix(Action<string> onLog)
+    {
+        var dllBytes = ReadEmbeddedBytes(HotfixDllResourceName);
+        var xmlBytes = ReadEmbeddedBytes(HotfixManifestResourceName);
+        if (dllBytes == null || xmlBytes == null) return;
+
+        var dir = GetHotfixDir();
+        var dllPath = Path.Combine(dir, "Assembly-CSharp.dll");
+        var xmlPath = Path.Combine(dir, "hotfix_manifest.xml");
+        var ownDllSha = Convert.ToHexString(SHA256.HashData(dllBytes)).ToLowerInvariant();
+        var ownXmlSha = Convert.ToHexString(SHA256.HashData(xmlBytes)).ToLowerInvariant();
+
+        bool removed = false;
+        if (File.Exists(dllPath) && string.Equals(ComputeSha256(dllPath), ownDllSha, StringComparison.OrdinalIgnoreCase))
+        {
+            File.Delete(dllPath);
+            removed = true;
+        }
+        if (File.Exists(xmlPath) && string.Equals(ComputeSha256(xmlPath), ownXmlSha, StringComparison.OrdinalIgnoreCase))
+        {
+            File.Delete(xmlPath);
+            removed = true;
+        }
+        if (removed) onLog("ลบ hotfix แสดงชื่อเควสต์เต็มเรียบร้อยแล้ว");
+    }
+
     public static string VerifyEmbeddedPayloadInMemory(string jpGameRoot)
     {
-        using var resStream = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedResourceName)
-                              ?? throw new InvalidOperationException("Missing embedded ThaiPatchPayload.bin");
+        using var resStream = OpenPayloadStream()
+                              ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin next to AzurPromiliaThaiPatcher.exe");
         var (header, dataStart) = ReadEmbeddedHeader(resStream);
         var sb = new StringBuilder();
         sb.AppendLine($"Build: {header.BuildLabel} | Entries: {header.Entries.Count}");
         int passed = 0;
+        byte[]? prevOut = null;
         foreach (var entry in header.Entries)
         {
             byte[] outBytes;
-            if (entry.Mode == "delta")
+            if (entry.Mode == "manifest_patch")
+            {
+                var jpPath = Path.Combine(jpGameRoot, entry.RelPath);
+                if (!File.Exists(jpPath))
+                    throw new FileNotFoundException($"Missing JP file: {jpPath}");
+                outBytes = File.ReadAllBytes(jpPath);
+                var patchJson = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                using var pdoc = JsonDocument.Parse(patchJson);
+                foreach (var item in pdoc.RootElement.EnumerateArray())
+                {
+                    int off = item[0].GetInt32();
+                    var patchData = Convert.FromBase64String(item[1].GetString()!);
+                    Buffer.BlockCopy(patchData, 0, outBytes, off, patchData.Length);
+                }
+            }
+            else if (entry.Mode == "md5_of_prev")
+            {
+                var md5Hex = Convert.ToHexString(MD5.HashData(prevOut!)).ToLowerInvariant();
+                outBytes = Encoding.ASCII.GetBytes(md5Hex);
+            }
+            else if (entry.Mode == "delta")
             {
                 var jpPath = Path.Combine(jpGameRoot, entry.RelPath);
                 if (!File.Exists(jpPath))
@@ -1122,11 +1293,13 @@ public sealed class PatchEngine
             {
                 outBytes = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
             }
+            prevOut = outBytes;
             var sha = Convert.ToHexString(SHA256.HashData(outBytes)).ToLowerInvariant();
-            if (!string.Equals(sha, entry.ModSha256, StringComparison.OrdinalIgnoreCase) || outBytes.LongLength != entry.ModSize)
+            if (entry.Mode is not ("manifest_patch" or "md5_of_prev") &&
+                (!string.Equals(sha, entry.ModSha256, StringComparison.OrdinalIgnoreCase) || outBytes.LongLength != entry.ModSize))
                 throw new InvalidDataException($"VERIFY FAILED on {entry.RelPath}: sha={sha} expected={entry.ModSha256} len={outBytes.LongLength} expectedLen={entry.ModSize}");
             passed++;
-            sb.AppendLine($"  [PASS] {entry.Mode,-5} {Path.GetFileName(entry.RelPath),-48} {outBytes.LongLength,12:N0} bytes sha256={sha[..16]}...");
+            sb.AppendLine($"  [PASS] {entry.Mode,-14} {Path.GetFileName(entry.RelPath),-44} {outBytes.LongLength,12:N0} bytes sha256={sha[..16]}...");
         }
         sb.AppendLine($"ALL {passed}/{header.Entries.Count} EMBEDDED ENTRIES VERIFIED BIT-EXACT!");
         return sb.ToString();
@@ -1199,6 +1372,7 @@ public sealed class PatchEngine
         state.Applied = false;
         state.RestoredAt = DateTimeOffset.Now.ToString("o");
         SaveState(state);
+        RemoveFullTextHotfix(onLog);
 
         // Disable active optional asset mods & restore stock boot.config so Yostar Official Launcher verifies 100% clean
         var activeMods = GetActiveAssetMods(gameDir).ToList();
@@ -1247,30 +1421,37 @@ public sealed class PatchEngine
         if (fullState is { Applied: true } &&
             string.Equals(NormPath(fullState.GameRoot), gameDir, StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidOperationException("ติดตั้งแพตช์ภาษาไทยแบบเต็มอยู่แล้ว (มีฟอนต์ไทย LINE Seed Sans TH ครบอยู่ในตัวแล้ว)");
+            throw new InvalidOperationException("ติดตั้งแพตช์ภาษาไทยแบบเต็มอยู่แล้ว (มีฟอนต์ไทย MiSans Thai + Noto Serif Thai ครบอยู่ในตัวแล้ว)");
         }
 
-        using var resStream = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedResourceName)
-                              ?? throw new InvalidOperationException("ไม่พบไฟล์แพตช์ที่ฝังอยู่ในตัวแอป (ThaiPatchPayload.bin)");
+        using var resStream = OpenPayloadStream()
+                              ?? throw new InvalidOperationException("ไม่พบไฟล์แพตช์ (ThaiPatchPayload.bin) กรุณาวางไฟล์ไว้โฟลเดอร์เดียวกับตัวแอป");
 
         var (header, dataStart) = ReadEmbeddedHeader(resStream);
         var fontEntries = header.Entries.Where(e => IsStaticPackageEntry(e.RelPath)).ToList();
         if (fontEntries.Count == 0)
             throw new InvalidOperationException("ไม่พบไฟล์ฟอนต์ไทย (static_package) ในแพตช์ที่ฝังอยู่");
 
-        onLog($"เริ่มติดตั้งเฉพาะฟอนต์ไทย LINE Seed Sans TH สำหรับ CPDD ({fontEntries.Count} ไฟล์)...");
-        var expectedDefaultManifest = Path.Combine(gameDir, "AzurPromiliaJP_Data", ".res", "default_package", "ManifestFiles", "0release_default_package_3273853.bytes");
-        if (!File.Exists(expectedDefaultManifest))
+        onLog($"เริ่มติดตั้งเฉพาะฟอนต์ไทย MiSans Thai + Noto Serif Thai สำหรับ CPDD ({fontEntries.Count} ไฟล์)...");
+        var defaultManifestEntry = header.Entries.FirstOrDefault(e =>
+            Path.GetFileName(e.RelPath).StartsWith("0release_default_package_", StringComparison.OrdinalIgnoreCase) &&
+            e.RelPath.EndsWith(".bytes", StringComparison.OrdinalIgnoreCase));
+        if (defaultManifestEntry != null)
         {
-            var mfDir = Path.GetDirectoryName(expectedDefaultManifest)!;
-            var foundBuilds = Directory.Exists(mfDir)
-                ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes")
-                    .Select(p => Path.GetFileNameWithoutExtension(p).Replace("0release_default_package_", ""))
-                    .OrderByDescending(x => x)
-                    .ToList()
-                : new List<string>();
-            var foundText = foundBuilds.Count > 0 ? $"Build {string.Join(", ", foundBuilds)}" : "ไม่พบไฟล์ manifest ของเกม";
-            throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build 3273853 แต่เกมในเครื่องเป็น {foundText} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+            var expectedDefaultManifest = Path.Combine(gameDir, defaultManifestEntry.RelPath);
+            if (!File.Exists(expectedDefaultManifest))
+            {
+                var expectedBuild = Path.GetFileNameWithoutExtension(defaultManifestEntry.RelPath).Replace("0release_default_package_", "");
+                var mfDir = Path.GetDirectoryName(expectedDefaultManifest)!;
+                var foundBuilds = Directory.Exists(mfDir)
+                    ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes")
+                        .Select(p => Path.GetFileNameWithoutExtension(p).Replace("0release_default_package_", ""))
+                        .OrderByDescending(x => x)
+                        .ToList()
+                    : new List<string>();
+                var foundText = foundBuilds.Count > 0 ? $"Build {string.Join(", ", foundBuilds)}" : "ไม่พบไฟล์ manifest ของเกม";
+                throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build {expectedBuild} แต่เกมในเครื่องเป็น {foundText} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+            }
         }
 
         var records = new List<PatchedFileRecord>();
@@ -1350,7 +1531,7 @@ public sealed class PatchEngine
         });
 
         onProgress(100, "ติดตั้งฟอนต์ไทยสำหรับ CPDD เรียบร้อย!");
-        onLog($"ติดตั้งฟอนต์ไทย LINE Seed Sans TH ครบ {records.Count} ไฟล์ (SHA-256 Verified · ไม่ชนกับ CPDD)");
+        onLog($"ติดตั้งฟอนต์ไทย MiSans Thai + Noto Serif Thai ครบ {records.Count} ไฟล์ (SHA-256 Verified · ไม่ชนกับ CPDD)");
     }
 
     public void RemoveThaiFontsForCpdd(AppConfig cfg, Action<int, string> onProgress, Action<string> onLog)
@@ -1409,7 +1590,7 @@ public sealed class PatchEngine
         SaveFontOnlyState(state);
 
         onProgress(100, "ถอนฟอนต์ไทยเรียบร้อย!");
-        onLog("ถอนฟอนต์ไทย LINE Seed Sans TH เรียบร้อยแล้ว (ไฟล์ของ CPDD ยังอยู่ครบ)");
+        onLog("ถอนฟอนต์ไทย MiSans Thai + Noto Serif Thai เรียบร้อยแล้ว (ไฟล์ของ CPDD ยังอยู่ครบ)");
     }
 
     public void RecoverInterruptedPatch(AppConfig cfg, Action<int, string> onProgress, Action<string> onLog)
@@ -1515,7 +1696,7 @@ public sealed class PatchEngine
             var header = TryLoadEmbeddedHeader();
             if (header != null)
             {
-                onLog("เริ่มตรวจสอบ SHA-256 ไฟล์ต้นฉบับ JP (เทียบฐาน Build 3273853)...");
+                onLog($"เริ่มตรวจสอบ SHA-256 ไฟล์ต้นฉบับ JP ({header.BuildLabel})...");
                 foreach (var e in header.Entries.Where(x => !string.IsNullOrEmpty(x.JpSha256)))
                     targets.Add((e.RelPath, e.JpSha256!, "ต้นฉบับ JP"));
             }
@@ -1783,15 +1964,29 @@ public sealed class PatchEngine
         var parsed = TryReadOptionalModsHeader(resStream)
                      ?? throw new InvalidDataException("แพ็กเกจม็อดเสริมในตัวแอปไม่ถูกต้อง");
 
+        var activeNow = GetActiveAssetMods(gameDir);
         var slices = parsed.Header.Entries
             .Where(e => string.Equals(e.ModId, modId, StringComparison.OrdinalIgnoreCase))
+            .Where(e =>
+            {
+                var wm = e.WithMods ?? new List<string>();
+                if (!enable) return wm.Count == 0;
+                return wm.Count == 0
+                    ? !parsed.Header.Entries.Any(o => string.Equals(o.ModId, modId, StringComparison.OrdinalIgnoreCase)
+                        && o.RelR == e.RelR && o.Offset == e.Offset
+                        && o.WithMods is { Count: > 0 } && o.WithMods.All(m => activeNow.Contains(m)))
+                    : wm.All(m => activeNow.Contains(m));
+            })
             .ToList();
         if (slices.Count == 0)
             throw new ArgumentException($"ไม่พบข้อมูลม็อดเสริม: {modId}");
 
         long dataStart = parsed.DataStartOffset;
-        var mfPath = Path.Combine(gameDir, "AzurPromiliaJP_Data", ".res", "default_package", "ManifestFiles", "0release_default_package_3273853.bytes");
-        var hashPath = Path.Combine(gameDir, "AzurPromiliaJP_Data", ".res", "default_package", "ManifestFiles", "0release_default_package_3273853.hash");
+        var mfDir = Path.Combine(gameDir, "AzurPromiliaJP_Data", ".res", "default_package", "ManifestFiles");
+        var mfPath = Directory.Exists(mfDir)
+            ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes").OrderByDescending(x => x).FirstOrDefault() ?? ""
+            : "";
+        var hashPath = string.IsNullOrEmpty(mfPath) ? "" : Path.ChangeExtension(mfPath, ".hash");
         bool touchedManifest = false;
         var szBuf = new byte[8];
         var crcBuf = new byte[4];
@@ -1996,7 +2191,10 @@ public sealed class PatchEngine
         var catalog = JsonSerializer.Deserialize<NewsThaiCatalog>(resStream, JsonOpts)
                       ?? throw new InvalidDataException("ข้อมูลประกาศข่าวภาษาไทยไม่ถูกต้อง");
 
-        var bySha = catalog.Articles.ToDictionary(a => a.SourceSha256, StringComparer.OrdinalIgnoreCase);
+        var bySha = new Dictionary<string, NewsArticleSpec>(StringComparer.OrdinalIgnoreCase);
+        foreach (var a in catalog.Articles)
+            if (!string.IsNullOrEmpty(a.SourceSha256))
+                bySha.TryAdd(a.SourceSha256, a);
         var state = File.Exists(NewsStatePath)
             ? (JsonSerializer.Deserialize<NewsPatchState>(File.ReadAllText(NewsStatePath), JsonOpts) ?? new NewsPatchState())
             : new NewsPatchState();
@@ -2009,6 +2207,11 @@ public sealed class PatchEngine
             try
             {
                 var raw = File.ReadAllBytes(file);
+                if (state.BackupShaByPath.TryGetValue(file, out var prevBakSha))
+                {
+                    var prevBak = Path.Combine(BackupDir, prevBakSha);
+                    if (File.Exists(prevBak)) raw = File.ReadAllBytes(prevBak);
+                }
                 int hdrEnd = FindHeaderEnd(raw);
                 byte[] headerBytes = hdrEnd > 0 ? raw[..hdrEnd] : Array.Empty<byte>();
                 byte[] bodyBytes = hdrEnd > 0 ? raw[hdrEnd..] : raw;

@@ -240,7 +240,7 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button x:Name="BtnCheckUpdate" Content="v2.5.0 · ตรวจอัปเดต" Cursor="Hand" Margin="0,0,12,0" VerticalAlignment="Center" Click="BtnCheckUpdate_Click">
+                        <Button x:Name="BtnCheckUpdate" Content="v0.6.26-th.1 · ตรวจอัปเดต" Cursor="Hand" Margin="0,0,12,0" VerticalAlignment="Center" Click="BtnCheckUpdate_Click">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="bd" Background="#2EFFFFFF" BorderBrush="#66FFFFFF" BorderThickness="1" CornerRadius="11" Padding="11,3">
@@ -375,17 +375,34 @@
                                         </Grid>
                                     </Grid>
 
-                                    <!-- Row: Launch Official Launcher (Primary CTA) -->
+                                    <!-- Row: Launch Game Directly (Primary CTA) -->
                                     <Grid Height="54">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
-                                            <TextBlock Text="เปิดเกมผ่าน Official Launcher" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
-                                            <TextBlock Text="เปิดผ่านตัว Launcher ทางการของ Yostar และเลือกภาษาญี่ปุ่นตามปกติ" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="เข้าเกม (เปิดตรง ไม่ผ่าน Launcher)" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="Launcher ทางการจะเช็กไฟล์ทับเมื่อติดตั้งภาษาไทย จึงเปิดตัวเกมโดยตรงแทน" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
                                         <Button Grid.Column="1" x:Name="BtnLaunchGame" Content="เข้าเกม" Style="{StaticResource GamePrimaryPill}" VerticalAlignment="Center" Click="BtnLaunchGame_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <!-- Row: Local Wiki & QA Tool -->
+                                    <Grid Height="52">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="เปิด Local Wiki &amp; QA Tool" FontSize="13.5" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="อ่านเนื้อเรื่อง ตัวละคร ไอเทม และแก้คำแปลไทยแบบออฟไลน์ (story_reader.html)" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnOpenWiki" Content="เปิด Wiki" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnOpenWiki_Click"/>
                                     </Grid>
                                 </StackPanel>
 
@@ -402,7 +419,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
-                                            <TextBlock Text="ฟอนต์ไทยสำหรับ CPDD (LINE Seed Sans TH)" FontSize="13.5" Foreground="{StaticResource TextRow}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="ฟอนต์ไทยสำหรับ CPDD (MiSans Thai + Noto Serif Thai)" FontSize="13.5" Foreground="{StaticResource TextRow}" TextTrimming="CharacterEllipsis"/>
                                             <TextBlock x:Name="TxtCpddFontsDetail" Text="ติดตั้งเฉพาะฟอนต์ไทย (static_package) ไม่ชนกับ CPDD" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
                                         <Button Grid.Column="1" x:Name="BtnCpddFonts" Content="ติดตั้งฟอนต์" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnCpddFonts_Click"/>
@@ -425,6 +442,10 @@
                                         <Button Grid.Column="1" x:Name="BtnOpenCpdd" Content="เปิด CPDD" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnOpenCpdd_Click"/>
                                     </Grid>
                                 </StackPanel>
+
+                                <!-- Font License Credits Footer -->
+                                <TextBlock Margin="10,10,10,2" FontSize="10" Foreground="{StaticResource TextSub}" TextWrapping="Wrap" LineHeight="15"
+                                           Text="ฟอนต์ไทยในเกม: MiSans Thai © Xiaomi (MiSans Font License) · Noto Serif Thai, Noto Sans Thai, Noto Sans © The Noto Project Authors (SIL OFL 1.1; Noto Sans Thai + Noto Sans สังเคราะห์เป็น Azur Thai UI) — ฟอนต์หน้าต่างโปรแกรม: LINE Seed Sans TH © LY Corporation (SIL OFL 1.1)"/>
                             </StackPanel>
                         </ScrollViewer>
 
@@ -477,6 +498,16 @@
                                                     <TextBlock Text="ลดแรงสั่นสะเทือนกล้องร่วมในการต่อสู้ให้เป็น 0 (ast_camera6DShake)" FontSize="10.5" Foreground="{StaticResource TextSub}" TextTrimming="CharacterEllipsis"/>
                                                 </StackPanel>
                                                 <Button Grid.Column="1" x:Name="BtnModCameraShake" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModCameraShake_Click"/>
+                                                <Rectangle Grid.ColumnSpan="2" Height="1" Fill="{StaticResource DividerLine}" VerticalAlignment="Bottom" Margin="4,0,0,0"/>
+                                            </Grid>
+
+                                            <Grid Height="50">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
+                                                    <TextBlock Text="ปิด Camera Smoothing" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                                    <TextBlock Text="ลดอาการหน่วงและเด้งตามหลังเวลาหันกล้องในแผนที่ (no_camera_smoothing)" FontSize="10.5" Foreground="{StaticResource TextSub}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" x:Name="BtnModCameraSmoothing" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModCameraSmoothing_Click"/>
                                             </Grid>
                                         </StackPanel>
                                     </Border>
@@ -577,8 +608,21 @@
                                     <Grid Height="54">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
+                                            <TextBlock Text="บังคับเปิดเกมด้วย DX11 (Upscaler Options)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock Text="ส่งพารามิเตอร์ -force-d3d11 ตอนเปิดเกม สำหรับใช้งานคู่กับ OptiScaler / DLSS / FSR" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="BtnModForceDx11" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModForceDx11_Click"/>
+                                        <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+                                            <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>
+                                            <Rectangle Width="3" Height="3" Fill="#8A929E" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Height="54">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
                                             <TextBlock Text="แปลประกาศข่าวในเกมเป็นภาษาไทย (In-Game News)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
-                                            <TextBlock Text="แปลประกาศอีเวนต์และข่าวสารในแคชของเกมทั้ง 25 บทความเป็นภาษาไทย (เปิดหน้าประกาศในเกมอย่างน้อย 1 ครั้งก่อน)" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="แปลประกาศอีเวนต์และข่าวสารในแคชของเกมทั้ง 32 บทความเป็นภาษาไทย (เปิดหน้าประกาศในเกมอย่างน้อย 1 ครั้งก่อน)" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
                                         <Button Grid.Column="1" x:Name="BtnModThaiNews" Content="เปิดใช้งาน" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnModThaiNews_Click"/>
                                         <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
@@ -590,8 +634,8 @@
                                     <Grid Height="54">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,14,0">
-                                            <TextBlock Text="ฟอนต์ไทยเฉพาะสำหรับ CPDD (LINE Seed Sans TH)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
-                                            <TextBlock x:Name="TxtModCpddFontsSub" Text="ลงเฉพาะ static_package (3 ไฟล์) โดยไม่แตะไฟล์ของ CPDD" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="ฟอนต์ไทยเฉพาะสำหรับ CPDD (MiSans Thai + Noto Serif Thai)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                            <TextBlock x:Name="TxtModCpddFontsSub" Text="ลงเฉพาะ static_package (3 ไฟล์) เพื่อใช้คู่กับไฟล์ th.language-pack.json.gz ใน CPDD" FontSize="10.5" Foreground="{StaticResource TextSub}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
                                         <Button Grid.Column="1" x:Name="BtnModCpddFonts" Content="ติดตั้งฟอนต์" Style="{StaticResource GameActionPill}" VerticalAlignment="Center" Click="BtnCpddFonts_Click"/>
                                     </Grid>
@@ -657,19 +701,19 @@
                                     </Grid>
                                 </Grid>
 
-                                <!-- Row 3: Launcher & Direct Launch -->
+                                <!-- Row 3: Official Launcher (for game updates) -->
                                 <Grid Height="66">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,12,0">
-                                        <TextBlock Text="Official Launcher และเปิดเกมโดยตรง" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
+                                        <TextBlock Text="Official Launcher (สำหรับอัปเดตตัวเกม)" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextRow}"/>
                                         <TextBlock x:Name="TxtLauncherPath" Text="" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                                         <Button x:Name="BtnSetLauncher" Content="ตั้งค่า Launcher" Style="{StaticResource GameCompactPill}" Margin="0,0,8,0" Click="BtnSetLauncher_Click"/>
-                                        <Button x:Name="BtnOpenDirect" Content="เปิด .exe ตรง" Style="{StaticResource GameCompactPill}" Click="BtnOpenDirect_Click"/>
+                                        <Button x:Name="BtnOpenDirect" Content="เปิด Launcher" Style="{StaticResource GameCompactPill}" Click="BtnOpenDirect_Click"/>
                                     </StackPanel>
                                     <Grid Grid.ColumnSpan="2" VerticalAlignment="Bottom">
                                         <Rectangle Height="1" Fill="{StaticResource DividerLine}" Margin="8,0,0,0"/>

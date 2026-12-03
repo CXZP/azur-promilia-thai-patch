@@ -162,7 +162,7 @@ public partial class MainWindow : Window
             bool en = !busy;
             BtnApplyThai.IsEnabled = en;
             BtnRestoreJp.IsEnabled = en;
-            BtnCpddFonts.IsEnabled = en && (PatchEngine.HasEmbeddedPayload || _lastStatus?.FontsOnlyActive == true);
+            BtnCpddFonts.IsEnabled = en;
             BtnOpenCpdd.IsEnabled = en;
             BtnLaunchGame.IsEnabled = en;
             BtnOpenDirect.IsEnabled = en;
@@ -179,6 +179,7 @@ public partial class MainWindow : Window
             BtnModMotionBlur.IsEnabled = en;
             BtnModRadialBlur.IsEnabled = en;
             BtnModCameraShake.IsEnabled = en;
+            BtnModCameraSmoothing.IsEnabled = en;
             BtnModTaa.IsEnabled = en;
             BtnModCameraFade.IsEnabled = en;
             BtnModHideUid.IsEnabled = en;
@@ -186,8 +187,9 @@ public partial class MainWindow : Window
             BtnModShaderWait.IsEnabled = en;
             BtnModGcSlice.IsEnabled = en;
             BtnModHdr.IsEnabled = en;
-            BtnModThaiNews.IsEnabled = en && (PatchEngine.HasNewsCatalog || _lastStatus?.ThaiNewsApplied == true);
-            BtnModCpddFonts.IsEnabled = en && (PatchEngine.HasEmbeddedPayload || _lastStatus?.FontsOnlyActive == true);
+            BtnModForceDx11.IsEnabled = en;
+            BtnModThaiNews.IsEnabled = en;
+            BtnModCpddFonts.IsEnabled = en;
             BtnResetMods.IsEnabled = en;
         });
     }
@@ -209,7 +211,9 @@ public partial class MainWindow : Window
         TxtGamePath.Text = string.IsNullOrWhiteSpace(_config.GameRoot) ? "(ยังไม่ได้เลือกโฟลเดอร์เกม)" : _config.GameRoot;
         bool isEmbedded = PatchEngine.IsEmbeddedSource(_config.ThaiModRoot);
         TxtModSourcePath.Text = isEmbedded
-            ? $"ฝังในตัวแอป (Built-in · {_lastStatus.ModBuildLabel})"
+            ? (PatchEngine.IsPayloadAvailableLocally
+                ? $"แพ็กเกจมาตรฐาน ({_lastStatus.ModBuildLabel})"
+                : "ดาวน์โหลดอัตโนมัติจาก GitHub Releases (ThaiPatchPayload.bin)")
             : (string.IsNullOrWhiteSpace(_config.ThaiModRoot) ? "(ยังไม่ได้เลือก)" : _config.ThaiModRoot);
         BtnUseEmbedded.Visibility = (!isEmbedded && PatchEngine.HasEmbeddedPayload) ? Visibility.Visible : Visibility.Collapsed;
 
@@ -227,9 +231,15 @@ public partial class MainWindow : Window
             TxtModReady.Text = "ติดตั้งแพตช์ภาษาไทย";
             TxtModReady.Foreground = BrushFromHex("#23272F");
             var modName = isEmbedded
-                ? "ฝังในตัวแอป (Built-in)"
+                ? "แพ็กเกจภาษาไทย (พร้อมติดตั้ง)"
                 : Path.GetFileName(PatchEngine.NormPath(_config.ThaiModRoot));
             TxtModDetail.Text = $"{modName} · {_lastStatus.ModFileCount} ไฟล์ · {_lastStatus.ModBuildLabel}";
+        }
+        else if (isEmbedded)
+        {
+            TxtModReady.Text = "ติดตั้งแพตช์ภาษาไทย (โหลดจาก GitHub อัตโนมัติ)";
+            TxtModReady.Foreground = BrushFromHex("#23272F");
+            TxtModDetail.Text = "จะดาวน์โหลด ThaiPatchPayload.bin พร้อมตรวจ SHA-256 จาก GitHub อัตโนมัติเมื่อกดติดตั้ง";
         }
         else
         {
@@ -288,17 +298,8 @@ public partial class MainWindow : Window
             BtnCpddFonts.Style = (Style)FindResource("GameActivePill");
             BtnModCpddFonts.Content = "มีในแพตช์แล้ว";
             BtnModCpddFonts.Style = (Style)FindResource("GameActivePill");
-            TxtCpddFontsDetail.Text = "แพตช์ภาษาไทยเต็มรูปแบบมีฟอนต์ LINE Seed Sans TH อยู่ในตัวแล้ว";
+            TxtCpddFontsDetail.Text = "แพตช์ภาษาไทยเต็มรูปแบบมีฟอนต์ MiSans Thai + Noto Serif Thai อยู่ในตัวแล้ว";
             TxtModCpddFontsSub.Text = "แพตช์ภาษาไทยเต็มรูปแบบมีฟอนต์ไทยอยู่ในตัวแล้ว";
-        }
-        else if (!PatchEngine.HasEmbeddedPayload)
-        {
-            BtnCpddFonts.Content = "ยังไม่มีในรุ่นนี้";
-            BtnCpddFonts.Style = (Style)FindResource("GameActionPill");
-            BtnModCpddFonts.Content = "ยังไม่มีในรุ่นนี้";
-            BtnModCpddFonts.Style = (Style)FindResource("GameActionPill");
-            TxtCpddFontsDetail.Text = "รุ่นนี้ยังไม่มีไฟล์ฟอนต์ไทยในตัว";
-            TxtModCpddFontsSub.Text = "รุ่นนี้ยังไม่มีไฟล์ฟอนต์ไทยในตัว";
         }
         else
         {
@@ -307,13 +308,14 @@ public partial class MainWindow : Window
             BtnModCpddFonts.Content = "ติดตั้งฟอนต์";
             BtnModCpddFonts.Style = (Style)FindResource("GameActionPill");
             TxtCpddFontsDetail.Text = "ติดตั้งเฉพาะฟอนต์ไทย (static_package) ไม่ชนกับ CPDD";
-            TxtModCpddFontsSub.Text = "ลงเฉพาะ static_package (3 ไฟล์) โดยไม่แตะไฟล์ของ CPDD";
+            TxtModCpddFontsSub.Text = "ลงเฉพาะ static_package (3 ไฟล์) เพื่อใช้คู่กับไฟล์ th.language-pack.json.gz ใน CPDD";
         }
 
         // Optional mods (asset + registry + boot.config)
         StyleModToggleButton(BtnModMotionBlur, _lastStatus.ActiveAssetMods.Contains("disable_motion_blur"));
         StyleModToggleButton(BtnModRadialBlur, _lastStatus.ActiveAssetMods.Contains("disable_radial_blur"));
         StyleModToggleButton(BtnModCameraShake, _lastStatus.ActiveAssetMods.Contains("disable_shared_camera_shake"));
+        StyleModToggleButton(BtnModCameraSmoothing, _lastStatus.ActiveAssetMods.Contains("no_camera_smoothing"));
         StyleModToggleButton(BtnModTaa, _lastStatus.TaaDisabled);
         StyleModToggleButton(BtnModCameraFade, _lastStatus.ActiveAssetMods.Contains("no_camera_fade"));
         StyleModToggleButton(BtnModHideUid, _lastStatus.ActiveAssetMods.Contains("hide_hud_uid"));
@@ -321,15 +323,8 @@ public partial class MainWindow : Window
         StyleModToggleButton(BtnModShaderWait, _lastStatus.ActiveBootMods.Contains("low_shader_wait"));
         StyleModToggleButton(BtnModGcSlice, _lastStatus.ActiveBootMods.Contains("low_gc_slice"));
         StyleModToggleButton(BtnModHdr, _lastStatus.ActiveBootMods.Contains("hdr_display"));
+        StyleModToggleButton(BtnModForceDx11, _config.ForceDx11);
         StyleModToggleButton(BtnModThaiNews, _lastStatus.ThaiNewsApplied);
-        if (!PatchEngine.HasNewsCatalog && !_lastStatus.ThaiNewsApplied)
-            BtnModThaiNews.Content = "ยังไม่มีในรุ่นนี้";
-        if (!_isBusy)
-        {
-            BtnModThaiNews.IsEnabled = PatchEngine.HasNewsCatalog || _lastStatus.ThaiNewsApplied;
-            BtnCpddFonts.IsEnabled = PatchEngine.HasEmbeddedPayload || _lastStatus.FontsOnlyActive;
-            BtnModCpddFonts.IsEnabled = PatchEngine.HasEmbeddedPayload || _lastStatus.FontsOnlyActive;
-        }
 
         if (logCheck)
         {
@@ -511,6 +506,10 @@ public partial class MainWindow : Window
         SetBusy(true);
         try
         {
+            if (PatchEngine.IsEmbeddedSource(_config.ThaiModRoot) && !PatchEngine.IsPayloadAvailableLocally)
+            {
+                await _updater.DownloadPayloadAsync(PatchEngine.CachedPayloadPath, (p, t) => SetProgress(p, t), AppendJournal);
+            }
             await Task.Run(() => _engine.ApplyThai(_config, (p, t) => SetProgress(p, t), AppendJournal));
             RefreshAll();
         }
@@ -567,6 +566,10 @@ public partial class MainWindow : Window
         SetBusy(true);
         try
         {
+            if (!_lastStatus.FontsOnlyActive && !PatchEngine.IsPayloadAvailableLocally)
+            {
+                await _updater.DownloadPayloadAsync(PatchEngine.CachedPayloadPath, (p, t) => SetProgress(p, t), AppendJournal);
+            }
             if (_lastStatus.FontsOnlyActive)
             {
                 await Task.Run(() => _engine.RemoveThaiFontsForCpdd(_config, (p, t) => SetProgress(p, t), AppendJournal));
@@ -615,6 +618,7 @@ public partial class MainWindow : Window
     private void BtnModMotionBlur_Click(object sender, RoutedEventArgs e) => ToggleAssetMod("disable_motion_blur");
     private void BtnModRadialBlur_Click(object sender, RoutedEventArgs e) => ToggleAssetMod("disable_radial_blur");
     private void BtnModCameraShake_Click(object sender, RoutedEventArgs e) => ToggleAssetMod("disable_shared_camera_shake");
+    private void BtnModCameraSmoothing_Click(object sender, RoutedEventArgs e) => ToggleAssetMod("no_camera_smoothing");
     private void BtnModCameraFade_Click(object sender, RoutedEventArgs e) => ToggleAssetMod("no_camera_fade");
     private void BtnModHideUid_Click(object sender, RoutedEventArgs e) => ToggleAssetMod("hide_hud_uid");
 
@@ -654,6 +658,17 @@ public partial class MainWindow : Window
     private void BtnModGcSlice_Click(object sender, RoutedEventArgs e) => ToggleBootMod("low_gc_slice");
     private void BtnModHdr_Click(object sender, RoutedEventArgs e) => ToggleBootMod("hdr_display");
 
+    private void BtnModForceDx11_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isBusy) return;
+        _config.ForceDx11 = !_config.ForceDx11;
+        _engine.SaveConfig(_config);
+        AppendJournal(_config.ForceDx11
+            ? "เปิดใช้งานการบังคับ DX11 (-force-d3d11) สำหรับ Upscaler แล้ว"
+            : "ปิดการบังคับ DX11 (ใช้โหมดกราฟิกปกติของเกม)");
+        RefreshAll();
+    }
+
     private async void BtnModThaiNews_Click(object sender, RoutedEventArgs e)
     {
         if (_isBusy) return;
@@ -687,6 +702,34 @@ public partial class MainWindow : Window
         {
             SetProgress(0, "", visible: false);
             SetBusy(false);
+        }
+    }
+
+    private async void BtnOpenWiki_Click(object sender, RoutedEventArgs e)
+    {
+        var baseDir = AppContext.BaseDirectory;
+        string[] candidates =
+        {
+            Path.Combine(baseDir, "story_reader.html"),
+            Path.Combine(baseDir, "cleanroom_th", "story_reader.html"),
+            Path.GetFullPath(Path.Combine(baseDir, "..", "cleanroom_th", "story_reader.html")),
+            @"C:\Users\Tinnapat\audiostack\tools\AzurPromiliaThaiPatcher\cleanroom_th\story_reader.html",
+        };
+        var found = candidates.FirstOrDefault(File.Exists);
+        if (found is null)
+        {
+            await ShowModalAsync("ไม่พบไฟล์ Local Wiki", "ไม่พบไฟล์ story_reader.html ในโฟลเดอร์เดียวกับตัวแอปหรือ cleanroom_th/", kind: "warning");
+            return;
+        }
+        try
+        {
+            Process.Start(new ProcessStartInfo(found) { UseShellExecute = true });
+            AppendJournal($"เปิด Local Wiki: {found}");
+        }
+        catch (Exception ex)
+        {
+            AppendJournal($"เปิด Local Wiki ไม่สำเร็จ: {ex.Message}");
+            await ShowModalAsync("เปิด Local Wiki ไม่สำเร็จ", ex.Message, kind: "error");
         }
     }
 
@@ -741,6 +784,47 @@ public partial class MainWindow : Window
 
     private async void BtnLaunchGame_Click(object sender, RoutedEventArgs e)
     {
+        var exe = Path.Combine(_config.GameRoot, "AzurPromiliaJP.exe");
+        if (!File.Exists(exe))
+        {
+            await ShowModalAsync("ไม่พบตัวเกม", "ไม่พบ AzurPromiliaJP.exe ในโฟลเดอร์เกม กรุณาเลือกโฟลเดอร์เกมในแท็บ 'ตำแหน่งไฟล์'", kind: "warning");
+            return;
+        }
+
+        var argList = new List<string>();
+        var cfgJson = Path.Combine(_config.GameRoot, "game-launcher-config.json");
+        if (File.Exists(cfgJson))
+        {
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(cfgJson));
+                if (doc.RootElement.TryGetProperty("params", out var prms) && prms.ValueKind == System.Text.Json.JsonValueKind.Array)
+                {
+                    foreach (var p in prms.EnumerateArray())
+                    {
+                        var s = p.GetString();
+                        if (!string.IsNullOrWhiteSpace(s)) argList.Add(s);
+                    }
+                }
+            }
+            catch { }
+        }
+        if (argList.Count == 0) argList.Add("-start=azurpromilia_launcher");
+        if (_config.ForceDx11 && !argList.Contains("-force-d3d11", StringComparer.OrdinalIgnoreCase))
+            argList.Add("-force-d3d11");
+
+        var args = string.Join(" ", argList);
+        AppendJournal($"กำลังเปิดเกมโดยตรง (ไม่ผ่าน Official Launcher): {exe} {args}");
+        Process.Start(new ProcessStartInfo(exe)
+        {
+            Arguments = args,
+            WorkingDirectory = _config.GameRoot,
+            UseShellExecute = true
+        });
+    }
+
+    private async void BtnOpenDirect_Click(object sender, RoutedEventArgs e)
+    {
         if (!string.IsNullOrWhiteSpace(_config.LauncherExe) && File.Exists(_config.LauncherExe))
         {
             AppendJournal($"กำลังเปิด Official Launcher: {_config.LauncherExe}");
@@ -757,22 +841,6 @@ public partial class MainWindow : Window
                 kind: "warning", isConfirm: true, okText: "เลือกไฟล์"))
                 BtnSetLauncher_Click(sender, e);
         }
-    }
-
-    private async void BtnOpenDirect_Click(object sender, RoutedEventArgs e)
-    {
-        var exe = Path.Combine(_config.GameRoot, "AzurPromiliaJP.exe");
-        if (!File.Exists(exe))
-        {
-            await ShowModalAsync("ไม่พบตัวเกม", "ไม่พบ AzurPromiliaJP.exe ในโฟลเดอร์เกม", kind: "warning");
-            return;
-        }
-        AppendJournal($"กำลังเปิดเกมโดยตรง: {exe}");
-        Process.Start(new ProcessStartInfo(exe)
-        {
-            WorkingDirectory = _config.GameRoot,
-            UseShellExecute = true
-        });
     }
 
     private void BtnSetLauncher_Click(object sender, RoutedEventArgs e)

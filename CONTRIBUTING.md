@@ -36,8 +36,8 @@ The new Thai kit comes from **CXZP's independent clean-room contribution** ([#28
 
 Both share the same clean-room Thai translation master (plain Unicode, no Private Use characters or `U+200B` in the source JSON):
 
-- **CPDD's version (`language-th-20261202-v0.6.23`):** hosted directly inside [CPDD](https://github.com/Lani27/azur-promilia-english-patch) (`v0.6.23+`). Accepts plain Unicode submissions that keep the same spacing, line breaks, placeholders and tags as the kit.
-- **This fork's version:** built from the same clean-room Thai master, adding HarfBuzz/PUA cluster shaping, `U+200B` Thai word-wrapping, Thai UI graphics and wording polish tuned for in-game readability.
+- **CPDD's version (`language-th-20261202-v0.6.23`):** hosted directly inside [CPDD](https://github.com/Lani27/azur-promilia-english-patch) (`v0.6.23+`, currently `68,174 / 72,213` matched with `4,039` English fallbacks while awaiting the `20261202.5` refresh).
+- **This fork's version:** covers all **72,213 / 72,213 (100%)** entries on content `3330236` from the same clean-room master, adding HarfBuzz/PUA cluster shaping, `U+200B` Thai word-wrapping, news translated from CPDD's English news, and pairing with CPDD's English UI graphics while waiting for Thai UI graphics contributors.
 
 ## Where to send your work
 
@@ -78,44 +78,44 @@ If the patcher crashes, has trouble restoring or recovering, or a mod misbehaves
 
 ## ภาษาไทย
 
-ขอบคุณที่อยากช่วย!
+ขอบคุณที่แวะมาช่วยกันนะ!
 
-fork นี้ตั้งขึ้นมาช่วยงานภาษาไทยของ Azur Promilia โดยซิงก์ตาม [CPDD (Lani27/azur-promilia-english-patch)](https://github.com/Lani27/azur-promilia-english-patch) และใช้ฐานคำแปล clean-room ชุดเดียวกัน ทำตามเวลาว่าง อาจตอบช้าหรือหยุดไปบ้างเป็นช่วงๆ
+fork นี้ทำไว้ช่วยดูแลฝั่งภาษาไทยของ Azur Promilia โดยซิงก์ตาม [CPDD (Lani27/azur-promilia-english-patch)](https://github.com/Lani27/azur-promilia-english-patch) และใช้ฐานคำแปล clean-room ชุดเดียวกัน ทำตามเวลาว่าง อาจตอบช้าหรือพักไปเป็นช่วง ๆ
 
-### ภาษาไทยสองเวอร์ชันที่ใช้ฐานเดียวกัน
+### ภาษาไทยสองฝั่งที่ใช้ฐานเดียวกัน
 
 ทั้งสองฝั่งใช้ไฟล์คำแปล clean-room ฐานเดียวกัน (Unicode ปกติ ไม่มี PUA หรือ `U+200B` ในไฟล์ JSON กลาง):
 
-- **เวอร์ชันของ CPDD (`language-th-20261202-v0.6.23`):** เปิดให้โหลดใช้ตรงใน [CPDD](https://github.com/Lani27/azur-promilia-english-patch) ตั้งแต่รุ่น `v0.6.23` ขึ้นไป (68,174 รายการตรงกับแคตตาล็อก + 4,039 รายการรอตรวจใน `translator-files-20261202.5`)
-- **เวอร์ชันของ fork นี้:** ใช้คำแปลชุดเดียวกัน แต่เพิ่มการจัดสระวรรณยุกต์ด้วย HarfBuzz/PUA, การตัดคำไทยด้วย `U+200B`, งานภาพ UI ภาษาไทย และการเกลาคำให้อ่านเป็นธรรมชาติในเกม
+- **ฝั่ง CPDD (`language-th-20261202-v0.6.23`):** โหลดใช้ตรงใน [CPDD](https://github.com/Lani27/azur-promilia-english-patch) ตั้งแต่รุ่น `v0.6.23` ขึ้นไป (ตอนนี้ตรงแล้ว `68,174 / 72,213` รายการ อีก `4,039` รายการ fallback เป็นอังกฤษรออัปโหลดชุด `20261202.5` รอบถัดไป)
+- **ฝั่ง fork นี้:** ฐานคำแปลครอบคลุม `content 3330236` ครบ **72,213 / 72,213 (100%)** แล้ว ใช้คำแปลชุดเดียวกันแต่เกลาการแสดงผลเพิ่มให้สวยและอ่านรู้เรื่องที่สุดในเกม ทั้งจัดสระวรรณยุกต์ด้วย HarfBuzz/PUA, ตัดคำไทยด้วย `U+200B`, แปลข่าวเกมต่อจากอังกฤษของ CPDD และใช้ร่วมกับภาพ UI อังกฤษของ CPDD ไปก่อนระหว่างรอคนมาช่วยแบกภาพ UI ภาษาไทย
 
 ### ส่งงานที่ไหนดี
 
 ได้ทั้งสองทาง:
 
 1. **ส่งตรงที่ CPDD:** โหลดชุด **ไทย** รุ่นล่าสุดจาก **[translator-files-20261202.5](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/translator-files-20261202.5)** แล้วส่งผ่านฟอร์ม **[Translation submission](https://github.com/Lani27/azur-promilia-english-patch/issues/new?template=translation.yml)**
-2. **ส่งที่นี่ก่อน:** เปิด issue แบบ **Thai Translation** ใน repo นี้ (ส่งภาพหน้าจอพร้อมโน้ตสั้นๆ ได้เลย) คำแก้จะเก็บเป็น Unicode ปกติเพื่อให้ส่งต่อให้ CPDD และใช้กับ fork นี้ได้พร้อมกัน
+2. **ส่งที่นี่ก่อน:** เปิด issue แบบ **Thai Translation** ใน repo นี้ (ส่งภาพหน้าจอพร้อมโน้ตสั้น ๆ ได้เลย) คำแก้จะเก็บเป็น Unicode ปกติเพื่อให้ส่งต่อให้ CPDD และใช้กับ fork นี้ได้พร้อมกัน
 
-คำแปลไทยชุดเก่าถูกถอนเพราะส่วนหนึ่งคัดลอกมาจากคำแปลของคนอื่น ([issue #8](https://github.com/Lani27/azur-promilia-english-patch/issues/8)) ขอความร่วมมือไม่นำคำแปลของคนอื่นมาวางซ้ำ
+คำแปลไทยชุดเก่าถูกถอนเพราะบางส่วนคัดลอกมาจากของคนอื่น ([issue #8](https://github.com/Lani27/azur-promilia-english-patch/issues/8)) รบกวนอย่าเอาคำแปลของคนอื่นมาแปะซ้ำนะ
 
 ### รูป UI ภาษาไทย
 
-งานภาพของ CPDD ตอนนี้มีแต่ภาษาอังกฤษ รูปภาษาไทยส่งที่ fork นี้ได้เลย:
+ตอนนี้พึ่งภาพภาษาอังกฤษของ CPDD ไปก่อน (ใช้คู่กับคำแปลไทยของ fork) ใครอยากมาช่วยแบกงานภาพ UI ภาษาไทย ส่งมาที่ fork นี้ได้เลย:
 
-1. หารูปที่อยากทำใน [docs/THAI_UI_GRAPHICS.md](docs/THAI_UI_GRAPHICS.md) ในนั้นมีรายการรูปทุกรูปที่เกมแยกไว้ตามภาษา พร้อมขนาดและไฟล์เกมที่เก็บรูปนั้น
-2. รูปอยู่ในไฟล์เกมที่เข้ารหัสไว้ ถ้ายังไม่มีรูปที่ต้องใช้ เปิด issue มาถามได้เลย เดี๋ยวช่วยหาให้
+1. หารูปที่อยากทำใน [docs/THAI_UI_GRAPHICS.md](docs/THAI_UI_GRAPHICS.md) มีรายการรูปทุกรูปที่เกมแยกตามภาษา พร้อมขนาดและชื่อไฟล์เกม
+2. รูปอยู่ในไฟล์เกมที่เข้ารหัสไว้ ถ้ายังไม่มีรูปต้นฉบับ เปิด issue มาถามได้เลย เดี๋ยวช่วยดึงให้
 3. ใช้ขนาดพิกเซลเท่าเดิม (`W × H`) และเซฟเป็น PNG พื้นใส (`RGBA`)
 4. ส่งผ่านฟอร์ม **Thai UI Graphics**
 
 ### แจ้งบั๊กของ patcher
 
-ถ้า patcher ค้าง คืนค่าหรือกู้คืนไม่ได้ หรือม็อดทำงานแปลกๆ เปิด issue ด้วยฟอร์ม **Bug Report** แล้วแนบบันทึกจากแท็บ **บันทึก** มาด้วย (ลบ path ส่วนตัวออกได้ตามสบาย)
+ถ้า patcher ค้าง คืนค่าหรือกู้คืนไม่ได้ หรือม็อดทำงานแปลก ๆ เปิด issue ด้วยฟอร์ม **Bug Report** แล้วแนบบันทึกจากแท็บ **บันทึก** มาด้วย (ลบ path ส่วนตัวออกได้ตามสบาย)
 
 ### แก้โค้ด
 
 1. fork repo แล้วแตก branch จาก `main`
 2. เช็กว่า `dotnet build AzurPromiliaThaiPatcher\AzurPromiliaThaiPatcher.csproj -c Release` บิลด์ผ่านโดยไม่มี warning
-3. ถ้าแก้ `PatchEngine.cs` ระบบสำรองและคืนค่า หรือส่วนที่จัดการ payload ลองกับสำเนาเกม JP ที่ยังไม่แก้อะไร แทนเกมที่เล่นอยู่จริง
+3. ถ้าแก้ `PatchEngine.cs` ระบบสำรอง/คืนค่า หรือส่วนจัดการ payload ลองกับสำเนาเกม JP เปล่าก่อน แทนเกมที่เล่นจริง
 4. อย่าแก้ไฟล์ manifest ของ upstream (`channel.json`, `languages.json`, `android-channel.json`) เพื่อให้ซิงก์ตาม upstream ได้ตลอด
 5. เปิด pull request บอกว่าแก้อะไรและทดสอบยังไง
 

@@ -2,20 +2,20 @@
 
 [ภาษาไทยอยู่ด้านล่าง](#ภาษาไทย)
 
-Source code for the Thai patch installer for **Azur Promilia JP** (Build `3273853`): a single-file WPF app (.NET 10) that works offline.
+Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.26-th.1`, aligned with CPDD `v0.6.26` / content `3330236`): a lightweight single-file WPF app (.NET 10, `~978 KB`) that automatically downloads `ThaiPatchPayload.bin` (`125.9 MB`) from GitHub Releases with SHA-256 verification.
 
-> [!IMPORTANT]
-> This folder has no Thai translation yet. `ThaiPatchPayload.bin` (the embedded Thai text and fonts) and `NewsThaiCatalog.json` (Thai in-game news) were removed because they were built from the withdrawn translation. The buttons that need them stay off until new files exist.
+> [!NOTE]
+> The clean-room Thai translation (`72,213 / 72,213`, 100% on content `3330236`) and `32` Thai in-game news articles are ready. Binary payload `ThaiPatchPayload.bin` is hosted in GitHub Releases (`v0.6.26-th.1`) and cached automatically in `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`.
 
 ## What works in this code
 - **Backup and restore:** original JP files are backed up with SHA-256 checks before every change, and can be restored to Japanese.
-- **Recovery after an interrupted install:** a checkpoint is saved before each file is written; if the app closes mid-way, the next launch offers a recover button.
-- **Install from a folder or ZIP:** use a Thai mod you're allowed to use, from the "ตำแหน่งไฟล์" tab.
-- **10 optional mods:**
-  - Motion sickness: disable Motion Blur, Radial Blur and camera shake
-  - Visual and UI: disable TAA, no character fade with expanded pitch, hide the on-screen UID
-  - Performance (`boot.config`): Async Shaders (DX11), lower async shader wait, lower GC time slice, HDR Display
-- **Removing old add-ons:** if you turned on Thai news or the Thai font for CPDD with an old release, its remove button still works.
+- **CPDD `English Graphic Replacement` coexistence:** patches `0release_default_package_3330236.bytes` in-place (`manifest_patch` + auto MD5) so Thai text installs cleanly on top of CPDD's English UI graphics and optional mods.
+- **Direct game launch & Local Wiki:** primary **เข้าเกม** button launches `AzurPromiliaJP.exe` directly (with optional `-force-d3d11` for upscalers), plus an **เปิด Wiki** button for `story_reader.html`.
+- **12 optional mods (rebased for Build `3330236`):**
+  - Motion sickness: disable Motion Blur, Radial Blur, Shared Camera Shake, and Camera Smoothing
+  - Visual and UI: disable TAA, no character fade with expanded pitch, hide HUD UID
+  - Performance & Display: Async Shaders (DX11), lower async shader wait, lower GC time slice, HDR Display, Force DX11 (`-force-d3d11`)
+  - In-Game News: 32 clean-room Thai announcements (`NewsThaiCatalog.json`)
 
 ## Building
 You'll need the .NET 10 SDK on Windows.
@@ -30,20 +30,20 @@ dotnet publish AzurPromiliaThaiPatcher.csproj -c Release -r win-x64 --no-self-co
 
 ## ภาษาไทย
 
-โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (Build `3273853`) เป็นแอป WPF (.NET 10) ไฟล์เดียว ทำงานแบบออฟไลน์
+โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (`v0.6.26-th.1`, วิ่งตามเลขรุ่น CPDD `v0.6.26` / content `3330236`) เป็นแอป WPF (.NET 10) ไฟล์เดียวขนาดเบา (`~978 KB`) ที่ดาวน์โหลด `ThaiPatchPayload.bin` (`125.9 MB`) จาก GitHub Releases พร้อมตรวจ SHA-256 อัตโนมัติ
 
-> [!IMPORTANT]
-> โฟลเดอร์นี้ยังไม่มีคำแปลภาษาไทย ไฟล์ `ThaiPatchPayload.bin` (ข้อความไทยและฟอนต์ที่ฝังในแอป) กับ `NewsThaiCatalog.json` (ข่าวในเกมภาษาไทย) ถูกเอาออก เพราะสร้างจากคำแปลชุดที่ถอนไป ปุ่มที่ต้องใช้ไฟล์พวกนี้จึงยังปิดอยู่ จนกว่าจะมีไฟล์ชุดใหม่
+> [!NOTE]
+> คำแปลไทยชุด clean-room (`72,213 / 72,213` ครบ 100% บน content `3330236`) และข่าวในเกม `32` บทความพร้อมใช้งานแล้ว ไฟล์ `ThaiPatchPayload.bin` แยกโฮสต์ไว้บน GitHub Releases (`v0.6.26-th.1`) และแคชอัตโนมัติใน `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`
 
 ### ใช้อะไรได้บ้าง
 - **สำรองและคืนค่า:** สำรองไฟล์ต้นฉบับ JP พร้อมตรวจ SHA-256 ก่อนแก้ทุกครั้ง และคืนค่าเป็นภาษาญี่ปุ่นได้
-- **กู้คืนเมื่อติดตั้งค้าง:** บันทึก checkpoint ก่อนเขียนแต่ละไฟล์ ถ้าแอปปิดกลางทาง เปิดใหม่จะมีปุ่มกู้คืนให้
-- **ติดตั้งจากโฟลเดอร์หรือ ZIP:** ใช้ม็อดภาษาไทยที่คุณใช้ได้ ผ่านแท็บ "ตำแหน่งไฟล์"
-- **ม็อดเสริม 10 รายการ:**
-  - ลดอาการเวียนหัว: ปิด Motion Blur, ปิด Radial Blur, ปิดกล้องสั่น
+- **ใช้งานร่วมกับ CPDD `English Graphic Replacement` ได้:** แก้ตาราง `0release_default_package_3330236.bytes` แบบ in-place (`manifest_patch` + MD5 อัตโนมัติ) ลงภาษาไทยทับภาพ UI อังกฤษและม็อดเสริมของ CPDD ได้โดยไม่ชนกัน
+- **เปิดเกมตรง & Local Wiki:** ปุ่ม **เข้าเกม** เปิด `AzurPromiliaJP.exe` โดยตรง (รองรับ `-force-d3d11` สำหรับ Upscaler) พร้อมปุ่ม **เปิด Wiki** (`story_reader.html`)
+- **ม็อดเสริม 12 รายการ (อัปเดต offset ตรง Build `3330236`):**
+  - ลดอาการเวียนหัว: ปิด Motion Blur, ปิด Radial Blur, ปิดกล้องสั่น, ปิด Camera Smoothing
   - ภาพและ UI: ปิด TAA, ไม่ซ่อนตัวละครเมื่อซูมใกล้และขยายมุมก้มเงย, ซ่อนเลข UID บนหน้าจอ
-  - ประสิทธิภาพ (`boot.config`): Async Shaders (DX11), ลดเวลารอ Async Shader, ลดเวลา GC ต่อรอบ, เปิด HDR Display
-- **ถอนของเดิม:** ถ้าเคยเปิดข่าวไทยหรือฟอนต์ไทยสำหรับ CPDD ด้วยรุ่นเก่า ปุ่มถอนยังใช้ได้
+  - ประสิทธิภาพและจอภาพ: Async Shaders (DX11), ลดเวลารอ Async Shader, ลดเวลา GC ต่อรอบ, เปิด HDR Display, บังคับเปิดเกมด้วย DX11 (`-force-d3d11`)
+  - ข่าวในเกม: แปลประกาศข่าวภาษาไทยครบ 32 บทความ (`NewsThaiCatalog.json`)
 
 ### วิธีบิลด์
 ต้องมี .NET 10 SDK บน Windows
