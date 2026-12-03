@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sequence": 1796224609585,
+  "sequence": 1796224609586,
   "state": "ready",
   "minimum_patcher": "0.6.26",
   "latest_patcher": "0.6.26",
@@ -36,14 +36,14 @@
   "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.26",
   "reason": "Fixes the false update-check failure when cache cleanup is deferred during launch, and adds the optional dorm NPC camera override.",
   "data": {
-    "version": "patcher-0.6.24-20261203",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.24-20261203/english-data.zip",
-    "size": 12668311,
-    "sha256": "3763d25a30f475dd02abedf686ef68ba65aa1a87c50b84f3468a235f55665e87",
+    "version": "kibo-genes-20261204",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-kibo-genes-20261204/english-data.zip",
+    "size": 12667702,
+    "sha256": "85ce4e8ff6bb13b976e58508b151b265142ae463dca5e78c9c4fb1a27f3c5cb6",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12569694,
-        "sha256": "f9dfdb97a405c7a8d197616a080f408a5e87eb16ef9bd00e47e48ab6abbf390a"
+        "size": 12569056,
+        "sha256": "b0e9ea641dfc6123baea313884597fb795b718a1264cf1d7316df83fd481fe8e"
       },
       "mapping.json": {
         "size": 594566,
