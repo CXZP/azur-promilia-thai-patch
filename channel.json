@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609582,
+  "sequence": 1796224609583,
   "state": "ready",
-  "minimum_patcher": "0.6.22",
-  "latest_patcher": "0.6.23",
+  "minimum_patcher": "0.6.24",
+  "latest_patcher": "0.6.24",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -33,21 +33,21 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.23",
-  "reason": "Patcher 0.6.23 supports the updated French and Indonesian packs and new German, Thai and Korean packs.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.24",
+  "reason": "Patcher 0.6.24 fixes Wine/Proton window startup and adds optional Special Kibo indicators with V/9 hotkeys.",
   "data": {
-    "version": "patcher-0.6.23-20261202",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.23-20261202/english-data.zip",
-    "size": 12667148,
-    "sha256": "ad8ed6172684b5b9cf2425d7c1d3f42f5c74efdec3bc8c2f7daa31cb4b119043",
+    "version": "patcher-0.6.24-20261203",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-patcher-0.6.24-20261203/english-data.zip",
+    "size": 12668311,
+    "sha256": "3763d25a30f475dd02abedf686ef68ba65aa1a87c50b84f3468a235f55665e87",
     "files": {
       "english.catalog.json.gz": {
         "size": 12569694,
-        "sha256": "147816e976994a64813323de29d629ea4d56b90a06d9e79923ca1effc1250a3b"
+        "sha256": "f9dfdb97a405c7a8d197616a080f408a5e87eb16ef9bd00e47e48ab6abbf390a"
       },
       "mapping.json": {
-        "size": 586419,
-        "sha256": "a5c9a98b310fb0df72c3d781b12b8c413b1fe92ee1939676afbd5aa31124751a"
+        "size": 594566,
+        "sha256": "46a6ea29fe1113f8ce86956d7d2d4fc59a2553cd4c7b1440b1e91d965df91e5f"
       }
     },
     "news": {
