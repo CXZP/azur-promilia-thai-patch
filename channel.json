@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609586,
+  "sequence": 1796224609588,
   "state": "ready",
-  "minimum_patcher": "0.6.26",
-  "latest_patcher": "0.6.26",
+  "minimum_patcher": "0.6.27",
+  "latest_patcher": "0.6.27",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -21,6 +21,7 @@
     "public-news-http-cache-v1",
     "reviewed-full-text-camera-v1",
     "source-context-sha256",
+    "unity-duel-card-tag-bounds-v1",
     "unity-duel-tag-stacking-v1",
     "unity-graphics-bc3-v1",
     "unity-packed-csv-jp-v1",
@@ -33,21 +34,21 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.26",
-  "reason": "Fixes the false update-check failure when cache cleanup is deferred during launch, and adds the optional dorm NPC camera override.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.27",
+  "reason": "Dialogue spacing, Kibo duel tag bounds and reviewed item/name terminology.",
   "data": {
-    "version": "kibo-genes-20261204",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-kibo-genes-20261204/english-data.zip",
-    "size": 12667702,
-    "sha256": "85ce4e8ff6bb13b976e58508b151b265142ae463dca5e78c9c4fb1a27f3c5cb6",
+    "version": "spacing-duel-glossary-20261204",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-spacing-duel-glossary-20261204/english-data.zip",
+    "size": 12682687,
+    "sha256": "27e694a9c53471b8d9161432570875f497021031386feab4cac5112048c8b64a",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12569056,
-        "sha256": "b0e9ea641dfc6123baea313884597fb795b718a1264cf1d7316df83fd481fe8e"
+        "size": 12569671,
+        "sha256": "ece893de3f648e63f9e846631e4c6452a823e981a36144754dc8e6a17cd71cf3"
       },
       "mapping.json": {
-        "size": 594566,
-        "sha256": "46a6ea29fe1113f8ce86956d7d2d4fc59a2553cd4c7b1440b1e91d965df91e5f"
+        "size": 748721,
+        "sha256": "0f1b43d7a0529f338bbc890a3e2475d9851ed30a1d2353b40aa496987a44b958"
       }
     },
     "news": {
