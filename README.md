@@ -1,10 +1,12 @@
-# Azur Promilia English — v0.6.26
+# Azur Promilia English — v0.6.27
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.26/AzurPromiliaEnglish.exe)** from the [v0.6.26 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.26).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.27/AzurPromiliaEnglish.exe)** from the [v0.6.27 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.27).
+
+Version 0.6.27 bundles Korean/Thai patcher fonts, fixes the Korean startup-screen loading error, makes optional news-cache failures non-blocking with clearer diagnostics, and improves dialogue spacing, Kibo layouts, and terminology. Close the game and launcher, update the patcher, check for updates, then **Apply English / Apply translation**. Korean startup was confirmed in-game; English, Korean and Thai install/reapply/switch/restore checks passed. Specific dialogue/Kibo layouts and Thai live startup still need visual confirmation.
 
 Version 0.6.26 adds the dorm-only NPC camera override to **No Camera Fade + Wider Pitch** and fixes the misleading update-check failure caused by deferred cache cleanup. Existing no-fade users: close the game and launcher, keep the option selected, click **Install selected**, then restart. The dorm override uses the existing managed helper with no Lua; masks are restored when leaving the dorm or changing cameras. **In-game dorm verification remains pending.**
 
@@ -29,13 +31,13 @@ Version 0.6.17 corrects the message shown when content versions match without a 
 3. For English, select **Apply English**. For another language, choose **Settings → Game language**, wait for its download, then select **Apply translation**.
 4. Apply automatically handles supported content downloads and repairs, restores recognized patches, then reapplies your language and mods. Select **Launch game**; it checks live game content again before starting and prompts if a content update is needed, alongside translation/news and patcher updates. It uses the game's normal graphics mode, or DX11 when an Upscaler Options setup is installed.
 
-**Broken installation after an update or repair?** Update to v0.6.26, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
+**Broken installation after an update or repair?** Update to v0.6.27, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-patcher-0.6.24-20261203) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves the existing content and adds the equipment/farm layout fixes plus 35 source-checked Xiangzi/Balni name corrections. Farm labels and equipment descriptions retain their full English wording. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
+The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-spacing-duel-glossary-20261204) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves earlier content, including Kibo gene corrections, and adds 289 reviewed text corrections, 117 glossary additions/corrections, and dialogue/Kibo layout improvements. Farm labels and equipment descriptions retain their full English wording. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
 
 ## Game languages
 
-English and seven community languages use the same patcher. Select **Settings → Game language**, wait for the download, then **Apply translation**. Use **0.6.23 or newer** for the new French, Indonesian, German, Thai and Korean packs. No separate language-specific patcher is needed.
+English and seven community languages use the same patcher. Select **Settings → Game language**, wait for the download, then **Apply translation**. Use **0.6.27 or newer**, especially for the Korean startup and bundled-font fixes. No separate language-specific patcher is needed.
 
 Indonesian contributors: **rukathebest (Discord)** and **[iotagumi-bit](https://github.com/iotagumi-bit)** ([#27](https://github.com/Lani27/azur-promilia-english-patch/issues/27)).
 French contributors: **tonax. (Discord) / [TonySanchezD](https://github.com/TonySanchezD) (GitHub)** and **[pedrokarim](https://github.com/pedrokarim) (GitHub)**.
@@ -79,7 +81,15 @@ Submit a complete or partial ZIP through **[Translation submission](https://gith
 
 ## Updates
 
-**New in v0.6.26:**
+**New in v0.6.27:**
+
+- Bundled Korean and Thai patcher fonts to prevent missing-character boxes.
+- Fixed the reproduced Korean startup-screen loading error by giving expanded font archives distinct cache filenames.
+- Optional AP-NEWS failures now warn instead of blocking game launch, with clearer news-cache diagnostics.
+- Improved dialogue-choice hover alignment, Kibo management labels, and Kibo Duel tag layouts.
+- Fixed missing spaces in dialogue and standardized names such as Aeolian, Kibo eggs, fruits, seeds, and related descriptions.
+
+**Previous v0.6.26 changes:**
 
 - **No Camera Fade + Wider Pitch:** adds a dorm-only NPC camera override, with camera-mask restoration on exit and camera changes. Existing installations can upgrade through **Install selected** without toggling the option off. In-game dorm behavior remains unverified.
 - **Update-check warning fixed:** deferred cache cleanup is recorded in the journal instead of incorrectly showing “Update check could not be completed.” Genuine online update failures still offer verified saved data.
