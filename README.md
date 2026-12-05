@@ -1,10 +1,16 @@
-# Azur Promilia English — v0.6.28
+# Azur Promilia English — v0.6.29
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.28/AzurPromiliaEnglish.exe)** from the [v0.6.28 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.28).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.29/AzurPromiliaEnglish.exe)** from the [v0.6.29 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.29).
+
+Version 0.6.29 reduces First Person and Hide HUD processing overhead and removes OptiScaler's dependency on Windows `tar.exe`. A pinned standalone extractor downloads automatically and is checked before use. Existing First Person/Hide HUD installations are recognized and can upgrade safely.
+
+Close the game and official launcher, update the patcher, then tick your installed First Person and/or Hide HUD mods on **Mods** and choose **Install selected** to apply the performance update. **Z**, **8**, and **0** are unchanged; runtime toggles still start off and reset on logout/loading. New HUD elements may take up to 250 ms to hide. No FPS cap or VSync setting is changed.
+
+Automated runtime, upgrade/restoration and real-archive extraction checks passed. Actual in-game FPS recovery and an actual Windows 10 run remain unverified.
 
 Version 0.6.28 adds two independent experimental mods: **First Person** and **Hide HUD**. Close the game and official launcher, update the patcher, then select either or both on the **Mods** page and click **Install selected**. **Z** toggles first person, **8** toggles the world HUD, and **0** restores both. Both toggles start off and reset on logout/loading; menus remain available. In-game toggles do not change patcher settings or recovery files. These additions do not include the separate camera-distance or adjustable FOV experiments. **In-game visual verification is pending.**
 
