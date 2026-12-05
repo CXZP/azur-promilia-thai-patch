@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609590,
+  "sequence": 1796224609591,
   "state": "ready",
   "minimum_patcher": "0.6.27",
-  "latest_patcher": "0.6.28",
+  "latest_patcher": "0.6.29",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -34,8 +34,8 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.28",
-  "reason": "Optional First Person and Hide HUD mods with session reset and recovery checks.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.29",
+  "reason": "First Person and Hide HUD performance improvements; standalone OptiScaler extraction for Windows 10.",
   "data": {
     "version": "crops-kibo-skills-20261205",
     "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-crops-kibo-skills-20261205/english-data.zip",
