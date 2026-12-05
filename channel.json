@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sequence": 1796224609588,
+  "sequence": 1796224609589,
   "state": "ready",
   "minimum_patcher": "0.6.27",
   "latest_patcher": "0.6.27",
@@ -37,14 +37,14 @@
   "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.27",
   "reason": "Dialogue spacing, Kibo duel tag bounds and reviewed item/name terminology.",
   "data": {
-    "version": "spacing-duel-glossary-20261204",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-spacing-duel-glossary-20261204/english-data.zip",
-    "size": 12682687,
-    "sha256": "27e694a9c53471b8d9161432570875f497021031386feab4cac5112048c8b64a",
+    "version": "crops-kibo-skills-20261205",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-crops-kibo-skills-20261205/english-data.zip",
+    "size": 12684460,
+    "sha256": "dfeed6850ac54bc7d2754308b26ac2021cd31dc597c22d775750c4c3abbdfa43",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12569671,
-        "sha256": "ece893de3f648e63f9e846631e4c6452a823e981a36144754dc8e6a17cd71cf3"
+        "size": 12571509,
+        "sha256": "2888f932c012aea7b196f4ac51aa2ff7f2eb2919be56f5f8c7919a02191d5e56"
       },
       "mapping.json": {
         "size": 748721,
