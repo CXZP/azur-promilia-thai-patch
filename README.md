@@ -1,10 +1,14 @@
-# Azur Promilia English — v0.6.27
+# Azur Promilia English — v0.6.28
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.27/AzurPromiliaEnglish.exe)** from the [v0.6.27 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.27).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.28/AzurPromiliaEnglish.exe)** from the [v0.6.28 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.28).
+
+Version 0.6.28 adds two independent experimental mods: **First Person** and **Hide HUD**. Close the game and official launcher, update the patcher, then select either or both on the **Mods** page and click **Install selected**. **Z** toggles first person, **8** toggles the world HUD, and **0** restores both. Both toggles start off and reset on logout/loading; menus remain available. In-game toggles do not change patcher settings or recovery files. These additions do not include the separate camera-distance or adjustable FOV experiments. **In-game visual verification is pending.**
+
+Credit: **camera.firstperson 0.1.2 by horizon8964**, from [modulus-dot/azurpromilia-toolbox 1.5.6](https://github.com/modulus-dot/azurpromilia-toolbox). Adapted to the existing managed helper; no Lua host. The upstream MIT notice is included in the release's `FONT-LICENSES.txt`.
 
 Version 0.6.27 bundles Korean/Thai patcher fonts, fixes the Korean startup-screen loading error, makes optional news-cache failures non-blocking with clearer diagnostics, and improves dialogue spacing, Kibo layouts, and terminology. Close the game and launcher, update the patcher, check for updates, then **Apply English / Apply translation**. Korean startup was confirmed in-game; English, Korean and Thai install/reapply/switch/restore checks passed. Specific dialogue/Kibo layouts and Thai live startup still need visual confirmation.
 
