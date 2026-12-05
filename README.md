@@ -1,10 +1,21 @@
-# Azur Promilia English — v0.6.29
+# Azur Promilia English — v0.6.30
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.29/AzurPromiliaEnglish.exe)** from the [v0.6.29 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.29).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.30/AzurPromiliaEnglish.exe)** from the [v0.6.30 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.30).
+
+Version 0.6.30 adds **Cutscene Skip** and optimizes Combat Comfort.
+
+- **Cutscene Skip:** Enables the SKIP button in scenes that do not offer it natively. Clicking directly requests the active story's native skip routine, without a confirmation page. This is more invasive and higher risk than the other mods and may affect story progression. The ready_v9 behavior was confirmed working in an in-game test; this does not establish compatibility with every scene.
+- **Combat Comfort:** Removes redundant radial/scan blur cleanup calls for each particle. Setup and native lifecycle cleanup remain intact, along with the existing shake/blur suppression. No in-game FPS improvement is claimed.
+
+Close the game and official launcher, update the patcher, then select **Cutscene Skip** on Mods and choose **Install selected**. To update an existing Combat Comfort installation, select **Skill triggered shake and blur** and choose **Install selected**. Both use normal receipt-backed installation and removal. Restore any active session-only trial with its original launcher before using the patcher.
+
+Translation data and other mod behavior are unchanged. No streaming-buffer, camera-distance, FOV, frame-cap or VSync change is included.
+
+Validation: 448 Rust tests and two isolated game-copy install/reapply/restore tests passed. All 192 emitted helper combinations passed their runtime or lifecycle checks. The exact packaged executable passed read-only audit, UI startup, online updates and byte-exact English reapply/restoration. No in-game FPS improvement is claimed.
 
 Version 0.6.29 reduces First Person and Hide HUD processing overhead and removes OptiScaler's dependency on Windows `tar.exe`. A pinned standalone extractor downloads automatically and is checked before use. Existing First Person/Hide HUD installations are recognized and can upgrade safely.
 
