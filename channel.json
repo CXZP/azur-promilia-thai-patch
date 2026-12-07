@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sequence": 1796224609592,
+  "sequence": 1796224609593,
   "state": "ready",
   "minimum_patcher": "0.6.27",
   "latest_patcher": "0.6.30",
@@ -35,16 +35,16 @@
     "unity-ui-text-flow-v1"
   ],
   "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.30",
-  "reason": "Optional Cutscene Skip mod and reduced Combat Comfort particle cleanup overhead.",
+  "reason": "English translations for Japanese game build 3386147.",
   "data": {
-    "version": "crops-kibo-skills-20261205",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-crops-kibo-skills-20261205/english-data.zip",
-    "size": 12684460,
-    "sha256": "dfeed6850ac54bc7d2754308b26ac2021cd31dc597c22d775750c4c3abbdfa43",
+    "version": "game-update-3386147-20261207",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-game-update-3386147-20261207/english-data.zip",
+    "size": 12685144,
+    "sha256": "054b09ab4dc184f9d52ec945d0f9d3bbebc9ce9ee42813b35906ba4c7f20b728",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12571509,
-        "sha256": "2888f932c012aea7b196f4ac51aa2ff7f2eb2919be56f5f8c7919a02191d5e56"
+        "size": 12571995,
+        "sha256": "1346a88e9e4f15c19e38512fd03f90681ee75446bec9f42bf5eed3c4985a9632"
       },
       "mapping.json": {
         "size": 748721,
@@ -60,12 +60,12 @@
     "schema": 1,
     "launcher_version": "1.0.2",
     "packages": {
-      "default_package": 3330236,
-      "raw_base_package": 3330236,
-      "raw_nostreaming_package": 3330236,
-      "raw_streaming_package": 3330236,
+      "default_package": 3386147,
+      "raw_base_package": 3386147,
+      "raw_nostreaming_package": 3386147,
+      "raw_streaming_package": 3386147,
       "static_package": 3075915
     },
-    "verified_at": "2026-12-02T11:45:37+00:00"
+    "verified_at": "2026-12-07T11:36:08+00:00"
   }
 }
