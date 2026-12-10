@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609593,
+  "sequence": 1796224609594,
   "state": "ready",
-  "minimum_patcher": "0.6.27",
-  "latest_patcher": "0.6.30",
+  "minimum_patcher": "0.6.31",
+  "latest_patcher": "0.6.31",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -12,6 +12,8 @@
     "declarative-mapping-v1",
     "declarative-static-ui-locations-v1",
     "gameplay-label-wrap-v1",
+    "gameplay-positioned-text-flow-v1",
+    "gameplay-ruby-inline-v1",
     "hud-uid-runtime-opacity-v1",
     "hud-uid-visibility-v1",
     "mmap-jp-v1",
@@ -34,38 +36,38 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.30",
-  "reason": "English translations for Japanese game build 3386147.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.31",
+  "reason": "Required profile and document rendering fixes; reviewed translations for Japanese build 3421686.",
   "data": {
-    "version": "game-update-3386147-20261207",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-game-update-3386147-20261207/english-data.zip",
-    "size": 12685144,
-    "sha256": "054b09ab4dc184f9d52ec945d0f9d3bbebc9ce9ee42813b35906ba4c7f20b728",
+    "version": "full-review-20261210",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-full-review-20261210/english-data.zip",
+    "size": 12683054,
+    "sha256": "d3291c7c59e1b720a7d9fa66e00391447feb79dc6dcd423badd1d6bf813b237b",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12571995,
-        "sha256": "1346a88e9e4f15c19e38512fd03f90681ee75446bec9f42bf5eed3c4985a9632"
+        "size": 12568830,
+        "sha256": "9128ef1dd84ffa2f3ac59762c5786d7afcbe28f53f6b8b8fb287632d89a35a57"
       },
       "mapping.json": {
-        "size": 748721,
-        "sha256": "0f1b43d7a0529f338bbc890a3e2475d9851ed30a1d2353b40aa496987a44b958"
+        "size": 753878,
+        "sha256": "ca96e6b3a6cf059427f1115981326315d804fe874de31040291a8b02ae60f127"
       }
     },
     "news": {
-      "size": 79252,
-      "sha256": "80c996a1606d88dd3e844f2da5971f82319197942b3b2366f0647326ff761dd3"
+      "size": 82891,
+      "sha256": "3b7724ad72607cf4cf321551c919f8c10f04a55f495e466cc14c58877905e454"
     }
   },
   "game_content": {
     "schema": 1,
     "launcher_version": "1.0.2",
     "packages": {
-      "default_package": 3386147,
-      "raw_base_package": 3386147,
-      "raw_nostreaming_package": 3386147,
-      "raw_streaming_package": 3386147,
+      "default_package": 3421686,
+      "raw_base_package": 3421686,
+      "raw_nostreaming_package": 3421686,
+      "raw_streaming_package": 3421686,
       "static_package": 3075915
     },
-    "verified_at": "2026-12-07T11:36:08+00:00"
+    "verified_at": "2026-12-10T13:53:59+00:00"
   }
 }
