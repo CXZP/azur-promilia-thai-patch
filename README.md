@@ -1,10 +1,35 @@
-# Azur Promilia English — v0.6.30
+# Azur Promilia English — v0.6.33
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.30/AzurPromiliaEnglish.exe)** from the [v0.6.30 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.30).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.33/AzurPromiliaEnglish.exe)** from the [v0.6.33 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.33).
+
+## Zoom and FOV (0.6.33)
+
+Adds **Zoom and FOV** as an optional mod. Tick it to show two separate sliders:
+
+- **Zoom:** 3.5–10, in steps of 0.1. The lower endpoint preserves each camera's native distance; world, combat and mount cameras move toward distance 10 as the slider increases.
+- **FOV:** 60–70 degrees, in steps of 1. The original FOV is 60 degrees.
+
+The first selection uses **Zoom 10 / FOV 70**, matching the previous camera trial.
+Close the game and official launcher, select the mod and adjust the sliders,
+then choose **Install selected**. Repeat Install selected after changing either
+slider. Uninstall restores the original settings while preserving translations
+and other mods. The separate camera trial launcher is no longer needed for
+these two settings; restore any session-only trial before using normal mod controls.
+
+Works through the existing saved settings and transactional recovery flow,
+including coexistence with No Camera Fade, Camera Smoothing and managed mods.
+Translation data and community language releases are unchanged.
+
+Automated verification covers source-bound camera fields, temporary-copy
+installation, slider changes, reapplication, coexistence and exact restoration.
+The bundled sliders have not yet received an in-game visual check.
+
+## Earlier releases
+
 
 Version 0.6.30 adds **Cutscene Skip** and optimizes Combat Comfort.
 
