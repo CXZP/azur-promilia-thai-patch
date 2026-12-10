@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609594,
+  "sequence": 1796224609595,
   "state": "ready",
-  "minimum_patcher": "0.6.31",
-  "latest_patcher": "0.6.31",
+  "minimum_patcher": "0.6.32",
+  "latest_patcher": "0.6.32",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,21 +36,21 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.31",
-  "reason": "Required profile and document rendering fixes; reviewed translations for Japanese build 3421686.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.32",
+  "reason": "Required support for new English graphics, UI fixes and optional mount/combat interaction mods.",
   "data": {
-    "version": "full-review-20261210",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-full-review-20261210/english-data.zip",
-    "size": 12683054,
-    "sha256": "d3291c7c59e1b720a7d9fa66e00391447feb79dc6dcd423badd1d6bf813b237b",
+    "version": "graphics-mods-20261211",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-graphics-mods-20261211/english-data.zip",
+    "size": 12795058,
+    "sha256": "86625d323af6e123b9890409ffd64c181b92a138621f63f8406552b9d5d2c821",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12568830,
-        "sha256": "9128ef1dd84ffa2f3ac59762c5786d7afcbe28f53f6b8b8fb287632d89a35a57"
+        "size": 12672798,
+        "sha256": "e32b1c9e92933edb5d0cc0ae6f7725a098b600e2de9976efbee1ffeb0f11e3e7"
       },
       "mapping.json": {
-        "size": 753878,
-        "sha256": "ca96e6b3a6cf059427f1115981326315d804fe874de31040291a8b02ae60f127"
+        "size": 831568,
+        "sha256": "a8f7ac71be57b0811283a4e9f7a6f5eadea41a5ed391ed6e11d4b32797cd4e8f"
       }
     },
     "news": {
@@ -68,6 +68,6 @@
       "raw_streaming_package": 3421686,
       "static_package": 3075915
     },
-    "verified_at": "2026-12-10T13:53:59+00:00"
+    "verified_at": "2026-12-10T17:57:02+00:00"
   }
 }
