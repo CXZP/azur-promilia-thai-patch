@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1796224609595,
+  "sequence": 1796224609596,
   "state": "ready",
   "minimum_patcher": "0.6.32",
-  "latest_patcher": "0.6.32",
+  "latest_patcher": "0.6.33",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,8 +36,8 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.32",
-  "reason": "Required support for new English graphics, UI fixes and optional mount/combat interaction mods.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.33",
+  "reason": "Optional Zoom and FOV mod with separate adjustable sliders.",
   "data": {
     "version": "graphics-mods-20261211",
     "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-graphics-mods-20261211/english-data.zip",
