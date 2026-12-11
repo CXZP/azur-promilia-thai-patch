@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sequence": 1796224609596,
+  "sequence": 1796987100806,
   "state": "ready",
   "minimum_patcher": "0.6.32",
   "latest_patcher": "0.6.33",
@@ -39,10 +39,10 @@
   "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.33",
   "reason": "Optional Zoom and FOV mod with separate adjustable sliders.",
   "data": {
-    "version": "graphics-mods-20261211",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-graphics-mods-20261211/english-data.zip",
-    "size": 12795058,
-    "sha256": "86625d323af6e123b9890409ffd64c181b92a138621f63f8406552b9d5d2c821",
+    "version": "news-20261211",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-news-20261211/english-data.zip",
+    "size": 12824435,
+    "sha256": "23371a10c040c27f6bd59f8dd14d2ec27db4c206dfb441474258b40bd7324006",
     "files": {
       "english.catalog.json.gz": {
         "size": 12672798,
@@ -54,8 +54,8 @@
       }
     },
     "news": {
-      "size": 82891,
-      "sha256": "3b7724ad72607cf4cf321551c919f8c10f04a55f495e466cc14c58877905e454"
+      "size": 159755,
+      "sha256": "b3d6b0579af9972b02805900af4a286bb08d37262e10d5ec8e6c7041fe103817"
     }
   },
   "game_content": {
