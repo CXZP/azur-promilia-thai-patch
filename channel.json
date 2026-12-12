@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1797092852653,
+  "sequence": 1797092852654,
   "state": "ready",
   "minimum_patcher": "0.6.32",
-  "latest_patcher": "0.6.34",
+  "latest_patcher": "0.6.35",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,8 +36,8 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.34",
-  "reason": "Faster patching and mod changes, with an activity bar and elapsed time.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.35",
+  "reason": "Fixes mod installs with duplicate archives and improves error reports.",
   "data": {
     "version": "text-fixes-20261213",
     "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-text-fixes-20261213/english-data.zip",
