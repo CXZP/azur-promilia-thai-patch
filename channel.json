@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1797092852654,
+  "sequence": 1797092852655,
   "state": "ready",
   "minimum_patcher": "0.6.32",
-  "latest_patcher": "0.6.35",
+  "latest_patcher": "0.6.36",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,8 +36,8 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.35",
-  "reason": "Fixes mod installs with duplicate archives and improves error reports.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.36",
+  "reason": "Repairs built-in game archives after HTTP 404, improves self-updates and detects custom fonts automatically.",
   "data": {
     "version": "text-fixes-20261213",
     "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-text-fixes-20261213/english-data.zip",
@@ -69,5 +69,10 @@
       "static_package": 3075915
     },
     "verified_at": "2026-12-10T17:57:02+00:00"
+  },
+  "patcher_asset": {
+    "version": "0.6.36",
+    "size": 92186624,
+    "sha256": "5371a5f49b393f5bf045bef4b72ad827a3f5eea5c5e7256155452af1e3f14134"
   }
 }
