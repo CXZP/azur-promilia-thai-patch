@@ -1,10 +1,22 @@
-# Azur Promilia English — v0.6.33
+# Azur Promilia English — v0.6.34
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.33/AzurPromiliaEnglish.exe)** from the [v0.6.33 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.33).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.34/AzurPromiliaEnglish.exe)** from the [v0.6.34 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.34).
+
+## Faster patching and mod changes (0.6.34)
+
+Close the game and official launcher, update the patcher, then choose **Apply English** or **Apply translation** once. The first run can take longer while it rebuilds your files.
+
+- Faster startup and patching, especially when reusing a custom font.
+- Repeat Apply can skip a rebuild when the installed files, settings, and translation data still match.
+- Supported camera and combat mod changes can update just the affected files. Some combinations still need a full rebuild.
+- The patch journal now shows a moving activity bar and elapsed time.
+- Updated the Cutscene Skip helper. If you need to switch back to an older patcher, remove Cutscene Skip or restore the game with this version first.
+
+This update is optional. Translation data and community language packs are unchanged.
 
 ## Zoom and FOV (0.6.33)
 
