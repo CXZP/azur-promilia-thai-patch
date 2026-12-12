@@ -1,10 +1,19 @@
-# Azur Promilia English — v0.6.34
+# Azur Promilia English — v0.6.35
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.34/AzurPromiliaEnglish.exe)** from the [v0.6.34 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.34).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.35/AzurPromiliaEnglish.exe)** from the [v0.6.35 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.35).
+
+## Mod archive fix (0.6.35)
+
+Fixed a mod installation error when the game keeps both a built-in and a downloaded copy of the same archive. This could affect **Disable Radial Blur**, **Disable Shared Camera Shake**, and other mods that use both copies.
+
+- Mod changes and full rebuilds now track both copies separately and keep their recovery records.
+- Mod error logs list the requested mods. Conflicting targets now report the stage and a safe file label.
+
+Close the game and official launcher, update the patcher, then retry **Install selected**. Keep your existing recovery files. Translation data and community language packs are unchanged by this release.
 
 ## Faster patching and mod changes (0.6.34)
 
