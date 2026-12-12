@@ -1,10 +1,18 @@
-# Azur Promilia English — v0.6.35
+# Azur Promilia English — v0.6.36
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.35/AzurPromiliaEnglish.exe)** from the [v0.6.35 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.35).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.36/AzurPromiliaEnglish.exe)** from the [v0.6.36 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.36).
+
+## Custom fonts, updates and game repair (0.6.36)
+
+- **Custom fonts** now appear in the font list automatically. Under **Mods → Change Font**, click **Open fonts folder**, copy in your TTF or OTF files, then return to the patcher. You can also click **Refresh fonts**. Saved fonts stay available after **Remove all mods**.
+- **Patcher updates** now retry interrupted downloads, use a fallback when the GitHub API is unavailable, and show clearer errors.
+- **Game repair** checks verified local copies first. If the game servers return HTTP 404 for a built-in archive, the patcher can now retrieve it from the official JP launcher service and verify it before installation.
+
+If your older patcher cannot update, close it and replace the old EXE with **AzurPromiliaEnglish.exe** from this release. Keep your patcher data and recovery files. If you hit the game archive error, close the game and launcher, then retry **Apply English** or **Apply translation**.
 
 ## Mod archive fix (0.6.35)
 
