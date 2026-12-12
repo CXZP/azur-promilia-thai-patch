@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sequence": 1796987100807,
+  "sequence": 1797092852653,
   "state": "ready",
   "minimum_patcher": "0.6.32",
   "latest_patcher": "0.6.34",
@@ -39,14 +39,14 @@
   "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.34",
   "reason": "Faster patching and mod changes, with an activity bar and elapsed time.",
   "data": {
-    "version": "news-20261211",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-news-20261211/english-data.zip",
-    "size": 12824435,
-    "sha256": "23371a10c040c27f6bd59f8dd14d2ec27db4c206dfb441474258b40bd7324006",
+    "version": "text-fixes-20261213",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-text-fixes-20261213/english-data.zip",
+    "size": 12824390,
+    "sha256": "8832b4b57bd719d3602d5cc66c719c76023ea1aaa5320f9eeb42c4b6e6588b6f",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12672798,
-        "sha256": "e32b1c9e92933edb5d0cc0ae6f7725a098b600e2de9976efbee1ffeb0f11e3e7"
+        "size": 12672760,
+        "sha256": "a2deeb82f7fa7c1ef41c209a814b0d704606edbdf353b7f050bd435719fc42b0"
       },
       "mapping.json": {
         "size": 831568,
