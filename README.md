@@ -79,7 +79,9 @@ Version 0.6.17 corrects the message shown when content versions match without a 
 
 **Broken installation after an update or repair?** Update to v0.6.27, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [published English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-spacing-duel-glossary-20261204) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves earlier content, including Kibo gene corrections, and adds 289 reviewed text corrections, 117 glossary additions/corrections, and dialogue/Kibo layout improvements. Farm labels and equipment descriptions retain their full English wording. The patcher includes this English data for first use; later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
+The [current English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-news-20261211) and [English base kit](https://github.com/Lani27/azur-promilia-english-patch/releases/download/translator-files-20261212.1/translator-kit.zip) share **72,244 entries**.
+
+The [December 4 English release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-spacing-duel-glossary-20261204) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves earlier content, including Kibo gene corrections, and adds 289 reviewed text corrections, 117 glossary additions/corrections, and dialogue/Kibo layout improvements. Farm labels and equipment descriptions retain their full English wording. Later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
 
 ## Game languages
 
@@ -93,19 +95,19 @@ New independent Thai translation: **[CXZP](https://github.com/CXZP)** ([#28](htt
 German translation: **[Y4mikuro](https://github.com/Y4mikuro)** and their assisting friend ([#4](https://github.com/Lani27/azur-promilia-english-patch/issues/4)).
 Korean translation: **[jinhhyoun-ctrl](https://github.com/jinhhyoun-ctrl)** ([#20](https://github.com/Lani27/azur-promilia-english-patch/issues/20)).
 
-Exact-match coverage against the current **72,213-entry English catalog**:
+The table shows exact matches against the **72,244 English entries** in `news-20261211`.
 
 | Language | Translated | English fallback |
 | --- | ---: | ---: |
-| Français | 68,756 | 3,457 |
-| Bahasa Indonesia | 69,150 | 3,063 |
-| Deutsch | 65,519 | 6,694 |
-| ไทย | 68,140 | 4,073 |
-| 한국어 | 65,802 | 6,411 |
-| Español | 68,409 | 3,804 |
-| Português (Brasil) | 66,456 | 5,757 |
+| Français | 65,951 | 6,293 |
+| Bahasa Indonesia | 63,594 | 8,650 |
+| Deutsch | 60,877 | 11,367 |
+| ไทย | 65,850 | 6,394 |
+| 한국어 | 60,944 | 11,300 |
+| Español | 63,138 | 9,106 |
+| Português (Brasil) | 61,544 | 10,700 |
 
-Missing, conflicting and changed-reference entries use matching English; their previous wording remains available in the contributor review files. All seven languages keep their published packs; the table shows their matches against the 0.6.24 English reference. Corrected name entries whose English reference changed fall back to the current English until their packs are refreshed.
+The patcher uses English for missing entries and changed references. The contributor review files preserve previous wording. The editable kits also flag formatting problems for review.
 
 **Visual checks pending:** Thai shaping, combining marks, wrapping and legacy interface text, and Korean legacy interface text still need in-game confirmation. The new Thai pack is an independent clean-room contribution from CXZP; the previously withdrawn submission remains withdrawn ([#8](https://github.com/Lani27/azur-promilia-english-patch/issues/8#issuecomment-7229327535)).
 
@@ -119,7 +121,7 @@ These are Windows updates. Existing [Android data releases](https://github.com/L
 
 ## Contribute translations
 
-Download the **[eight refreshed kits and editable Japanese → English → target JSON files](CONTRIBUTING.md)**: seven prefilled community languages and one blank kit. Each contains **72,213 entries** from the published 0.6.23 English reference. The 0.6.24 name corrections will be reconciled when submissions are reviewed. Keep Japanese, English, context and entry IDs unchanged; edit target text only.
+[Download the translation kits](CONTRIBUTING.md) for `translator-files-20261212.1`. The seven prefilled kits and the blank kit each contain **72,244 entries**. Edit only the target text. Keep Japanese, English, context and entry IDs unchanged.
 
 The [20261202.5 contributor release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/translator-files-20261202.5) includes review reports that preserve previous and conflicting wording. Missing files in an older kit do not need to be recreated manually; use the current complete kit.
 
