@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AzurPromiliaThaiPatcher</AssemblyName>
+    <Version>0.6.36-th.1</Version>
+    <AssemblyVersion>0.6.36.1</AssemblyVersion>
+    <FileVersion>0.6.36.1</FileVersion>
+    <Product>Azur Promilia Thai Patcher</Product>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Assets\AppIcon.ico" />
+    <Resource Include="Assets\BarEmblem.png" />
+    <EmbeddedResource Include="Assets\NewsThaiCatalog.json" LogicalName="NewsThaiCatalog.json" />
+    <EmbeddedResource Include="Assets\HotfixFullText.dll" LogicalName="HotfixFullText.dll" />
+    <EmbeddedResource Include="Assets\HotfixFullText.xml" LogicalName="HotfixFullText.xml" />
+  </ItemGroup>
+</Project>

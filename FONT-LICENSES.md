@@ -11,12 +11,21 @@ Copyright © 2014-2021 Adobe (http://www.adobe.com/).
 Its complete [SIL Open Font License](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE)
 is embedded in the pack. Neither pack distributes original game font bundles.
 
+The patcher's own interface in `AzurPromiliaThaiPatcher/` uses
+[LINE Seed Sans TH](https://seed.line.me/index_th.html) (Regular and Bold),
+included as `AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf`.
+
 The withdrawn Thai language packs included glyph atlas additions derived from the official
 [LINE Seed Sans TH](https://seed.line.me/index_th.html) Game Bold font.
 This license notice is retained for previously distributed copies. The font is
 provided under the SIL Open Font License 1.1; original game font bundles were not distributed.
 
-© LY Corporation
+**ภาษาไทย:** แพ็กภาษาไทยชุด clean-room ใช้ฟอนต์ **MiSans Thai Medium / Semibold** (Xiaomi)
+และ **Noto Serif Thai Bold** (SIL OFL 1.1) ส่วนหน้าต่างของ patcher ใน `AzurPromiliaThaiPatcher/`
+ใช้ฟอนต์ **LINE Seed Sans TH** (Regular และ Bold) อยู่ที่ `AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf`
+repo นี้ไม่ได้แจกไฟล์ฟอนต์ต้นฉบับของเกม สัญญาอนุญาตด้านล่างเป็นต้นฉบับภาษาอังกฤษ
+
+LINE Seed Sans TH © LY Corporation
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -56,7 +65,7 @@ distributed by the Copyright Holder(s).
 
 "Modified Version" refers to any derivative made by adding to, deleting,
 or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
+Original Version, by changing formats or by porting the Font Software to
 new environment.
 
 "Author" refers to any designer, engineer, programmer, technical
