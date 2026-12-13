@@ -1,0 +1,12 @@
+# .NET / WPF build artifacts
+bin/
+obj/
+publish/
+publish_*/
+*.user
+*.suo
+*.pdb
+*.log
+.vs/
+.vscode/
+*.tmp

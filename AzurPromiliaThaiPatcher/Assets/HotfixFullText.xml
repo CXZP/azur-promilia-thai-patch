@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="Lens.Gameplay.UI.CellInteractItem">
+      <method name="ClampInteractText" />
+    </type>
+    <type fullname="CsHotfix">
+      <method name="ApplyHotfix2" />
+    </type>
+    <type fullname="Lens.Gameplay.UI.CellTaskItem">
+      <method name="TruncateText" />
+      <method name="NeedScrollText" />
+    </type>
+    <type fullname="Lens.Gameplay.UI.CellNewTaskItem">
+      <method name="TruncateText" />
+      <method name="NeedScrollText" />
+    </type>
+  </assembly>
+</manifest>
