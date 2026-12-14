@@ -346,9 +346,59 @@ public sealed class PatchEngine
         using (var zip = new ZipArchive(ms, ZipArchiveMode.Read))
             zip.ExtractToDirectory(tmp);
         File.WriteAllText(Path.Combine(tmp, ".version"), w.Sha256);
+        // keep pictures already rebuilt from the game; the map decides which ones are still current
+        var oldIcons = Path.Combine(dir, "wiki_assets", "icons");
+        var newIcons = Path.Combine(tmp, "wiki_assets", "icons");
+        if (Directory.Exists(oldIcons))
+        {
+            Directory.CreateDirectory(newIcons);
+            foreach (var f in Directory.EnumerateFiles(oldIcons))
+            {
+                var t = Path.Combine(newIcons, Path.GetFileName(f));
+                if (!File.Exists(t)) File.Move(f, t);
+            }
+        }
         if (Directory.Exists(dir)) Directory.Delete(dir, true);
         Directory.Move(tmp, dir);
         return page;
+    }
+
+    /// <summary>Rebuilds the wiki pictures from the player's installed game (read-only). Returns (made, skipped).</summary>
+    public static (int ok, int skipped, int total) BuildWikiImages(string gameRoot, IProgress<(int done, int total)>? progress,
+        System.Threading.CancellationToken ct)
+    {
+        var mapPath = Path.Combine(WikiDir, "wiki_imgmap.json");
+        var scenePath = Path.Combine(WikiDir, "wiki_scenes.json");
+        var dataDir = Path.Combine(NormPath(gameRoot), "AzurPromiliaJP_Data");
+        if (!File.Exists(mapPath) || !Directory.Exists(dataDir)) return (0, 0, 0);
+        List<WikiImageExtractor.Entry> all;
+        using (var fs = File.OpenRead(mapPath)) all = WikiImageExtractor.LoadMap(fs);
+        List<WikiSceneRenderer.Scene> scenes = new();
+        if (File.Exists(scenePath)) using (var fs = File.OpenRead(scenePath)) scenes = WikiSceneRenderer.LoadScenes(fs);
+        // a new map (new wiki or game build) rebuilds every picture once; otherwise only the missing ones
+        var stampPath = Path.Combine(WikiDir, ".images");
+        using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        sha.AppendData(File.ReadAllBytes(mapPath));
+        if (File.Exists(scenePath)) sha.AppendData(File.ReadAllBytes(scenePath));
+        var mapSha = Convert.ToHexString(sha.GetHashAndReset());
+        bool fresh = File.Exists(stampPath) && File.ReadAllText(stampPath).Trim() == mapSha;
+        bool Missing(string o) => !File.Exists(Path.Combine(WikiDir, o.Replace('/', Path.DirectorySeparatorChar)));
+        var todo = fresh ? all.Where(e => Missing(e.o)).ToList() : all;
+        var todoScenes = fresh ? scenes.Where(s => Missing(s.o)).ToList() : scenes;
+        int total = all.Count + scenes.Count, work = todo.Count + todoScenes.Count;
+        if (work == 0) return (0, 0, total);
+        // one progress bar over both steps
+        var p1 = progress == null ? null : new Progress<(int done, int total)>(v => progress.Report((v.done, work)));
+        var (ok, skipped) = WikiImageExtractor.Run(dataDir, WikiDir, todo, p1, ct);
+        if (todoScenes.Count > 0)
+        {
+            var p2 = progress == null ? null : new Progress<(int done, int total)>(v => progress.Report((todo.Count + v.done, work)));
+            // Soul Essence 16:9 pictures that the game draws live (Live2D / Spine): drawn once from the installed game
+            var (ok2, skipped2) = WikiSceneRenderer.Run(dataDir, WikiDir, todoScenes, p2, ct);
+            ok += ok2; skipped += skipped2;
+        }
+        File.WriteAllText(stampPath, mapSha);
+        return (ok, skipped, total);
     }
 
     private static byte[] DecompressBrotliSlice(Stream resourceStream, long offset, int compressedLen)
