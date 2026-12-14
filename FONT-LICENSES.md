@@ -1,15 +1,15 @@
 # Font licenses
 
-The new clean-room Thai pack uses glyph artwork generated with **MiSans Thai
-Medium and Semibold by Xiaomi**, plus **Noto Serif Thai Bold**. MiSans attribution
-and its [official license](https://hyperos.mi.com/font/en/download/) accompany
-the prepared pack. Noto Serif Thai is copyright 2022 The Noto Project Authors;
-its complete SIL Open Font License 1.1 is embedded in the pack.
+The Thai patch (`ThaiPatchPayload.bin`) uses glyph artwork generated with
+**MiSans Thai Medium and Semibold by Xiaomi**, plus **Noto Serif Thai Bold**.
+MiSans attribution and its [official license](https://hyperos.mi.com/font/en/download/)
+accompany the payload. Noto Serif Thai is copyright 2022 The Noto Project Authors;
+its complete SIL Open Font License 1.1 is embedded in the payload.
 
-The Korean pack uses glyph artwork generated with **Noto Sans CJK KR Medium**.
-Copyright © 2014-2021 Adobe (http://www.adobe.com/).
-Its complete [SIL Open Font License](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE)
-is embedded in the pack. Neither pack distributes original game font bundles.
+Thai and Latin text in the game's older uGUI messages uses glyphs from
+**Noto Sans Thai Medium** and **Noto Sans Medium**, copyright The Noto Project
+Authors, under the SIL Open Font License 1.1 (text below).
+The payload does not distribute original game font bundles.
 
 The patcher's own interface in `AzurPromiliaThaiPatcher/` uses
 [LINE Seed Sans TH](https://seed.line.me/index_th.html) (Regular and Bold),
@@ -20,8 +20,9 @@ The withdrawn Thai language packs included glyph atlas additions derived from th
 This license notice is retained for previously distributed copies. The font is
 provided under the SIL Open Font License 1.1; original game font bundles were not distributed.
 
-**ภาษาไทย:** แพ็กภาษาไทยชุด clean-room ใช้ฟอนต์ **MiSans Thai Medium / Semibold** (Xiaomi)
-และ **Noto Serif Thai Bold** (SIL OFL 1.1) ส่วนหน้าต่างของ patcher ใน `AzurPromiliaThaiPatcher/`
+**ภาษาไทย:** แพตช์ภาษาไทยใช้ฟอนต์ **MiSans Thai Medium / Semibold** (Xiaomi)
+และ **Noto Serif Thai Bold** (SIL OFL 1.1) ข้อความ uGUI รุ่นเก่าของเกมใช้ **Noto Sans Thai Medium**
+และ **Noto Sans Medium** (SIL OFL 1.1) ส่วนหน้าต่างของ patcher ใน `AzurPromiliaThaiPatcher/`
 ใช้ฟอนต์ **LINE Seed Sans TH** (Regular และ Bold) อยู่ที่ `AzurPromiliaThaiPatcher/Fonts/LINESeedSansTH-*.ttf`
 repo นี้ไม่ได้แจกไฟล์ฟอนต์ต้นฉบับของเกม สัญญาอนุญาตด้านล่างเป็นต้นฉบับภาษาอังกฤษ
 

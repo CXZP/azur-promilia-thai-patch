@@ -11,9 +11,9 @@ Which in-game images contain Japanese text, what they say and the size to keep. 
 
 ## How many images? · มีรูปทั้งหมดกี่รูป
 
-In Build `3273853` the game keeps **137** images separately per language under `Assets/ResourcesLang/jp/`: **106** single images and **31** sprite atlases (33 atlas pages). All of them are in `AzurPromiliaJP_Data/.res/default_package/BundleFiles/`. CPDD has made English versions of **74** so far (63 single images and 11 atlases), which leaves **63** with no English or Thai version yet. A few of these are plain backgrounds without text, and text painted into shared, non-language art isn't counted. The full list is in [section 4](#4-every-language-specific-image-in-build-3273853--รูปทุกรูปที่แยกตามภาษาใน-build-3273853).
+In Build `3421686` the game keeps **151** images separately per language under `Assets/ResourcesLang/jp/`: **120** single images and **31** sprite atlases (33 atlas pages). All of them are in `AzurPromiliaJP_Data/.res/default_package/BundleFiles/`. CPDD has made English versions of **74** so far (63 single images and 11 atlases), which leaves **77** with no English or Thai version yet. A few of these are plain backgrounds without text, and text painted into shared, non-language art isn't counted. The full list is in [section 4](#4-every-language-specific-image-in-build-3421686--รูปทุกรูปที่แยกตามภาษาใน-build-3421686).
 
-ใน Build `3273853` เกมแยกรูปไว้ตามภาษา **137** รูป อยู่ใต้ `Assets/ResourcesLang/jp/` เป็นรูปเดี่ยว **106** รูป และ sprite atlas **31** ชุด (33 หน้า) ทั้งหมดอยู่ใน `AzurPromiliaJP_Data/.res/default_package/BundleFiles/` ตอนนี้ CPDD ทำเวอร์ชันอังกฤษไปแล้ว **74** รูป (รูปเดี่ยว 63 และ atlas 11) ยังเหลือ **63** รูปที่ยังไม่มีทั้งอังกฤษและไทย บางรูปเป็นพื้นหลังเปล่าไม่มีตัวหนังสือ และไม่ได้นับตัวหนังสือที่วาดติดอยู่ในภาพที่ใช้ร่วมกันทุกภาษา รายการเต็มอยู่ใน[หัวข้อ 4](#4-every-language-specific-image-in-build-3273853--รูปทุกรูปที่แยกตามภาษาใน-build-3273853)
+ใน Build `3421686` เกมแยกรูปไว้ตามภาษา **151** รูป อยู่ใต้ `Assets/ResourcesLang/jp/` เป็นรูปเดี่ยว **120** รูป และ sprite atlas **31** ชุด (33 หน้า) ทั้งหมดอยู่ใน `AzurPromiliaJP_Data/.res/default_package/BundleFiles/` ตอนนี้ CPDD ทำเวอร์ชันอังกฤษไปแล้ว **74** รูป (รูปเดี่ยว 63 และ atlas 11) ยังเหลือ **77** รูปที่ยังไม่มีทั้งอังกฤษและไทย บางรูปเป็นพื้นหลังเปล่าไม่มีตัวหนังสือ และไม่ได้นับตัวหนังสือที่วาดติดอยู่ในภาพที่ใช้ร่วมกันทุกภาษา รายการเต็มอยู่ใน[หัวข้อ 4](#4-every-language-specific-image-in-build-3421686--รูปทุกรูปที่แยกตามภาษาใน-build-3421686)
 
 ---
 
@@ -187,13 +187,13 @@ In Build `3273853` the game keeps **137** images separately per language under `
 
 ---
 
-## 4. Every language-specific image in Build 3273853 · รูปทุกรูปที่แยกตามภาษาใน Build 3273853
+## 4. Every language-specific image in Build 3421686 · รูปทุกรูปที่แยกตามภาษาใน Build 3421686
 
 `✓ [NN]` means CPDD has an English version (the number matches sections 2 and 3); `–` means nobody has made one yet. Bundle files are in `AzurPromiliaJP_Data/.res/default_package/BundleFiles/`.
 
 `✓ [NN]` คือ CPDD ทำเวอร์ชันอังกฤษแล้ว (เลขตรงกับหัวข้อ 2 และ 3) `–` คือยังไม่มีใครทำ ไฟล์ bundle อยู่ใน `AzurPromiliaJP_Data/.res/default_package/BundleFiles/`
 
-### รูปเดี่ยว / Single images (106)
+### รูปเดี่ยว / Single images (120)
 
 | In-game path (`Assets/ResourcesLang/jp/…`) | Size | Bundle file (`.res/default_package/BundleFiles/`) | CPDD EN |
 | :--- | :---: | :--- | :---: |
@@ -229,80 +229,94 @@ In Build `3273853` the game keeps **137** images separately per language under `
 | `Prefab/UI/pageActivityScenarioMain/tex_vx_scenario_star.png` | `256 × 512` | `4n25nkm8tqka2wtfkygjng.r` | ✓ `[13]` |
 | `Prefab/UI/pageActivityScenarioMain/tex_vx_scenario_star_cul104001.png` | `256 × 512` | `4n25nkm8tqka2wtfkygjng.r` | – |
 | `Prefab/UI/pageHeroGiveGift/tex_vx_herofavor_word_upgrade.png` | `256 × 128` | `4n25nkm8tqka2wtfkygjng.r` | ✓ `[14]` |
-| `UI/Texture/AbyssMainInterface/tex_abyss_main_image_23.png` | `716 × 220` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[26]` |
-| `UI/Texture/Achievement/tex_achievement_text_1.png` | `244 × 124` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[00]` |
-| `UI/Texture/Achievement/tex_achievement_text_2.png` | `244 × 124` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[01]` |
-| `UI/Texture/Achievement/tex_achievement_text_3.png` | `244 × 124` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[02]` |
-| `UI/Texture/Achievement/tex_achievement_text_4.png` | `244 × 124` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[03]` |
-| `UI/Texture/Achievement/tex_achievement_text_5.png` | `244 × 124` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[04]` |
-| `UI/Texture/ActiveSunSet/tex_game_events_langstring_word_logo.png` | `612 × 260` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[27]` |
-| `UI/Texture/ActivityBenefits/tex_rewards_guide_title.png` | `620 × 164` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[28]` |
-| `UI/Texture/ActivityHeroTrial/tex_gameevents_charactorplay_maintitle01.png` | `640 × 200` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[29]` |
-| `UI/Texture/ActivityHeroTrial/tex_gameevents_charactorplay_maintitle01_dark.png` | `640 × 200` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/ActivityLinkVehicle/tex_activity_title.png` | `760 × 460` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[30]` |
-| `UI/Texture/ActivityMain/tex_game_events_day_attendance_bg_btnrukou.png` | `516 × 252` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[31]` |
-| `UI/Texture/ActivityNDayTask/tex_gameevents_seven_day_word_01.png` | `648 × 144` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[32]` |
-| `UI/Texture/ActivityReDungeon/tex_gameevents_zlzg_titleparts01.png` | `400 × 140` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[33]` |
-| `UI/Texture/ActivitySimpleSign/tex_game_events_gift_350001_img_banner_image03.png` | `760 × 460` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[34]` |
-| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle.png` | `740 × 380` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[35]` |
-| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_01.png` | `264 × 260` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[36]` |
-| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_02.png` | `172 × 168` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[37]` |
-| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_03.png` | `284 × 168` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[38]` |
-| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_glow.png` | `740 × 380` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[39]` |
-| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_01.png` | `724 × 248` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[79]` |
-| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_01.png` | `180 × 180` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_02.png` | `120 × 120` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_03.png` | `160 × 160` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_04.png` | `120 × 120` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_05.png` | `120 × 120` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/ActivityVersionSign/tex_attendance2d_sign_logo_01.png` | `960 × 480` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[40]` |
-| `UI/Texture/ActivityVersionSign/tex_attendance2d_sign_logotitle2.png` | `504 × 180` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[41]` |
-| `UI/Texture/Bg/Activity/ActivityTravelLog/tex_activity_travellog_title_text.png` | `584 × 168` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[42]` |
-| `UI/Texture/Bg/ActivitySevenDaySign/tex_Ndaysigm_Title_CN_Words_01.png` | `490 × 219` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[43]` |
-| `UI/Texture/Bg/PetDuel/tex_common_word_success02.png` | `780 × 276` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[44]` |
-| `UI/Texture/Bg/Scenario/tex_cul101010_window_word_01.png` | `600 × 120` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[45]` |
-| `UI/Texture/Dungeon/tex_dungeon_btn_start.png` | `332 × 376` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_01.png` | `484 × 200` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[46]` |
-| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_02.png` | `484 × 200` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[47]` |
-| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_03.png` | `484 × 200` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[48]` |
-| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_04.png` | `484 × 200` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[49]` |
-| `UI/Texture/GameActBg/tex_cul104001_cultivate_bg_story.png` | `760 × 460` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[50]` |
-| `UI/Texture/GameActBg/tex_game_events_mainstory_worg_logo_text.png` | `516 × 268` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[51]` |
-| `UI/Texture/GameActBg/tex_gameevents_starjourney_logo_01.png` | `736 × 312` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[52]` |
-| `UI/Texture/IllustrationBook/tex_illustratedbook_readings_bg_bookbanner02_1.png` | `1028 × 136` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[53]` |
-| `UI/Texture/MainBanner/tex_main_banner_101.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[54]` |
-| `UI/Texture/MainBanner/tex_main_banner_102.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[55]` |
-| `UI/Texture/MainBanner/tex_main_banner_109.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[56]` |
-| `UI/Texture/MainBanner/tex_main_banner_110.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[57]` |
-| `UI/Texture/MainBanner/tex_main_banner_208.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[80]` |
-| `UI/Texture/MainBanner/tex_main_banner_209.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[58]` |
-| `UI/Texture/MainBanner/tex_main_banner_210.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[59]` |
-| `UI/Texture/MainBanner/tex_main_banner_212.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[81]` |
-| `UI/Texture/MainBanner/tex_main_banner_213.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[82]` |
-| `UI/Texture/MainBanner/tex_main_banner_216.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[60]` |
-| `UI/Texture/MainBanner/tex_main_banner_218.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[61]` |
-| `UI/Texture/MainBanner/tex_main_banner_gacha_1001.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[62]` |
-| `UI/Texture/MainBanner/tex_main_banner_gacha_1002.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[63]` |
-| `UI/Texture/MainBanner/tex_main_banner_gacha_2001.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[64]` |
-| `UI/Texture/MainBanner/tex_main_banner_gacha_2002.png` | `524 × 86` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[65]` |
-| `UI/Texture/PamiTalk/tex_pamiletter_word_mailbox_01.png` | `610 × 98` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Photo/tex_login_icon_logo2.png` | `932 × 704` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[66]` |
-| `UI/Texture/PtShop/tex_pointexchange_bg_title_08.png` | `240 × 92` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[67]` |
-| `UI/Texture/Scenario/ActivityEntrance/tex_gameevents_huahuiyuanjie_title.png` | `660 × 180` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[68]` |
-| `UI/Texture/Scenario_Cul104001/ChiyoWindows/tex_cul104001_window_word_01.png` | `600 × 120` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[74]` |
-| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_00.png` | `600 × 600` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_01.png` | `600 × 600` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_02.png` | `600 × 600` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_03.png` | `600 × 600` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_04.png` | `600 × 600` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_05.png` | `600 × 600` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/EndingsCollection_cul104001/tex_cul104001_endcolltion_biaoti.png` | `812 × 656` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/RaisingMain/tex_cul104001_trial02_text_01.png` | `216 × 624` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/RaisingMain/tex_cul104001_trial02_text_02.png` | `140 × 536` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[75]` |
-| `UI/Texture/Scenario_Cul104001/Settlement_Cul104001/tex_cul104001_end_word_02.png` | `440 × 652` | `h3y7ujukwn9qbhoqhzkkg.r` | – |
-| `UI/Texture/Scenario_Cul104001/Tip/tex_104001_trainshow_txt_bad.png` | `800 × 400` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[76]` |
-| `UI/Texture/Scenario_Cul104001/Tip/tex_104001_trainshow_txt_good.png` | `800 × 400` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[77]` |
-| `UI/Texture/Scenario_Cul104001/Tip/tex_104001_trainshow_txt_perfect.png` | `800 × 400` | `h3y7ujukwn9qbhoqhzkkg.r` | ✓ `[78]` |
+| `UI/Texture/AbyssMainInterface/tex_abyss_main_image_23.png` | `716 × 220` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[26]` |
+| `UI/Texture/Achievement/tex_achievement_text_1.png` | `244 × 124` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[00]` |
+| `UI/Texture/Achievement/tex_achievement_text_2.png` | `244 × 124` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[01]` |
+| `UI/Texture/Achievement/tex_achievement_text_3.png` | `244 × 124` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[02]` |
+| `UI/Texture/Achievement/tex_achievement_text_4.png` | `244 × 124` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[03]` |
+| `UI/Texture/Achievement/tex_achievement_text_5.png` | `244 × 124` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[04]` |
+| `UI/Texture/ActiveSunSet/tex_game_events_langstring_word_logo.png` | `612 × 260` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[27]` |
+| `UI/Texture/ActivityBenefits/tex_rewards_guide_title.png` | `620 × 164` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[28]` |
+| `UI/Texture/ActivityHeroTrial/tex_gameevents_charactorplay_maintitle01.png` | `640 × 200` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[29]` |
+| `UI/Texture/ActivityHeroTrial/tex_gameevents_charactorplay_maintitle01_dark.png` | `640 × 200` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/ActivityLinkVehicle/tex_activity_title.png` | `760 × 460` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[30]` |
+| `UI/Texture/ActivityMain/tex_game_events_day_attendance_bg_btnrukou.png` | `516 × 252` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[31]` |
+| `UI/Texture/ActivityNDayTask/tex_gameevents_seven_day_word_01.png` | `648 × 144` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[32]` |
+| `UI/Texture/ActivityReDungeon/tex_gameevents_zlzg_titleparts01.png` | `400 × 140` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[33]` |
+| `UI/Texture/ActivitySimpleSign/tex_game_events_gift_350001_img_banner_image03.png` | `760 × 460` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[34]` |
+| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle.png` | `740 × 380` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[35]` |
+| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_01.png` | `264 × 260` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[36]` |
+| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_02.png` | `172 × 168` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[37]` |
+| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_03.png` | `284 × 168` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[38]` |
+| `UI/Texture/ActivityStarLevel/tex_gameevents_starbornlevel_maintitle_glow.png` | `740 × 380` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[39]` |
+| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_01.png` | `724 × 248` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[79]` |
+| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_01.png` | `180 × 180` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_02.png` | `120 × 120` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_03.png` | `160 × 160` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_04.png` | `120 × 120` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/ActivitySurvey/tex_kibo_survey01_logo_word_05.png` | `120 × 120` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/ActivityVersionSign/tex_attendance2d_sign_logo_01.png` | `960 × 480` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[40]` |
+| `UI/Texture/ActivityVersionSign/tex_attendance2d_sign_logotitle2.png` | `504 × 180` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[41]` |
+| `UI/Texture/Bg/Activity/ActivityTravelLog/tex_activity_travellog_title_text.png` | `584 × 168` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[42]` |
+| `UI/Texture/Bg/ActivitySevenDaySign/tex_Ndaysigm_Title_CN_Words_01.png` | `490 × 219` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[43]` |
+| `UI/Texture/Bg/PetDuel/tex_common_word_success02.png` | `780 × 276` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[44]` |
+| `UI/Texture/Bg/Scenario/tex_cul101010_window_word_01.png` | `600 × 120` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[45]` |
+| `UI/Texture/Dungeon/tex_dungeon_btn_start.png` | `332 × 376` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_01.png` | `484 × 200` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[46]` |
+| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_02.png` | `484 × 200` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[47]` |
+| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_03.png` | `484 × 200` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[48]` |
+| `UI/Texture/EntrustMainBg/EntrustChapter/tex_dungeonentrust_chapter_logo_04.png` | `484 × 200` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[49]` |
+| `UI/Texture/GameActBg/tex_cul104001_cultivate_bg_story.png` | `760 × 460` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[50]` |
+| `UI/Texture/GameActBg/tex_gachapreview_chiyo_title_word.png` | `760 × 460` | `n0qszohpziytdgnpnvjg.r` | – |
+| `UI/Texture/GameActBg/tex_game_events_mainstory_worg_logo_text.png` | `516 × 268` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[51]` |
+| `UI/Texture/GameActBg/tex_gameevents_starjourney_logo_01.png` | `736 × 312` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[52]` |
+| `UI/Texture/IllustrationBook/tex_illustratedbook_readings_bg_bookbanner02_1.png` | `1028 × 136` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[53]` |
+| `UI/Texture/MainBanner/tex_main_banner_101.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[54]` |
+| `UI/Texture/MainBanner/tex_main_banner_102.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[55]` |
+| `UI/Texture/MainBanner/tex_main_banner_109.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[56]` |
+| `UI/Texture/MainBanner/tex_main_banner_110.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[57]` |
+| `UI/Texture/MainBanner/tex_main_banner_208.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[80]` |
+| `UI/Texture/MainBanner/tex_main_banner_209.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[58]` |
+| `UI/Texture/MainBanner/tex_main_banner_210.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[59]` |
+| `UI/Texture/MainBanner/tex_main_banner_212.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[81]` |
+| `UI/Texture/MainBanner/tex_main_banner_213.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[82]` |
+| `UI/Texture/MainBanner/tex_main_banner_216.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[60]` |
+| `UI/Texture/MainBanner/tex_main_banner_218.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[61]` |
+| `UI/Texture/MainBanner/tex_main_banner_gacha_1001.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[62]` |
+| `UI/Texture/MainBanner/tex_main_banner_gacha_1002.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[63]` |
+| `UI/Texture/MainBanner/tex_main_banner_gacha_2001.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[64]` |
+| `UI/Texture/MainBanner/tex_main_banner_gacha_2002.png` | `524 × 86` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[65]` |
+| `UI/Texture/PamiTalk/tex_pamiletter_word_mailbox_01.png` | `610 × 98` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Photo/tex_login_icon_logo2.png` | `932 × 704` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[66]` |
+| `UI/Texture/PtShop/tex_pointexchange_bg_title_08.png` | `240 × 92` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[67]` |
+| `UI/Texture/Scenario/ActivityEntrance/tex_gameevents_huahuiyuanjie_title.png` | `660 × 180` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[68]` |
+| `UI/Texture/Scenario/EndCollection/tex_cul101010_endcolltion_bgtxt.png` | `812 × 656` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/DayChange/tex_cul101010_transition_text_00.png` | `600 × 600` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/DayChange/tex_cul101010_transition_text_01.png` | `600 × 600` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/DayChange/tex_cul101010_transition_text_02.png` | `600 × 600` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/DayChange/tex_cul101010_transition_text_03.png` | `600 × 600` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/DayChange/tex_cul101010_transition_text_04.png` | `600 × 600` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/DayChange/tex_cul101010_transition_text_05.png` | `600 × 600` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/tex_cul101010_trainshow_txt_bad.png` | `800 × 400` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/tex_cul101010_trainshow_txt_good.png` | `800 × 400` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/tex_cul101010_trainshow_txt_perfect.png` | `800 × 400` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/tex_cul101010_trial02_text_01.png` | `216 × 624` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/RaisingMain/tex_cul101010_trial02_text_02.png` | `140 × 536` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario/Settlement/tex_cul101010_end_word_02.png` | `440 × 652` | `elqxmtdnvdcizik2uxq5ng.r` | – |
+| `UI/Texture/Scenario_Cul104001/ChiyoWindows/tex_cul104001_window_word_01.png` | `600 × 120` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[74]` |
+| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_00.png` | `600 × 600` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_01.png` | `600 × 600` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_02.png` | `600 × 600` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_03.png` | `600 × 600` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_04.png` | `600 × 600` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/DayChange__Cul104001/tex_cul104001_transition_text_05.png` | `600 × 600` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/EndingsCollection_cul104001/tex_cul104001_endcolltion_biaoti.png` | `812 × 656` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/RaisingMain/tex_cul104001_trial02_text_01.png` | `216 × 624` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/RaisingMain/tex_cul104001_trial02_text_02.png` | `140 × 536` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[75]` |
+| `UI/Texture/Scenario_Cul104001/Settlement_Cul104001/tex_cul104001_end_word_02.png` | `440 × 652` | `qdfevq5hs3qgubrgdwoyua.r` | – |
+| `UI/Texture/Scenario_Cul104001/Tip/tex_104001_trainshow_txt_bad.png` | `800 × 400` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[76]` |
+| `UI/Texture/Scenario_Cul104001/Tip/tex_104001_trainshow_txt_good.png` | `800 × 400` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[77]` |
+| `UI/Texture/Scenario_Cul104001/Tip/tex_104001_trainshow_txt_perfect.png` | `800 × 400` | `qdfevq5hs3qgubrgdwoyua.r` | ✓ `[78]` |
 
 ### Sprite atlas (31 atlas, 33 pages)
 
