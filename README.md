@@ -1,10 +1,19 @@
-# Azur Promilia English — v0.6.36
+# Azur Promilia English — v0.6.37
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.36/AzurPromiliaEnglish.exe)** from the [v0.6.36 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.36).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.37/AzurPromiliaEnglish.exe)** from the [v0.6.37 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.37).
+
+## Storage cleanup and English corrections (0.6.37)
+
+- **Storage cleanup** runs after you apply English or change mods. It removes unused snapshots and keeps cached game downloads for at least seven days. Each pass removes up to 128 files or 512 MiB, whichever comes first. The patcher keeps active recovery files, fonts, translations and settings.
+- **Manual cleanup** is available under **Settings → Data location → Clean up…**. Review the estimated size before choosing **Remove unused files**. This can include recent downloads, so a future repair may need to download them again.
+- **Smaller backups** use Windows file compression for new snapshots when the drive supports it and the space savings are worthwhile. Existing backups keep their original format.
+- **English text** updates 480 entries, including character pronouns, dialogue, quest objectives and skill descriptions. The glossary now uses Lady Helwen.
+
+Choose **Check for updates**, then **Apply English** to refresh your translations. If your patcher cannot update itself, close it and replace the old EXE with **AzurPromiliaEnglish.exe** from this release. Keep your patcher data and recovery files.
 
 ## Custom fonts, updates and game repair (0.6.36)
 
