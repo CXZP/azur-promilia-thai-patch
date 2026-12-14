@@ -6,7 +6,7 @@ Thanks for wanting to help!
 
 This fork exists to help with Thai in Azur Promilia while staying synced and compatible with upstream [CPDD (Lani27/azur-promilia-english-patch)](https://github.com/Lani27/azur-promilia-english-patch). It's run in spare time, so replies can be slow and work may pause now and then.
 
-## Upstream CPDD contributor credits & kits (`news-20261211`)
+## Upstream CPDD contributors
 
 Indonesian contributors: **rukathebest (Discord)** and **[iotagumi-bit](https://github.com/iotagumi-bit)** ([#27](https://github.com/Lani27/azur-promilia-english-patch/issues/27)).
 French contributors: **tonax. (Discord) / [TonySanchezD](https://github.com/TonySanchezD) (GitHub)** and **[pedrokarim](https://github.com/pedrokarim) (GitHub)**.
@@ -40,7 +40,7 @@ The new Thai kit comes from **CXZP's contribution** ([#28](https://github.com/La
 
 Both share the same Thai translation master (plain Unicode, no Private Use characters or `U+200B` in the source JSON):
 
-- **CPDD's version (`language-th-20261212.1`):** hosted directly inside [CPDD](https://github.com/Lani27/azur-promilia-english-patch) (`v0.6.36+`, currently `65,850 / 72,244` matched with `6,394` English fallbacks pending the next `20261212.1` refresh).
+- **CPDD's version (`language-th-20261212.1`):** hosted directly inside [CPDD](https://github.com/Lani27/azur-promilia-english-patch) (`v0.6.36+`): `65,850 / 72,244` entries matched; the other `6,394` still show English until CPDD's next Thai pack update.
 - **This fork's version (`v0.6.36-th.1`):** covers all **72,244** entries on content `3421686` from the same master, and works on how Thai looks in game: vowels and tone marks in the right place, Thai line breaks by word, screens adjusted where Thai overflowed, and 39 Thai in-game news articles.
 
 ## Where to send your work
@@ -90,7 +90,7 @@ fork นี้ทำไว้ช่วยดูแลฝั่งภาษาไ
 
 ทั้งสองฝั่งใช้ไฟล์คำแปลฐานเดียวกัน (Unicode ปกติ ไม่มี PUA หรือ `U+200B` ในไฟล์ JSON กลาง):
 
-- **ฝั่ง CPDD (`language-th-20261212.1`):** โหลดใช้ตรงใน [CPDD](https://github.com/Lani27/azur-promilia-english-patch) ได้เลย (ตอนนี้ตรงแล้ว `65,850 / 72,244` รายการ อีก `6,394` รายการ fallback เป็นอังกฤษรออัปโหลดชุด `20261212.1` รอบถัดไป)
+- **ฝั่ง CPDD (`language-th-20261212.1`):** โหลดใช้ตรงใน [CPDD](https://github.com/Lani27/azur-promilia-english-patch) ได้เลย (ตอนนี้ตรงแล้ว `65,850 / 72,244` รายการ อีก `6,394` รายการยังแสดงเป็นภาษาอังกฤษจนกว่า CPDD จะอัปเดตแพ็กไทยรอบถัดไป)
 - **ฝั่ง fork นี้ (`v0.6.36-th.1`):** แปลครบทั้ง **72,244** รายการของ `content 3421686` ใช้คำแปลชุดเดียวกันแต่เกลาการแสดงผลในเกมเพิ่ม ทั้งวางสระและวรรณยุกต์ให้ถูกตำแหน่ง ตัดบรรทัดภาษาไทยตามคำ ปรับหน้าจอที่ข้อความไทยล้น และแปลข่าวในเกม 39 บทความ
 
 ### ส่งงานที่ไหนดี
@@ -100,7 +100,7 @@ fork นี้ทำไว้ช่วยดูแลฝั่งภาษาไ
 1. **ส่งตรงที่ CPDD:** โหลดชุด **ไทย** รุ่นล่าสุดจาก **[translator-files-20261212.1](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/translator-files-20261212.1)** แล้วส่งผ่านฟอร์ม **[Translation submission](https://github.com/Lani27/azur-promilia-english-patch/issues/new?template=translation.yml)**
 2. **ส่งที่นี่ก่อน:** เปิด issue แบบ **Thai Translation** ใน repo นี้ (ส่งภาพหน้าจอพร้อมโน้ตสั้น ๆ ได้เลย) คำแก้จะเก็บเป็น Unicode ปกติเพื่อให้ส่งต่อให้ CPDD และใช้กับ fork นี้ได้พร้อมกัน
 
-คำแปลไทยชุดเก่าถูกถอนเพราะบางส่วนคัดลอกมาจากของคนอื่น ([issue #8](https://github.com/Lani27/azur-promilia-english-patch/issues/8)) รบกวนอย่าเอาคำแปลของคนอื่นมาแปะซ้ำนะ
+คำแปลไทยชุดเก่ายังถูกถอนอยู่ ([issue #8](https://github.com/Lani27/azur-promilia-english-patch/issues/8)) รบกวนอย่าใช้ถ้อยคำจากชุดนั้น จะแปลจากต้นฉบับด้วยวิธีไหนก็ได้ ส่วนคำแปลของคนอื่นใช้ได้เมื่อเจ้าของอนุญาตแล้วเท่านั้น
 
 ### รูป UI ภาษาไทย
 
