@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1797249417937,
+  "sequence": 1797254763534,
   "state": "ready",
   "minimum_patcher": "0.6.32",
-  "latest_patcher": "0.6.37",
+  "latest_patcher": "0.6.38",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,21 +36,21 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.37",
-  "reason": "Adds storage cleanup and snapshot compression. Updates English dialogue, character references, skill descriptions and quest text.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.38",
+  "reason": "Updates 203 English entries, including Kibo grades, rarity names, passenger filters, skill effects and release warnings. Widens two Farm labels.",
   "data": {
-    "version": "text-review-20261214",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-text-review-20261214/english-data.zip",
-    "size": 12823996,
-    "sha256": "15cd5917492755e47552e7e80e88610f89d2f41ec82654580ce434bbec603820",
+    "version": "kibo-text-20261214",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-kibo-text-20261214/english-data.zip",
+    "size": 12823465,
+    "sha256": "c417f52b504e57af4287f010bd9d551eb6547cbc7b66f87f502ff5618a30af47",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12672356,
-        "sha256": "7b0b26593a2ca244e89d6337ee7eef3dee3bdb847a2020a0cfdb38ead55bf784"
+        "size": 12672056,
+        "sha256": "78e3333c31b03a67bda1a4c2c85f0d6f0d57fc434f94140be53b08629101a976"
       },
       "mapping.json": {
-        "size": 831568,
-        "sha256": "a8f7ac71be57b0811283a4e9f7a6f5eadea41a5ed391ed6e11d4b32797cd4e8f"
+        "size": 831611,
+        "sha256": "05d14d1ff380bc0593ccd2ca3eace07bf067f65243a0c38e9f8cda3c3746c474"
       }
     },
     "news": {
@@ -59,9 +59,9 @@
     }
   },
   "patcher_asset": {
-    "version": "0.6.37",
+    "version": "0.6.38",
     "size": 92270592,
-    "sha256": "89213da3b576ca8fbc691e9375c49e2b2d3c645aa6887c7a35a0f1423c009183"
+    "sha256": "762f59e08862390f91e90f479d28e006f04e604666b6c4523f6e10474c50a72f"
   },
   "game_content": {
     "schema": 1,
