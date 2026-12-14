@@ -589,8 +589,23 @@ public partial class MainWindow : Window
             {
                 if (!PatchEngine.HasLocalPayload)
                     await _updater.DownloadPayloadAsync(PatchEngine.CachedPayloadPath, (p, t) => SetProgress(p, t), AppendJournal);
-                SetProgress(95, "กำลังแตกไฟล์ Local Wiki จากแพ็กเกจ...");
+                SetProgress(2, "กำลังแตกไฟล์ Local Wiki จากแพ็กเกจ...");
                 found = await Task.Run(PatchEngine.ExtractWikiFromPayload);
+                if (found != null)
+                {
+                    if (!Directory.Exists(Path.Combine(PatchEngine.NormPath(_config.GameRoot), "AzurPromiliaJP_Data")))
+                        AppendJournal("ยังไม่ได้เลือกโฟลเดอร์เกม: Wiki จะเปิดได้แต่ยังไม่มีรูป (รูปสร้างจากไฟล์เกมในเครื่อง)");
+                    else
+                    {
+                        var prog = new Progress<(int done, int total)>(t =>
+                            SetProgress(t.total == 0 ? 100 : 5 + (int)(95L * t.done / t.total),
+                                $"กำลังสร้างรูปใน Wiki จากไฟล์เกมในเครื่อง {t.done:N0} / {t.total:N0}"));
+                        var root = _config.GameRoot;
+                        var (ok, skipped, total) = await Task.Run(() => PatchEngine.BuildWikiImages(root, prog, default));
+                        if (ok + skipped > 0)
+                            AppendJournal($"สร้างรูป Wiki จากเกม: {ok:N0} รูป" + (skipped > 0 ? $", ข้าม {skipped:N0} รูป (ไฟล์เกมไม่ตรงกับรุ่นที่ Wiki ทำไว้)" : ""));
+                    }
+                }
             }
             catch (Exception ex)
             {
