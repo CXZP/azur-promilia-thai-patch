@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1797092852655,
+  "sequence": 1797249417937,
   "state": "ready",
   "minimum_patcher": "0.6.32",
-  "latest_patcher": "0.6.36",
+  "latest_patcher": "0.6.37",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,17 +36,17 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.36",
-  "reason": "Repairs built-in game archives after HTTP 404, improves self-updates and detects custom fonts automatically.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.37",
+  "reason": "Adds storage cleanup and snapshot compression. Updates English dialogue, character references, skill descriptions and quest text.",
   "data": {
-    "version": "text-fixes-20261213",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-text-fixes-20261213/english-data.zip",
-    "size": 12824390,
-    "sha256": "8832b4b57bd719d3602d5cc66c719c76023ea1aaa5320f9eeb42c4b6e6588b6f",
+    "version": "text-review-20261214",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-text-review-20261214/english-data.zip",
+    "size": 12823996,
+    "sha256": "15cd5917492755e47552e7e80e88610f89d2f41ec82654580ce434bbec603820",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12672760,
-        "sha256": "a2deeb82f7fa7c1ef41c209a814b0d704606edbdf353b7f050bd435719fc42b0"
+        "size": 12672356,
+        "sha256": "7b0b26593a2ca244e89d6337ee7eef3dee3bdb847a2020a0cfdb38ead55bf784"
       },
       "mapping.json": {
         "size": 831568,
@@ -57,6 +57,11 @@
       "size": 159755,
       "sha256": "b3d6b0579af9972b02805900af4a286bb08d37262e10d5ec8e6c7041fe103817"
     }
+  },
+  "patcher_asset": {
+    "version": "0.6.37",
+    "size": 92270592,
+    "sha256": "89213da3b576ca8fbc691e9375c49e2b2d3c645aa6887c7a35a0f1423c009183"
   },
   "game_content": {
     "schema": 1,
@@ -69,10 +74,5 @@
       "static_package": 3075915
     },
     "verified_at": "2026-12-10T17:57:02+00:00"
-  },
-  "patcher_asset": {
-    "version": "0.6.36",
-    "size": 92186624,
-    "sha256": "5371a5f49b393f5bf045bef4b72ad827a3f5eea5c5e7256155452af1e3f14134"
   }
 }
