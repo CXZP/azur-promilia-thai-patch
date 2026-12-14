@@ -5,7 +5,8 @@
 ## What the patcher does
 
 - **Small network surface:** patching runs offline. The patcher contacts `api.github.com` and `github.com` only to check for, or download, a newer release of this repository. It collects no telemetry and no account details.
-- **No runtime injection:** it only changes localization and configuration files, and only while the game is closed.
+- **No runtime injection:** it never attaches to the running game. It changes files only while the game is closed: localization files, and a hotfix file the game loads to show quest and interaction names in full (skipped if another tool's hotfix is already there).
+- **Open Wiki:** reads the game's files (never writes them) to extract the wiki's pictures, and loads the game's own `Live2DCubismCore.dll` inside the patcher to draw Soul Essence scenes.
 - **Checked writes:** every file it writes is checked against its expected SHA-256 digest, and the original is backed up first.
 
 ## Reporting a vulnerability
@@ -19,7 +20,8 @@ If you find a file-handling bug, a recovery flaw or another security issue, plea
 ### patcher ทำอะไรบ้าง
 
 - **ใช้เน็ตน้อยมาก:** ตอนติดตั้งแพตช์ทำงานแบบออฟไลน์ patcher ติดต่อ `api.github.com` กับ `github.com` แค่ตอนเช็กหรือโหลดรุ่นใหม่ของ repo นี้ ไม่เก็บสถิติการใช้งานและไม่เก็บข้อมูลบัญชี
-- **ไม่ฉีดโค้ดเข้าเกม:** แก้แค่ไฟล์ภาษากับไฟล์ตั้งค่า และแก้ตอนปิดเกมอยู่เท่านั้น
+- **ไม่ฉีดโค้ดเข้าเกม:** ไม่ยุ่งกับเกมตอนเปิดอยู่ แก้ไฟล์ตอนปิดเกมเท่านั้น คือไฟล์ภาษา และไฟล์ hotfix ที่เกมโหลดเพื่อแสดงชื่อเควสต์และชื่อจุดโต้ตอบแบบเต็ม (ข้ามถ้ามี hotfix ของเครื่องมืออื่นอยู่แล้ว)
+- **ปุ่มเปิด Wiki:** อ่านไฟล์เกม (ไม่เขียน) เพื่อดึงรูปมาใช้ใน Wiki และโหลด `Live2DCubismCore.dll` ของเกมเข้าตัว patcher เพื่อวาดฉาก Soul Essence
 - **ตรวจทุกไฟล์ที่เขียน:** ทุกไฟล์ที่เขียนลงไปจะตรวจกับค่า SHA-256 ที่ควรเป็น และสำรองไฟล์ต้นฉบับไว้ก่อนเสมอ
 
 ### แจ้งช่องโหว่
