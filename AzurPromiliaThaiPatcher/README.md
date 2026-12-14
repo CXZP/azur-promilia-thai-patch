@@ -2,7 +2,7 @@
 
 [ภาษาไทยอยู่ด้านล่าง](#ภาษาไทย)
 
-Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.36-th.1`, aligned with CPDD `v0.6.36` / content `3421686`): a lightweight single-file WPF app (.NET 10, `~850 KB`) that automatically downloads `ThaiPatchPayload.bin` (`229 MB`) from GitHub Releases with SHA-256 verification.
+Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.36-th.1`, aligned with CPDD `v0.6.36` / content `3421686`): a lightweight single-file WPF app (.NET 10, `~950 KB`) that automatically downloads `ThaiPatchPayload.bin` (`170 MB`) from GitHub Releases with SHA-256 verification.
 
 > [!NOTE]
 > Thai for all `72,244` catalog entries of content `3421686` (plus `3,136` of `3,573` strings built into the game) and `39` Thai in-game news articles are ready. Binary payload `ThaiPatchPayload.bin` is hosted in GitHub Releases (`v0.6.36-th.1`) and cached automatically in `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`.
@@ -32,7 +32,7 @@ To verify all entries in `ThaiPatchPayload.bin` bit-exact against a clean JP gam
 
 ## ภาษาไทย
 
-โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (`v0.6.36-th.1`, วิ่งตามเลขรุ่น CPDD `v0.6.36` / content `3421686`) เป็นแอป WPF (.NET 10) ไฟล์เดียวขนาดเบา (`~850 KB`) ที่ดาวน์โหลด `ThaiPatchPayload.bin` (`229 MB`) จาก GitHub Releases พร้อมตรวจ SHA-256 อัตโนมัติ
+โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (`v0.6.36-th.1`, วิ่งตามเลขรุ่น CPDD `v0.6.36` / content `3421686`) เป็นแอป WPF (.NET 10) ไฟล์เดียวขนาดเบา (`~950 KB`) ที่ดาวน์โหลด `ThaiPatchPayload.bin` (`170 MB`) จาก GitHub Releases พร้อมตรวจ SHA-256 อัตโนมัติ
 
 > [!NOTE]
 > คำแปลไทยครบทั้ง `72,244` รายการของ content `3421686` (และข้อความที่ฝังในตัวเกมอีก `3,136` จาก `3,573` รายการ) และข่าวในเกม `39` บทความพร้อมใช้งานแล้ว ไฟล์ `ThaiPatchPayload.bin` แยกโฮสต์ไว้บน GitHub Releases (`v0.6.36-th.1`) และแคชอัตโนมัติใน `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`
