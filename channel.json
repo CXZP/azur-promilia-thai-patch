@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1797254763534,
+  "sequence": 1797254763535,
   "state": "ready",
   "minimum_patcher": "0.6.32",
-  "latest_patcher": "0.6.38",
+  "latest_patcher": "0.6.39",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,8 +36,8 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.38",
-  "reason": "Updates 203 English entries, including Kibo grades, rarity names, passenger filters, skill effects and release warnings. Widens two Farm labels.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.39",
+  "reason": "Optional update for Special Kibo indicators. Reinstall the mod to refresh markers after loading and combat in both modes.",
   "data": {
     "version": "kibo-text-20261214",
     "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-kibo-text-20261214/english-data.zip",
@@ -59,9 +59,9 @@
     }
   },
   "patcher_asset": {
-    "version": "0.6.38",
-    "size": 92270592,
-    "sha256": "762f59e08862390f91e90f479d28e006f04e604666b6c4523f6e10474c50a72f"
+    "version": "0.6.39",
+    "size": 104120832,
+    "sha256": "d3d2cd1caef5828ed2d9681f10aabc56fcd0d899c41b40b0caff483b46765a52"
   },
   "game_content": {
     "schema": 1,
