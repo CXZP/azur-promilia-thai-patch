@@ -1,10 +1,18 @@
-# Azur Promilia English — v0.6.38
+# Azur Promilia English — v0.6.39
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.38/AzurPromiliaEnglish.exe)** from the [v0.6.38 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.38).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.39/AzurPromiliaEnglish.exe)** from the [v0.6.39 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.39).
+
+## Special Kibo indicator recovery (0.6.39)
+
+Special Kibo indicators now refresh after loading and when combat ends. This applies to always-on indicators, the **9** toggle and active **V** scans. The patcher asks the game to check eligible targets again, with a second pass one second later if the HUD is still loading.
+
+**Existing users need to reinstall the mod once.** Close the game and official launcher, open **Mods**, select **Special Kibo indicators**, keep your preferred hotkey setting and choose **Install selected**. Then restart the game.
+
+The game still controls which Kibo are available. Nearby overhead markers and the five-second scan duration are unchanged. Automated checks covered simulated transitions and both modes. In-game recovery has not yet been verified.
 
 ## Kibo labels and English corrections (0.6.38)
 
