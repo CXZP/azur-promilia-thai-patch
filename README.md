@@ -1,10 +1,18 @@
-# Azur Promilia English — v0.6.39
+# Azur Promilia English — v0.6.40
 
 CPDD community English patcher for the **Japanese PC client**. Community testers have successfully applied English and launched the game. Corrections and coverage updates will continue as the game updates.
 
 ## Download
 
-Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.39/AzurPromiliaEnglish.exe)** from the [v0.6.39 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.39).
+Download **[AzurPromiliaEnglish.exe](https://github.com/Lani27/azur-promilia-english-patch/releases/download/patcher-v0.6.40/AzurPromiliaEnglish.exe)** from the [v0.6.40 release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.40).
+
+## Faster game updates and December 17 translations (0.6.40)
+
+The patcher can download up to four game files at once, verify each file before installation and reuse completed downloads after cancellation. The progress display shows transfer speed.
+
+English data for Japanese build **3510739** includes 4,402 new or re-reviewed entries. **Patcher 0.6.40 or newer is required** to verify Japanese numbers written with multiple place-value units.
+
+Close the game and official launcher, choose **Check for updates** and accept the patcher update. Finish any pending game content update, then choose **Apply English**.
 
 ## Special Kibo indicator recovery (0.6.39)
 
@@ -22,7 +30,7 @@ This update revises 203 English entries and 34 glossary terms for the Japanese P
 - Mount filters now show whether you can bring a passenger. Farm screens use **Profession Rating** and **Kibo Grade**, with more room for both labels.
 - Skill descriptions clarify who receives an effect. Other fixes cover quest objectives, hatch warnings, achievement titles and dialogue.
 
-Close the game and official launcher, choose **Check for updates**, then **Apply English**. The English data downloads separately and works with patcher 0.6.32 or newer. If you already have a compatible patcher, updating the EXE is optional.
+This December 14 data release supported patcher 0.6.32 or newer. For the current game build, follow the update instructions above.
 
 ## Storage cleanup and English corrections (0.6.37)
 
@@ -135,13 +143,13 @@ Version 0.6.17 corrects the message shown when content versions match without a 
 
 **Broken installation after an update or repair?** Update to the latest patcher, close the game and official launcher, then press **Apply English / Apply translation**. The patcher automatically repairs supported missing or damaged files, rebuilds verified Japanese backups when available and resumes recognized interrupted patches before continuing. Keep the patcher's recovery files; do not delete AppData. If something cannot be repaired safely, the patcher explains the problem and next step.
 
-The [current English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-kibo-text-20261214) includes **72,244 entries** for Japanese build **3421686**, **97 graphics** and **39 news articles**. The [English base kit](https://github.com/Lani27/azur-promilia-english-patch/releases/download/translator-files-20261212.1/translator-kit.zip) still contains the earlier English wording.
+The [current English data](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-jp-3510739-20261217) includes **76,094 entries** for Japanese build **3510739**, **97 graphics** and **39 news articles**. The [English base kit](https://github.com/Lani27/azur-promilia-english-patch/releases/download/translator-files-20261212.1/translator-kit.zip) still contains the earlier English wording.
 
 The [December 4 English release](https://github.com/Lani27/azur-promilia-english-patch/releases/tag/data-spacing-duel-glossary-20261204) contains **72,213 supported game/interface translations**, **89 approved English graphics** and **32 news article bodies** for content **3330236**. It preserves earlier content, including Kibo gene corrections, and adds 289 reviewed text corrections, 117 glossary additions/corrections, and dialogue/Kibo layout improvements. Farm labels and equipment descriptions retain their full English wording. Later updates arrive through the patcher. Automated temporary-copy checks matched all 72,213 strings with no missing translations in that supported set. New or changed game text can remain Japanese until matching English is available. Unsupported image lettering and untested layouts are not covered by that count.
 
 ## Game languages
 
-English and seven community languages use the same patcher. Select **Settings → Game language**, wait for the download, then **Apply translation**. The current English data requires **0.6.32 or newer**. No separate language-specific patcher is needed.
+English and seven community languages use the same patcher. Select **Settings → Game language**, wait for the download, then **Apply translation**. The current English data requires **0.6.40 or newer**. No separate language-specific patcher is needed.
 
 Indonesian contributors: **rukathebest (Discord)** and **[iotagumi-bit](https://github.com/iotagumi-bit)** ([#27](https://github.com/Lani27/azur-promilia-english-patch/issues/27)).
 French contributors: **tonax. (Discord) / [TonySanchezD](https://github.com/TonySanchezD) (GitHub)** and **[pedrokarim](https://github.com/pedrokarim) (GitHub)**.
