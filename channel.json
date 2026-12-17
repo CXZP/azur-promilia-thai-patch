@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sequence": 1797254763535,
+  "sequence": 1797487887376,
   "state": "ready",
-  "minimum_patcher": "0.6.32",
-  "latest_patcher": "0.6.39",
+  "minimum_patcher": "0.6.40",
+  "latest_patcher": "0.6.40",
   "minimum_engine": 1,
   "required_capabilities": [
     "camera-distance-fade-v1",
@@ -36,17 +36,17 @@
     "unity-ui-layout-v1",
     "unity-ui-text-flow-v1"
   ],
-  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.39",
-  "reason": "Optional update for Special Kibo indicators. Reinstall the mod to refresh markers after loading and combat in both modes.",
+  "patcher_url": "https://github.com/Lani27/azur-promilia-english-patch/releases/tag/patcher-v0.6.40",
+  "reason": "Patcher 0.6.40 is required to verify Japanese number formats in the new English data. It also downloads game updates in parallel.",
   "data": {
-    "version": "kibo-text-20261214",
-    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-kibo-text-20261214/english-data.zip",
-    "size": 12823465,
-    "sha256": "c417f52b504e57af4287f010bd9d551eb6547cbc7b66f87f502ff5618a30af47",
+    "version": "jp-3510739-20261217",
+    "url": "https://github.com/Lani27/azur-promilia-english-patch/releases/download/data-jp-3510739-20261217/english-data.zip",
+    "size": 13307006,
+    "sha256": "aa148da889cb60bf5f4f0f96507f48a72c9ed1becc8a6a8c15bedb63f0bb2cd6",
     "files": {
       "english.catalog.json.gz": {
-        "size": 12672056,
-        "sha256": "78e3333c31b03a67bda1a4c2c85f0d6f0d57fc434f94140be53b08629101a976"
+        "size": 13155816,
+        "sha256": "31f5f791ef75903788dc8c8df90169f8915f0cdb82536cfdf6c35fbb4936d075"
       },
       "mapping.json": {
         "size": 831611,
@@ -59,20 +59,20 @@
     }
   },
   "patcher_asset": {
-    "version": "0.6.39",
-    "size": 104120832,
-    "sha256": "d3d2cd1caef5828ed2d9681f10aabc56fcd0d899c41b40b0caff483b46765a52"
+    "version": "0.6.40",
+    "size": 104181248,
+    "sha256": "c340a78a110dc453ae868715289c9a4c12d2f6a05004074a85523123f0013f73"
   },
   "game_content": {
     "schema": 1,
     "launcher_version": "1.0.2",
     "packages": {
-      "default_package": 3421686,
-      "raw_base_package": 3421686,
-      "raw_nostreaming_package": 3421686,
-      "raw_streaming_package": 3421686,
+      "default_package": 3510739,
+      "raw_base_package": 35107086,
+      "raw_nostreaming_package": 3510739,
+      "raw_streaming_package": 35107086,
       "static_package": 3075915
     },
-    "verified_at": "2026-12-10T17:57:02+00:00"
+    "verified_at": "2026-12-17T06:11:27+00:00"
   }
 }
