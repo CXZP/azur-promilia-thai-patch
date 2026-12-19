@@ -2,10 +2,10 @@
 
 [ภาษาไทยอยู่ด้านล่าง](#ภาษาไทย)
 
-Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.36-th.2`, aligned with CPDD `v0.6.36` / content `3538223`): a lightweight single-file WPF app (.NET 10, `~950 KB`) that automatically downloads `ThaiPatchPayload.bin` (`166 MB`) from GitHub Releases with SHA-256 verification.
+Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.40-th.1`, aligned with CPDD `v0.6.40` / content `3538223`): a lightweight single-file WPF app (.NET 10, `~950 KB`) that automatically downloads `ThaiPatchPayload.bin` (`166 MB`) from GitHub Releases with SHA-256 verification.
 
 > [!NOTE]
-> Every Japanese string in content `3538223` is in Thai: all `72,513` catalog entries and `3,136` built-in UI strings (the rest are English labels, numbers and developer placeholders), plus `39` Thai in-game news articles. Binary payload `ThaiPatchPayload.bin` is hosted in GitHub Releases (`v0.6.36-th.2`) and cached automatically in `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`.
+> Every Japanese string in content `3538223` is in Thai: all `72,513` catalog entries and `3,136` built-in UI strings (the rest are English labels, numbers and developer placeholders), plus `39` Thai in-game news articles. Binary payload `ThaiPatchPayload.bin` is hosted in GitHub Releases (`v0.6.40-th.1`) and cached automatically in `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`.
 
 ## What works in this code
 - **Backup and restore:** original JP files are backed up with SHA-256 checks before every change, and can be restored to Japanese.
@@ -32,10 +32,10 @@ To verify all entries in `ThaiPatchPayload.bin` bit-exact against a clean JP gam
 
 ## ภาษาไทย
 
-โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (`v0.6.36-th.2`, วิ่งตามเลขรุ่น CPDD `v0.6.36` / content `3538223`) เป็นแอป WPF (.NET 10) ไฟล์เดียวขนาดเบา (`~950 KB`) ที่ดาวน์โหลด `ThaiPatchPayload.bin` (`166 MB`) จาก GitHub Releases พร้อมตรวจ SHA-256 อัตโนมัติ
+โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (`v0.6.40-th.1`, วิ่งตามเลขรุ่น CPDD `v0.6.40` / content `3538223`) เป็นแอป WPF (.NET 10) ไฟล์เดียวขนาดเบา (`~950 KB`) ที่ดาวน์โหลด `ThaiPatchPayload.bin` (`166 MB`) จาก GitHub Releases พร้อมตรวจ SHA-256 อัตโนมัติ
 
 > [!NOTE]
-> ข้อความภาษาญี่ปุ่นทุกบรรทัดของ content `3538223` แปลเป็นไทยครบแล้ว ทั้ง `72,513` รายการในชุดคำแปล และข้อความในหน้าจอ `3,136` รายการ (ที่เหลือเป็นคำภาษาอังกฤษ ตัวเลข และข้อความทดสอบของผู้พัฒนา) พร้อมข่าวในเกม `39` บทความ ไฟล์ `ThaiPatchPayload.bin` แยกโฮสต์ไว้บน GitHub Releases (`v0.6.36-th.2`) และแคชอัตโนมัติใน `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`
+> ข้อความภาษาญี่ปุ่นทุกบรรทัดของ content `3538223` แปลเป็นไทยครบแล้ว ทั้ง `72,513` รายการในชุดคำแปล และข้อความในหน้าจอ `3,136` รายการ (ที่เหลือเป็นคำภาษาอังกฤษ ตัวเลข และข้อความทดสอบของผู้พัฒนา) พร้อมข่าวในเกม `39` บทความ ไฟล์ `ThaiPatchPayload.bin` แยกโฮสต์ไว้บน GitHub Releases (`v0.6.40-th.1`) และแคชอัตโนมัติใน `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\`
 
 ### ใช้อะไรได้บ้าง
 - **สำรองและคืนค่า:** สำรองไฟล์ต้นฉบับ JP พร้อมตรวจ SHA-256 ก่อนแก้ทุกครั้ง และคืนค่าเป็นภาษาญี่ปุ่นได้

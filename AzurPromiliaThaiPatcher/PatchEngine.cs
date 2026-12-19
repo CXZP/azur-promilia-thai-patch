@@ -375,6 +375,27 @@ public sealed class PatchEngine
         return $"{log}cpdd_base={cpddBase} shift={shift} h3y_len={finalH.LongLength} h3y_crc={Crc32(finalH):x8} jp_len={h.AppendBaseLen} file_pos={m.H3yFilePos} fields={m.H3yOffsetFields?.Count}";
     }
 
+    /// <summary>True when this game file is a version CPDD made: CPDD's install record lists it as its patched file, or
+    /// CPDD's recovery store (read-only, files named by SHA-256) holds a copy with the same hash. The second case covers
+    /// files CPDD left changed after removing its mods and dropping them from its record.</summary>
+    private bool IsCpddVersion(string gameDir, string path)
+    {
+        if (GetCpddStatus(gameDir, checkFiles: true).ModifiedFiles.Contains(NormPath(path), StringComparer.OrdinalIgnoreCase))
+            return true;
+        try
+        {
+            if (!Directory.Exists(CpddAppData) || !File.Exists(path)) return false;
+            var name = CachedSha256(path) + ".asset";
+            foreach (var dir in Directory.GetDirectories(CpddAppData))
+            {
+                var f = Path.Combine(dir, name);
+                if (File.Exists(f) && new FileInfo(f).Length == new FileInfo(path).Length) return true;
+            }
+        }
+        catch { }
+        return false;
+    }
+
     private string? CpddMappingPath()
     {
         try
@@ -465,7 +486,7 @@ public sealed class PatchEngine
         fix = null;
         if (entry.VstringMapLen <= 0 || string.IsNullOrEmpty(entry.JpPadB64) || string.IsNullOrEmpty(entry.VstringHeaderSha256))
             return false;
-        if (!GetCpddStatus(gameDir, checkFiles: true).ModifiedFiles.Contains(NormPath(dst), StringComparer.OrdinalIgnoreCase))
+        if (!IsCpddVersion(gameDir, dst))
             return false;
         var src = File.ReadAllBytes(backupFile);
         if (src.Length < 0x1018 ||
@@ -1553,7 +1574,7 @@ public sealed class PatchEngine
                 else if (!string.IsNullOrEmpty(entry.JpSha256) &&
                     !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase))
                 {
-                    if (GetCpddStatus(gameDir, checkFiles: true).ModifiedFiles.Contains(NormPath(dst), StringComparer.OrdinalIgnoreCase))
+                    if (IsCpddVersion(gameDir, dst))
                         throw new InvalidOperationException(
                             $"ม็อดของ CPDD แก้ไฟล์ {Path.GetFileName(rel)} อยู่ ซึ่งแพตช์ไทยต้องใช้ไฟล์นี้ฉบับต้นฉบับ\n" +
                             "เปิด CPDD แล้วถอนม็อดที่แก้ไฟล์นี้ (หรือ Remove all mods) ก่อน จึงติดตั้งภาษาไทยได้");
@@ -1595,7 +1616,7 @@ public sealed class PatchEngine
                     !string.Equals(backupSha, entry.AppendBaseSha256, StringComparison.OrdinalIgnoreCase))
                 {
                     // CPDD's English Graphic Replacement rewrote this file: keep CPDD's version and append our part
-                    if (!GetCpddStatus(gameDir, checkFiles: true).ModifiedFiles.Contains(NormPath(dst), StringComparer.OrdinalIgnoreCase))
+                    if (!IsCpddVersion(gameDir, dst))
                         throw new InvalidOperationException(
                             $"ไฟล์ {Path.GetFileName(rel)} ไม่ใช่ต้นฉบับของเกมและไม่ใช่ฉบับที่ CPDD บันทึกไว้\n" +
                             "หากเกมมีการอัปเดตหรือลงม็อดอื่นอยู่ กรุณาคืนค่าภาษาญี่ปุ่นหรือซ่อมแซมไฟล์เกมก่อน");
@@ -2112,6 +2133,11 @@ public sealed class PatchEngine
                 {
                     ok++; cpddOk++;
                     onLog($"{Path.GetFileName(rel)}: ม็อดของ CPDD แก้ไฟล์นี้อยู่ (SHA-256 ตรงกับที่ CPDD บันทึกไว้)");
+                }
+                else if (IsCpddVersion(gameDir, full))
+                {
+                    ok++; cpddOk++;
+                    onLog($"{Path.GetFileName(rel)}: เป็นฉบับที่ CPDD แก้ (SHA-256 ตรงกับไฟล์ในที่เก็บสำรองของ CPDD) แต่ CPDD ไม่ได้บันทึกว่าแก้อยู่ — ปุ่มติดตั้งภาษาไทยใช้ไฟล์นี้ได้");
                 }
                 else
                     issues.Add($"SHA-256 ไม่ตรง ({label}): {Path.GetFileName(rel)}");
