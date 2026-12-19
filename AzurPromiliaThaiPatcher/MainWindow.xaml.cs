@@ -597,7 +597,9 @@ public partial class MainWindow : Window
                         AppendJournal("ยังไม่ได้เลือกโฟลเดอร์เกม: Wiki จะเปิดได้แต่ยังไม่มีรูป (รูปสร้างจากไฟล์เกมในเครื่อง)");
                     else
                     {
-                        var prog = new Progress<(int done, int total)>(t =>
+                        // reported straight from the worker (SetProgress dispatches itself): a Progress<T> posts
+                        // later, so its last report could land after the bar was hidden and leave it stuck on screen
+                        var prog = new SyncProgress<(int done, int total)>(t =>
                             SetProgress(t.total == 0 ? 100 : 5 + (int)(95L * t.done / t.total),
                                 $"กำลังสร้างรูปใน Wiki จากไฟล์เกมในเครื่อง {t.done:N0} / {t.total:N0}"));
                         var root = _config.GameRoot;
@@ -616,6 +618,7 @@ public partial class MainWindow : Window
             finally
             {
                 SetBusy(false);
+                SetProgress(0, "", visible: false);
                 RefreshAll();
             }
             if (found is null)
@@ -825,4 +828,10 @@ public partial class MainWindow : Window
             RefreshAll();
         }
     }
+}
+
+/// <summary>IProgress that runs the handler on the reporting thread, in order, with nothing queued after the work ends.</summary>
+internal sealed class SyncProgress<T>(Action<T> handler) : IProgress<T>
+{
+    public void Report(T value) => handler(value);
 }
