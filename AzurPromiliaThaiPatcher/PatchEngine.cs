@@ -23,6 +23,33 @@ public sealed class EmbeddedPayloadEntry
     [JsonPropertyName("th_pad_b64")] public string? ThPadB64 { get; set; }
     [JsonPropertyName("payload_offset")] public long PayloadOffset { get; set; }
     [JsonPropertyName("payload_len")] public int PayloadLen { get; set; }
+    // Thai strings by JP text, for a string pool that CPDD's optional mods rewrote (see RemapVstring)
+    [JsonPropertyName("vstring_map_offset")] public long VstringMapOffset { get; set; }
+    [JsonPropertyName("vstring_map_len")] public int VstringMapLen { get; set; }
+    [JsonPropertyName("vstring_map_count")] public int VstringMapCount { get; set; }
+    [JsonPropertyName("vstring_header_sha256")] public string? VstringHeaderSha256 { get; set; }
+    [JsonPropertyName("vstring_manifest_rel")] public string? VstringManifestRel { get; set; }
+    [JsonPropertyName("vstring_manifest_size_at")] public List<int>? VstringManifestSizeAt { get; set; }
+    [JsonPropertyName("vstring_manifest_crc_at")] public List<int>? VstringManifestCrcAt { get; set; }
+    [JsonPropertyName("camera_mod_fix")] public CameraModFix? CameraModFix { get; set; }
+}
+
+/// <summary>Where the Thai patch's own copy of pre_worldVirtualCamera keeps the floats CPDD's camera mods edit.</summary>
+public sealed class CameraModFix
+{
+    [JsonPropertyName("asset")] public string Asset { get; set; } = "";
+    [JsonPropertyName("manifest_entry_pos")] public int ManifestEntryPos { get; set; }
+    [JsonPropertyName("manifest_file_pos")] public int ManifestFilePos { get; set; }
+    [JsonPropertyName("blob_offset")] public long BlobOffset { get; set; }
+    [JsonPropertyName("blob_len")] public int BlobLen { get; set; }
+    [JsonPropertyName("fields")] public List<CameraModField> Fields { get; set; } = new();
+}
+
+public sealed class CameraModField
+{
+    [JsonPropertyName("key")] public string Key { get; set; } = "";
+    [JsonPropertyName("jp")] public double Jp { get; set; }
+    [JsonPropertyName("at")] public long At { get; set; }
 }
 
 public sealed class EmbeddedPayloadHeader
@@ -276,6 +303,189 @@ public sealed class PatchEngine
             idx += take;
             pos += take;
         }
+    }
+
+    private string? CpddMappingPath()
+    {
+        try
+        {
+            foreach (var file in Directory.GetFiles(CpddAppData, "gameplay-installed.json", SearchOption.AllDirectories))
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(file));
+                if (doc.RootElement.TryGetProperty("catalog_path", out var cp) && cp.GetString() is { } c)
+                {
+                    var m = Path.Combine(Path.GetDirectoryName(c)!, "mapping.json");
+                    if (File.Exists(m)) return m;
+                }
+            }
+            var rel = Path.Combine(CpddAppData, "updates", "releases");
+            return Directory.Exists(rel)
+                ? Directory.GetFiles(rel, "mapping.json", SearchOption.AllDirectories).OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault()
+                : null;
+        }
+        catch { return null; }
+    }
+
+    /// <summary>The Thai patch serves its own copy of pre_worldVirtualCamera (it carries the hotfix trigger), so
+    /// CPDD's camera mods on the game's copy would stop working while Thai is installed. When those CPDD mods are on,
+    /// write CPDD's values (read from CPDD's own mapping.json) into our copy. Returns the new CRCs for the manifest.</summary>
+    private (uint BlobCrc, uint FileCrc)? ApplyCpddCameraMods(string h3yPath, CameraModFix fix, Action<string> onLog)
+    {
+        var features = new[] { "no_camera_fade", "disable_camera_smoothing" }.Where(CpddModOn).ToHashSet();
+        var zoomFov = CpddModOption("zoom_fov") is { ValueKind: JsonValueKind.Object } z &&
+                      z.TryGetProperty("zoom_tenths", out var zt) && z.TryGetProperty("fov", out var fv) &&
+                      zt.TryGetDouble(out var zoomTenths) && fv.TryGetDouble(out var fov)
+            ? (Zoom: (float)(zoomTenths / 10.0), Fov: (float)fov) : ((float Zoom, float Fov)?)null;
+        if (features.Count == 0 && zoomFov == null) return null;
+        var mapping = features.Count > 0 ? CpddMappingPath() : null;
+        if (features.Count > 0 && mapping == null)
+            onLog("ม็อดกล้องของ CPDD เปิดอยู่ แต่ไม่พบ mapping.json ของ CPDD — ข้ามค่ากล้องจาก mapping");
+
+        var byKey = fix.Fields.ToDictionary(f => f.Key, StringComparer.Ordinal);
+        var bytes = File.ReadAllBytes(h3yPath);
+        int set = 0, skipped = 0;
+        if (zoomFov is { } zf)
+        {
+            // CPDD "Zoom and FOV": the field of view and both follow-distance limits take the player's values
+            foreach (var (key, val) in new[] { ("-8142963162657574775:m_Lens.FieldOfView", zf.Fov),
+                                               ("-3136739870792535927:distanceMax", zf.Zoom),
+                                               ("-1569030811872907127:m_CameraDistance", zf.Zoom) })
+            {
+                if (!byKey.TryGetValue(key, out var ours) || BitConverter.ToSingle(bytes, (int)ours.At) != (float)ours.Jp) { skipped++; continue; }
+                BitConverter.TryWriteBytes(bytes.AsSpan((int)ours.At, 4), val);
+                set++;
+            }
+            features.Add("zoom_fov");
+        }
+        if (mapping != null)
+        using (var doc = JsonDocument.Parse(File.ReadAllText(mapping)))
+        {
+            foreach (var m in doc.RootElement.GetProperty("optional_mods").EnumerateArray())
+            {
+                if (!string.Equals(m.GetProperty("asset").GetString(), fix.Asset, StringComparison.OrdinalIgnoreCase)) continue;
+                if (m.GetProperty("scope").GetString() != "current" || !features.Contains(m.GetProperty("feature").GetString() ?? "")) continue;
+                foreach (var o in m.GetProperty("objects").EnumerateArray())
+                {
+                    long pid = o.GetProperty("path_id").GetInt64();
+                    foreach (var f in o.GetProperty("fields").EnumerateArray())
+                    {
+                        if (f.GetProperty("kind").GetString() != "float") { skipped++; continue; }
+                        var key = $"{pid}:{f.GetProperty("path").GetString()}";
+                        float before = (float)f.GetProperty("before").GetDouble(), after = (float)f.GetProperty("after").GetDouble();
+                        if (!byKey.TryGetValue(key, out var ours) || (float)ours.Jp != before ||
+                            BitConverter.ToSingle(bytes, (int)ours.At) != before) { skipped++; continue; }
+                        BitConverter.TryWriteBytes(bytes.AsSpan((int)ours.At, 4), after);
+                        set++;
+                    }
+                }
+            }
+        }
+        if (set == 0) return null;
+        File.WriteAllBytes(h3yPath, bytes);
+        onLog($"ม็อดกล้องของ CPDD ({string.Join(", ", features)}) ใช้กับกล้องในแพตช์ไทยแล้ว ({set} ค่า{(skipped > 0 ? $", ข้าม {skipped}" : "")})");
+        return (Crc32(bytes.AsSpan((int)fix.BlobOffset, fix.BlobLen).ToArray()), Crc32(bytes));
+    }
+
+    /// <summary>When CPDD's optional mods changed the game's string pool (its tables, e.g. Special Kibo indicators),
+    /// the byte delta from the JP original can't apply. If CPDD's own record shows this exact file as its patched
+    /// version and the pool header is the JP one, put the Thai strings into CPDD's pool instead.</summary>
+    private bool TryRemapCpddPool(EmbeddedPayloadEntry entry, string gameDir, string dst, string backupFile,
+        Stream resStream, long dataStart, Action<string> onLog, out (string, List<int>, List<int>, long, uint)? fix)
+    {
+        fix = null;
+        if (entry.VstringMapLen <= 0 || string.IsNullOrEmpty(entry.JpPadB64) || string.IsNullOrEmpty(entry.VstringHeaderSha256))
+            return false;
+        if (!GetCpddStatus(gameDir, checkFiles: true).ModifiedFiles.Contains(NormPath(dst), StringComparer.OrdinalIgnoreCase))
+            return false;
+        var src = File.ReadAllBytes(backupFile);
+        if (src.Length < 0x1018 ||
+            !string.Equals(Convert.ToHexString(SHA256.HashData(src.AsSpan(0, 0x1018))), entry.VstringHeaderSha256, StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        onLog($"ม็อดของ CPDD แก้ {Path.GetFileName(dst)} อยู่ — ใส่ข้อความไทยลงในไฟล์ของ CPDD (ม็อดยังทำงานต่อ)");
+        var map = ReadVstringMap(DecompressBrotliSlice(resStream, dataStart + entry.VstringMapOffset, entry.VstringMapLen));
+        var outBytes = RemapVstring(src, Convert.FromBase64String(entry.JpPadB64), map, out int replaced);
+        if (outBytes == null)
+            throw new InvalidOperationException($"โครงสร้างไฟล์ {Path.GetFileName(dst)} ที่ CPDD แก้ไม่ตรงกับที่แพตช์ไทยรู้จัก — ถอนม็อดของ CPDD ก่อนแล้วติดตั้งใหม่");
+        File.WriteAllBytes(dst, outBytes);
+        onLog($"ใส่ข้อความไทย {replaced:N0} บรรทัดลงในไฟล์ของ CPDD");
+        if (!string.IsNullOrEmpty(entry.VstringManifestRel) && entry.VstringManifestSizeAt != null && entry.VstringManifestCrcAt != null)
+            fix = (entry.VstringManifestRel, entry.VstringManifestSizeAt, entry.VstringManifestCrcAt, outBytes.LongLength, Crc32(outBytes));
+        return true;
+    }
+
+    /// <summary>Reads the JP-to-Thai string map (u32 count, then u32 len + JP bytes, u32 len + Thai bytes).
+    /// Keys are the raw UTF-8 bytes held as Latin-1 strings, so lookups compare bytes exactly.</summary>
+    private static Dictionary<string, byte[]> ReadVstringMap(byte[] blob)
+    {
+        int p = 0;
+        int Next() { int v = BitConverter.ToInt32(blob, p); p += 4; return v; }
+        int count = Next();
+        var map = new Dictionary<string, byte[]>(count, StringComparer.Ordinal);
+        for (int i = 0; i < count; i++)
+        {
+            int kl = Next(); var key = Encoding.Latin1.GetString(blob, p, kl); p += kl;
+            int vl = Next(); var val = new byte[vl]; Buffer.BlockCopy(blob, p, val, 0, vl); p += vl;
+            map[key] = val;
+        }
+        return map;
+    }
+
+    /// <summary>Puts the Thai strings into a game string pool (raw_base vstring .r) the same way the payload build
+    /// does: every string whose JP text has a Thai line gets the Thai bytes appended and its offset repointed.
+    /// Works on any pool with the JP header (the XOR pad comes from it), so it also works after CPDD's optional
+    /// mods changed the pool's tables. Returns null when the pool layout is not the expected one.</summary>
+    internal static byte[]? RemapVstring(byte[] src, byte[] pad, Dictionary<string, byte[]> map, out int replaced)
+    {
+        replaced = 0;
+        const int h = 0x1018;
+        if (src.Length < h + 4) return null;
+        var dec = (byte[])src.Clone();
+        XorRPayloadInPlace(dec, pad);
+        long base2 = h + (long)BitConverter.ToUInt32(dec, h);
+        if (base2 + 20 > dec.Length) return null;
+        uint tb = BitConverter.ToUInt32(dec, (int)base2), sp = BitConverter.ToUInt32(dec, (int)base2 + 4),
+             osp = BitConverter.ToUInt32(dec, (int)base2 + 8), sc = BitConverter.ToUInt32(dec, (int)base2 + 16);
+        if (sp != base2 || base2 + tb != dec.Length || osp + 4L * sc > dec.Length) return null;
+
+        var tail = new MemoryStream();
+        long len = dec.Length;
+        var offsets = new List<(int At, uint Off)>();
+        Span<byte> four = stackalloc byte[4];
+        for (uint idx = 0; idx < sc; idx++)
+        {
+            int at = (int)(osp + idx * 4);
+            uint off = BitConverter.ToUInt32(dec, at);
+            if (off == 0 || off + 4L > dec.Length) continue;
+            int slen = BitConverter.ToInt32(dec, (int)off);
+            if (slen <= 0 || off + 4L + slen > dec.Length) continue;
+            if (!map.TryGetValue(Encoding.Latin1.GetString(dec, (int)off + 4, slen), out var th)) continue;
+            offsets.Add((at, (uint)(len + tail.Length)));
+            BitConverter.TryWriteBytes(four, th.Length); tail.Write(four); tail.Write(th);
+            replaced++;
+        }
+        if (len + tail.Length > uint.MaxValue) return null;
+        var outBytes = new byte[len + tail.Length];
+        Buffer.BlockCopy(dec, 0, outBytes, 0, dec.Length);
+        tail.Position = 0; tail.Read(outBytes, dec.Length, (int)tail.Length);
+        foreach (var (at, off) in offsets) BitConverter.TryWriteBytes(outBytes.AsSpan(at, 4), off);
+        BitConverter.TryWriteBytes(outBytes.AsSpan((int)base2, 4), (uint)(outBytes.Length - base2));
+        XorRPayloadInPlace(outBytes, pad);
+        return outBytes;
+    }
+
+    private static uint Crc32(byte[] data)
+    {
+        var table = new uint[256];
+        for (uint n = 0; n < 256; n++)
+        {
+            uint c = n;
+            for (int k = 0; k < 8; k++) c = (c & 1) != 0 ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+            table[n] = c;
+        }
+        uint crc = 0xFFFFFFFFu;
+        foreach (var b in data) crc = table[(crc ^ b) & 0xFF] ^ (crc >> 8);
+        return crc ^ 0xFFFFFFFFu;
     }
 
     private static byte[] ApplyDeltaOps(byte[] src, byte[] ops, long expectedSize)
@@ -1166,6 +1376,8 @@ public sealed class PatchEngine
         };
         SaveJournal(journal);
 
+        (string Rel, List<int> SizeAt, List<int> CrcAt, long Size, uint Crc)? manifestFix = null;
+        (CameraModFix Fix, uint BlobCrc, uint FileCrc)? cameraFix = null;
         for (int i = 0; i < total; i++)
         {
             var entry = header.Entries[i];
@@ -1261,29 +1473,68 @@ public sealed class PatchEngine
                     throw new FileNotFoundException($"ไม่พบไฟล์ต้นฉบับ JP สำหรับแพตช์ส่วนต่าง: {rel}");
 
                 if (!string.IsNullOrEmpty(entry.JpSha256) &&
+                    !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase) &&
+                    TryRemapCpddPool(entry, gameDir, dst, backupFile, resStream, dataStart, onLog, out var remapFix))
+                {
+                    manifestFix = remapFix;
+                    allowDynamicSha = true;
+                }
+                else if (!string.IsNullOrEmpty(entry.JpSha256) &&
                     !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase))
                 {
+                    if (GetCpddStatus(gameDir, checkFiles: true).ModifiedFiles.Contains(NormPath(dst), StringComparer.OrdinalIgnoreCase))
+                        throw new InvalidOperationException(
+                            $"ม็อดของ CPDD แก้ไฟล์ {Path.GetFileName(rel)} อยู่ ซึ่งแพตช์ไทยต้องใช้ไฟล์นี้ฉบับต้นฉบับ\n" +
+                            "เปิด CPDD แล้วถอนม็อดที่แก้ไฟล์นี้ (หรือ Remove all mods) ก่อน จึงติดตั้งภาษาไทยได้");
                     throw new InvalidOperationException(
                         $"ไฟล์ต้นฉบับ JP ไม่ตรงกับเวอร์ชันที่รองรับ ({Path.GetFileName(rel)})\n" +
                         $"หากเกมมีการอัปเดตหรือลงม็อดอื่นอยู่ กรุณาคืนค่าภาษาญี่ปุ่นหรือซ่อมแซมไฟล์เกมก่อน");
                 }
+                else
+                {
+                    onLog($"กำลังประกอบแพตช์ Delta: {Path.GetFileName(rel)}...");
+                    var jpBytes = File.ReadAllBytes(backupFile);
+                    if (!string.IsNullOrEmpty(entry.JpPadB64))
+                        XorRPayloadInPlace(jpBytes, Convert.FromBase64String(entry.JpPadB64));
 
-                onLog($"กำลังประกอบแพตช์ Delta: {Path.GetFileName(rel)}...");
-                var jpBytes = File.ReadAllBytes(backupFile);
-                if (!string.IsNullOrEmpty(entry.JpPadB64))
-                    XorRPayloadInPlace(jpBytes, Convert.FromBase64String(entry.JpPadB64));
+                    var ops = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                    var rebuilt = ApplyDeltaOps(jpBytes, ops, entry.ModSize);
+                    if (!string.IsNullOrEmpty(entry.ThPadB64))
+                        XorRPayloadInPlace(rebuilt, Convert.FromBase64String(entry.ThPadB64));
 
-                var ops = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
-                var rebuilt = ApplyDeltaOps(jpBytes, ops, entry.ModSize);
-                if (!string.IsNullOrEmpty(entry.ThPadB64))
-                    XorRPayloadInPlace(rebuilt, Convert.FromBase64String(entry.ThPadB64));
+                    File.WriteAllBytes(dst, rebuilt);
+                }
 
-                File.WriteAllBytes(dst, rebuilt);
+                if (manifestFix is { } mf && string.Equals(mf.Rel, rel, StringComparison.OrdinalIgnoreCase))
+                {
+                    // the pool CPDD's mods changed came out at a different size and CRC: the manifest lists both
+                    var mfBytes = File.ReadAllBytes(dst);
+                    foreach (var at in mf.SizeAt) BitConverter.TryWriteBytes(mfBytes.AsSpan(at, 8), mf.Size);
+                    foreach (var at in mf.CrcAt) BitConverter.TryWriteBytes(mfBytes.AsSpan(at, 4), mf.Crc);
+                    File.WriteAllBytes(dst, mfBytes);
+                    allowDynamicSha = true;
+                    manifestFix = null;
+                }
             }
             else
             {
                 var fullBytes = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
                 File.WriteAllBytes(dst, fullBytes);
+                if (entry.CameraModFix != null && ApplyCpddCameraMods(dst, entry.CameraModFix, onLog) is { } crcs)
+                {
+                    cameraFix = (entry.CameraModFix, crcs.BlobCrc, crcs.FileCrc);
+                    allowDynamicSha = true;
+                }
+            }
+
+            if (cameraFix is { } cf && entry.Mode == "manifest_patch")
+            {
+                // our camera copy changed: its sub-bundle CRC and the whole file's CRC in the default manifest follow
+                var mfb = File.ReadAllBytes(dst);
+                BitConverter.TryWriteBytes(mfb.AsSpan(cf.Fix.ManifestEntryPos + 8, 4), cf.BlobCrc);
+                BitConverter.TryWriteBytes(mfb.AsSpan(cf.Fix.ManifestFilePos + 12, 4), cf.FileCrc);
+                File.WriteAllBytes(dst, mfb);
+                cameraFix = null;
             }
 
             var verifySha = ComputeSha256(dst);
@@ -1449,9 +1700,56 @@ public sealed class PatchEngine
                 throw new InvalidDataException($"VERIFY FAILED on {entry.RelPath}: sha={sha} expected={entry.ModSha256} len={outBytes.LongLength} expectedLen={entry.ModSize}");
             passed++;
             sb.AppendLine($"  [PASS] {entry.Mode,-14} {Path.GetFileName(entry.RelPath),-44} {outBytes.LongLength,12:N0} bytes sha256={sha[..16]}...");
+            if (entry.CameraModFix is { } cmf)
+            {
+                foreach (var f in cmf.Fields)
+                    if (BitConverter.ToSingle(outBytes, (int)f.At) != (float)f.Jp)
+                        throw new InvalidDataException($"CAMERA FIELD {f.Key} at {f.At}: {BitConverter.ToSingle(outBytes, (int)f.At)} != {f.Jp}");
+                sb.AppendLine($"  [PASS] camera_fields  {cmf.Fields.Count} CPDD camera floats located in our camera copy");
+            }
+            if (entry.VstringMapLen > 0)
+            {
+                // the path used on a pool CPDD's mods changed must give the same bytes as the delta on the JP pool
+                var jpPool = File.ReadAllBytes(Path.Combine(jpGameRoot, entry.RelPath));
+                var map = ReadVstringMap(DecompressBrotliSlice(resStream, dataStart + entry.VstringMapOffset, entry.VstringMapLen));
+                var re = RemapVstring(jpPool, Convert.FromBase64String(entry.JpPadB64!), map, out int replaced)
+                         ?? throw new InvalidDataException("VSTRING REMAP: pool layout not recognised");
+                var reSha = Convert.ToHexString(SHA256.HashData(re)).ToLowerInvariant();
+                if (!string.Equals(reSha, entry.ModSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException($"VSTRING REMAP differs from delta: {reSha} != {entry.ModSha256}");
+                if (!string.Equals(Convert.ToHexString(SHA256.HashData(jpPool.AsSpan(0, 0x1018))), entry.VstringHeaderSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("VSTRING header sha mismatch");
+                sb.AppendLine($"  [PASS] vstring_remap  {map.Count:N0} map entries, {replaced:N0} strings -> same bytes as delta");
+            }
         }
         sb.AppendLine($"ALL {passed}/{header.Entries.Count} EMBEDDED ENTRIES VERIFIED BIT-EXACT!");
         return sb.ToString();
+    }
+
+    /// <summary>Test hook: writes our H3Y copy with CPDD's camera mods applied (reads CPDD's data, touches no game file).</summary>
+    public string CameraModsForTest(string outPath)
+    {
+        using var resStream = OpenPayloadStream() ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin");
+        var (header, dataStart) = ReadEmbeddedHeader(resStream);
+        var entry = header.Entries.First(e => e.CameraModFix != null);
+        File.WriteAllBytes(outPath, DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen));
+        var log = new StringBuilder();
+        var r = ApplyCpddCameraMods(outPath, entry.CameraModFix!, l => log.AppendLine(l));
+        return $"{log}result={(r is { } c ? $"blobCrc={c.BlobCrc:x8} fileCrc={c.FileCrc:x8}" : "none")} blob_offset={entry.CameraModFix!.BlobOffset} blob_len={entry.CameraModFix.BlobLen}";
+    }
+
+    /// <summary>Test hook: puts the Thai strings into any pool file (e.g. one CPDD's mods changed) and writes the result.</summary>
+    public static string RemapPoolForTest(string inPool, string outPool)
+    {
+        using var resStream = OpenPayloadStream() ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin");
+        var (header, dataStart) = ReadEmbeddedHeader(resStream);
+        var entry = header.Entries.First(e => e.VstringMapLen > 0);
+        var src = File.ReadAllBytes(inPool);
+        var map = ReadVstringMap(DecompressBrotliSlice(resStream, dataStart + entry.VstringMapOffset, entry.VstringMapLen));
+        var outBytes = RemapVstring(src, Convert.FromBase64String(entry.JpPadB64!), map, out int replaced)
+                       ?? throw new InvalidDataException("pool layout not recognised");
+        File.WriteAllBytes(outPool, outBytes);
+        return $"replaced={replaced} size={outBytes.LongLength} crc={Crc32(outBytes):x8} sha256={Convert.ToHexString(SHA256.HashData(outBytes)).ToLowerInvariant()}";
     }
 
     public void RestoreJapanese(AppConfig cfg, Action<int, string> onProgress, Action<string> onLog)
@@ -1699,8 +1997,9 @@ public sealed class PatchEngine
             }
         }
 
-        int ok = 0;
+        int ok = 0, cpddOk = 0;
         int total = Math.Max(1, targets.Count);
+        CpddStatus? cpdd = null;
         for (int i = 0; i < targets.Count; i++)
         {
             var (rel, expectedSha, label) = targets[i];
@@ -1720,13 +2019,23 @@ public sealed class PatchEngine
             }
             else
             {
-                issues.Add($"SHA-256 ไม่ตรง ({label}): {Path.GetFileName(rel)}");
+                // A file CPDD's mods changed holds the bytes CPDD recorded for it: that is expected, not damage.
+                cpdd ??= GetCpddStatus(gameDir, checkFiles: true);
+                if (cpdd.ModifiedFiles.Contains(NormPath(full), StringComparer.OrdinalIgnoreCase))
+                {
+                    ok++; cpddOk++;
+                    onLog($"{Path.GetFileName(rel)}: ม็อดของ CPDD แก้ไฟล์นี้อยู่ (SHA-256 ตรงกับที่ CPDD บันทึกไว้)");
+                }
+                else
+                    issues.Add($"SHA-256 ไม่ตรง ({label}): {Path.GetFileName(rel)}");
             }
         }
 
         onProgress(100, issues.Count == 0 ? "ตรวจสอบ SHA-256 ผ่านทั้งหมด" : $"พบข้อผิดพลาด {issues.Count} รายการ");
         if (issues.Count == 0)
-            onLog($"ตรวจสอบ SHA-256 ผ่านครบ {ok}/{targets.Count} ไฟล์ 100%");
+            onLog(cpddOk > 0
+                ? $"ตรวจสอบ SHA-256 ผ่านครบ {ok}/{targets.Count} ไฟล์ ({cpddOk} ไฟล์เป็นเวอร์ชันที่ม็อดของ CPDD แก้)"
+                : $"ตรวจสอบ SHA-256 ผ่านครบ {ok}/{targets.Count} ไฟล์ 100%");
         else
             onLog($"ตรวจสอบ SHA-256 พบปัญหา {issues.Count} รายการ: {string.Join(", ", issues)}");
 
@@ -1817,14 +2126,51 @@ public sealed class PatchEngine
         catch { return null; }
     }
 
+    /// <summary>True when CPDD's own mod record (mods-applied.json, read-only) has this option on. The same
+    /// registry values / boot.config keys then belong to CPDD's mod, not to a leftover of our removed mods.</summary>
+    /// <summary>A value from CPDD's mods-applied.json options (read-only), or null.</summary>
+    private JsonElement? CpddModOption(string option)
+    {
+        try
+        {
+            if (!Directory.Exists(CpddAppData)) return null;
+            foreach (var file in Directory.GetFiles(CpddAppData, "mods-applied.json", SearchOption.AllDirectories))
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(file));
+                if (doc.RootElement.TryGetProperty("options", out var o) && o.ValueKind == JsonValueKind.Object &&
+                    o.TryGetProperty(option, out var v))
+                    return v.Clone();
+            }
+        }
+        catch { }
+        return null;
+    }
+
+    private bool CpddModOn(string option)
+    {
+        try
+        {
+            if (!Directory.Exists(CpddAppData)) return false;
+            foreach (var file in Directory.GetFiles(CpddAppData, "mods-applied.json", SearchOption.AllDirectories))
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(file));
+                if (doc.RootElement.TryGetProperty("options", out var o) && o.ValueKind == JsonValueKind.Object &&
+                    o.TryGetProperty(option, out var v) && v.ValueKind == JsonValueKind.True)
+                    return true;
+            }
+        }
+        catch { }
+        return false;
+    }
+
     public List<string> GetLegacyLeftovers(string gameDir)
     {
         var list = new List<string>();
-        try { if (LegacyBootKeysDiffer(gameDir)) list.Add("boot.config"); } catch { }
+        try { if (!CpddModOn("async_shaders") && LegacyBootKeysDiffer(gameDir)) list.Add("boot.config"); } catch { }
         try
         {
             var bak = LoadTaaBackup();
-            if (bak != null)
+            if (bak != null && !CpddModOn("disable_taa"))
             {
                 using var rk = Registry.CurrentUser.OpenSubKey(YostarRegSubKey, writable: false);
                 if (rk != null && TaaValuesWeWrote(rk, bak).Count > 0) list.Add("ปิด TAA");
@@ -1847,7 +2193,9 @@ public sealed class PatchEngine
         onProgress(20, "กำลังคืนค่า boot.config...");
         var bootBak = LegacyBootBackupFile(gameDir);
         var bootPath = GetBootConfigPath(gameDir);
-        if (bootBak != null && File.Exists(bootPath))
+        bool cpddAsync = CpddModOn("async_shaders");
+        if (cpddAsync) onLog("ข้าม boot.config: ม็อด Async shaders ของ CPDD เปิดอยู่ ค่านี้เป็นของ CPDD");
+        if (!cpddAsync && bootBak != null && File.Exists(bootPath))
         {
             var before = ReadBootValues(File.ReadAllLines(bootBak));
             var text = File.ReadAllText(bootPath);
@@ -1879,12 +2227,14 @@ public sealed class PatchEngine
                 onLog("คืนค่า boot.config เฉพาะค่าที่ม็อดเสริมรุ่นก่อนแก้ (Async Shaders / GC / HDR)");
             }
         }
-        if (bootBak != null || File.Exists(BootBackupStatePath))
+        if (!cpddAsync && (bootBak != null || File.Exists(BootBackupStatePath)))
             try { File.Delete(BootBackupStatePath); } catch { }
 
         onProgress(50, "กำลังคืนค่า TAA...");
         var taa = LoadTaaBackup();
-        if (taa != null)
+        if (taa != null && CpddModOn("disable_taa"))
+            onLog("ข้าม TAA: ม็อด Disable TAA ของ CPDD เปิดอยู่ ค่านี้เป็นของ CPDD");
+        else if (taa != null)
         {
             using var rk = Registry.CurrentUser.OpenSubKey(YostarRegSubKey, writable: true);
             if (rk != null)

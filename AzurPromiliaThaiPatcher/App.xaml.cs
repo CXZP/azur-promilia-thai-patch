@@ -22,6 +22,20 @@ public partial class App : System.Windows.Application
             }
             return;
         }
+        if (e.Args.Length >= 3 && e.Args[0] == "--camera-test")
+        {
+            // test hook: --camera-test <h3y out> <report>
+            try { File.WriteAllText(e.Args[2], new PatchEngine().CameraModsForTest(e.Args[1])); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[2], $"FAILED: {ex}"); Shutdown(1); }
+            return;
+        }
+        if (e.Args.Length >= 4 && e.Args[0] == "--vstring-test")
+        {
+            // test hook: --vstring-test <pool in> <pool out> <report>
+            try { File.WriteAllText(e.Args[3], PatchEngine.RemapPoolForTest(e.Args[1], e.Args[2])); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[3], $"FAILED: {ex}"); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length >= 5 && e.Args[0] == "--wiki-images")
         {
             // test hook: --wiki-images <AzurPromiliaJP_Data> <out dir> <wiki_imgmap.json> <report>
