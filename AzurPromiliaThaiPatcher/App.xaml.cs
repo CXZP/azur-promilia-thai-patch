@@ -22,6 +22,13 @@ public partial class App : System.Windows.Application
             }
             return;
         }
+        if (e.Args.Length >= 4 && e.Args[0] == "--merge-test")
+        {
+            // test hook: --merge-test <game dir> <out dir> <report>
+            try { File.WriteAllText(e.Args[3], new PatchEngine().DefaultPackageMergeForTest(e.Args[1], e.Args[2])); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[3], $"FAILED: {ex}"); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length >= 3 && e.Args[0] == "--camera-test")
         {
             // test hook: --camera-test <h3y out> <report>

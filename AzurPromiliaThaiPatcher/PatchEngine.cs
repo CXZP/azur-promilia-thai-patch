@@ -32,6 +32,10 @@ public sealed class EmbeddedPayloadEntry
     [JsonPropertyName("vstring_manifest_size_at")] public List<int>? VstringManifestSizeAt { get; set; }
     [JsonPropertyName("vstring_manifest_crc_at")] public List<int>? VstringManifestCrcAt { get; set; }
     [JsonPropertyName("camera_mod_fix")] public CameraModFix? CameraModFix { get; set; }
+    [JsonPropertyName("append_base_len")] public long AppendBaseLen { get; set; }
+    [JsonPropertyName("append_base_sha256")] public string? AppendBaseSha256 { get; set; }
+    [JsonPropertyName("h3y_offset_fields")] public List<int>? H3yOffsetFields { get; set; }
+    [JsonPropertyName("h3y_file_pos")] public int H3yFilePos { get; set; }
 }
 
 /// <summary>Where the Thai patch's own copy of pre_worldVirtualCamera keeps the floats CPDD's camera mods edit.</summary>
@@ -305,6 +309,72 @@ public sealed class PatchEngine
         }
     }
 
+    /// <summary>Our part of qdfevq (everything after the JP file) appended to another version of that file.</summary>
+    internal static byte[] AppendOntoBase(byte[] ours, byte[] baseBytes, long jpLen, out long shift)
+    {
+        shift = baseBytes.LongLength - jpLen;
+        var merged = new byte[baseBytes.LongLength + ours.LongLength - jpLen];
+        Buffer.BlockCopy(baseBytes, 0, merged, 0, baseBytes.Length);
+        Buffer.BlockCopy(ours, (int)jpLen, merged, baseBytes.Length, (int)(ours.LongLength - jpLen));
+        return merged;
+    }
+
+    /// <summary>After our manifest patch: move our blob offsets when they sit after CPDD's version of qdfevq, set that
+    /// file's size and CRC, and the camera sub-bundle's CRC when CPDD's camera mods were applied to our copy.</summary>
+    internal static void FixDefaultManifest(byte[] mfb, EmbeddedPayloadEntry entry,
+        (long Shift, long Size, uint Crc)? h3yMerge, (CameraModFix Fix, uint BlobCrc, uint FileCrc)? cameraFix)
+    {
+        if (h3yMerge is { } hm)
+        {
+            if (hm.Shift != 0 && entry.H3yOffsetFields != null)
+                foreach (var pos in entry.H3yOffsetFields)
+                    BitConverter.TryWriteBytes(mfb.AsSpan(pos + 4, 8), BitConverter.ToInt64(mfb, pos + 4) + hm.Shift);
+            if (entry.H3yFilePos > 0)
+            {
+                BitConverter.TryWriteBytes(mfb.AsSpan(entry.H3yFilePos, 8), hm.Size);
+                BitConverter.TryWriteBytes(mfb.AsSpan(entry.H3yFilePos + 12, 4), hm.Crc);
+            }
+        }
+        if (cameraFix is { } cf)
+        {
+            BitConverter.TryWriteBytes(mfb.AsSpan(cf.Fix.ManifestEntryPos + 8, 4), cf.BlobCrc);
+            if (h3yMerge == null) BitConverter.TryWriteBytes(mfb.AsSpan(cf.Fix.ManifestFilePos + 12, 4), cf.FileCrc);
+        }
+    }
+
+    /// <summary>Test hook: builds qdfevq and the default manifest the way install would on top of the game's current
+    /// (CPDD-modded) files, into outDir. Reads the game and CPDD's data only.</summary>
+    public string DefaultPackageMergeForTest(string gameDir, string outDir)
+    {
+        using var resStream = OpenPayloadStream() ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin");
+        var (header, dataStart) = ReadEmbeddedHeader(resStream);
+        var h = header.Entries.First(e => e.AppendBaseLen > 0);
+        var m = header.Entries.First(e => e.Mode == "manifest_patch");
+        var log = new StringBuilder();
+        var ours = DecompressBrotliSlice(resStream, dataStart + h.PayloadOffset, h.PayloadLen);
+        var baseH = File.ReadAllBytes(Path.Combine(gameDir, h.RelPath));
+        long shift = 0;
+        bool cpddBase = !string.Equals(Convert.ToHexString(SHA256.HashData(baseH)), h.AppendBaseSha256, StringComparison.OrdinalIgnoreCase);
+        var outH = cpddBase ? AppendOntoBase(ours, baseH, h.AppendBaseLen, out shift) : ours;
+        var hPath = Path.Combine(outDir, Path.GetFileName(h.RelPath));
+        File.WriteAllBytes(hPath, outH);
+        (CameraModFix, uint, uint)? cam = null;
+        if (h.CameraModFix != null && ApplyCpddCameraMods(hPath, h.CameraModFix, l => log.AppendLine(l), shift) is { } c)
+            cam = (h.CameraModFix, c.BlobCrc, c.FileCrc);
+        var finalH = File.ReadAllBytes(hPath);
+        (long, long, uint)? merge = cpddBase || cam != null ? (shift, finalH.LongLength, Crc32(finalH)) : null;
+        var mfb = File.ReadAllBytes(Path.Combine(gameDir, m.RelPath));
+        using (var pdoc = JsonDocument.Parse(DecompressBrotliSlice(resStream, dataStart + m.PayloadOffset, m.PayloadLen)))
+            foreach (var item in pdoc.RootElement.EnumerateArray())
+            {
+                var d = Convert.FromBase64String(item[1].GetString()!);
+                Buffer.BlockCopy(d, 0, mfb, item[0].GetInt32(), d.Length);
+            }
+        FixDefaultManifest(mfb, m, merge, cam);
+        File.WriteAllBytes(Path.Combine(outDir, Path.GetFileName(m.RelPath)), mfb);
+        return $"{log}cpdd_base={cpddBase} shift={shift} h3y_len={finalH.LongLength} h3y_crc={Crc32(finalH):x8} jp_len={h.AppendBaseLen} file_pos={m.H3yFilePos} fields={m.H3yOffsetFields?.Count}";
+    }
+
     private string? CpddMappingPath()
     {
         try
@@ -329,7 +399,7 @@ public sealed class PatchEngine
     /// <summary>The Thai patch serves its own copy of pre_worldVirtualCamera (it carries the hotfix trigger), so
     /// CPDD's camera mods on the game's copy would stop working while Thai is installed. When those CPDD mods are on,
     /// write CPDD's values (read from CPDD's own mapping.json) into our copy. Returns the new CRCs for the manifest.</summary>
-    private (uint BlobCrc, uint FileCrc)? ApplyCpddCameraMods(string h3yPath, CameraModFix fix, Action<string> onLog)
+    private (uint BlobCrc, uint FileCrc)? ApplyCpddCameraMods(string h3yPath, CameraModFix fix, Action<string> onLog, long shift = 0)
     {
         var features = new[] { "no_camera_fade", "disable_camera_smoothing" }.Where(CpddModOn).ToHashSet();
         var zoomFov = CpddModOption("zoom_fov") is { ValueKind: JsonValueKind.Object } z &&
@@ -351,8 +421,8 @@ public sealed class PatchEngine
                                                ("-3136739870792535927:distanceMax", zf.Zoom),
                                                ("-1569030811872907127:m_CameraDistance", zf.Zoom) })
             {
-                if (!byKey.TryGetValue(key, out var ours) || BitConverter.ToSingle(bytes, (int)ours.At) != (float)ours.Jp) { skipped++; continue; }
-                BitConverter.TryWriteBytes(bytes.AsSpan((int)ours.At, 4), val);
+                if (!byKey.TryGetValue(key, out var ours) || BitConverter.ToSingle(bytes, (int)(ours.At + shift)) != (float)ours.Jp) { skipped++; continue; }
+                BitConverter.TryWriteBytes(bytes.AsSpan((int)(ours.At + shift), 4), val);
                 set++;
             }
             features.Add("zoom_fov");
@@ -373,8 +443,8 @@ public sealed class PatchEngine
                         var key = $"{pid}:{f.GetProperty("path").GetString()}";
                         float before = (float)f.GetProperty("before").GetDouble(), after = (float)f.GetProperty("after").GetDouble();
                         if (!byKey.TryGetValue(key, out var ours) || (float)ours.Jp != before ||
-                            BitConverter.ToSingle(bytes, (int)ours.At) != before) { skipped++; continue; }
-                        BitConverter.TryWriteBytes(bytes.AsSpan((int)ours.At, 4), after);
+                            BitConverter.ToSingle(bytes, (int)(ours.At + shift)) != before) { skipped++; continue; }
+                        BitConverter.TryWriteBytes(bytes.AsSpan((int)(ours.At + shift), 4), after);
                         set++;
                     }
                 }
@@ -383,7 +453,7 @@ public sealed class PatchEngine
         if (set == 0) return null;
         File.WriteAllBytes(h3yPath, bytes);
         onLog($"ม็อดกล้องของ CPDD ({string.Join(", ", features)}) ใช้กับกล้องในแพตช์ไทยแล้ว ({set} ค่า{(skipped > 0 ? $", ข้าม {skipped}" : "")})");
-        return (Crc32(bytes.AsSpan((int)fix.BlobOffset, fix.BlobLen).ToArray()), Crc32(bytes));
+        return (Crc32(bytes.AsSpan((int)(fix.BlobOffset + shift), fix.BlobLen).ToArray()), Crc32(bytes));
     }
 
     /// <summary>When CPDD's optional mods changed the game's string pool (its tables, e.g. Special Kibo indicators),
@@ -1378,6 +1448,7 @@ public sealed class PatchEngine
 
         (string Rel, List<int> SizeAt, List<int> CrcAt, long Size, uint Crc)? manifestFix = null;
         (CameraModFix Fix, uint BlobCrc, uint FileCrc)? cameraFix = null;
+        (long Shift, long Size, uint Crc)? h3yMerge = null;
         for (int i = 0; i < total; i++)
         {
             var entry = header.Entries[i];
@@ -1519,22 +1590,38 @@ public sealed class PatchEngine
             else
             {
                 var fullBytes = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                long shift = 0;
+                if (entry.AppendBaseLen > 0 && existedBefore && !string.IsNullOrEmpty(entry.AppendBaseSha256) &&
+                    !string.Equals(backupSha, entry.AppendBaseSha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    // CPDD's English Graphic Replacement rewrote this file: keep CPDD's version and append our part
+                    if (!GetCpddStatus(gameDir, checkFiles: true).ModifiedFiles.Contains(NormPath(dst), StringComparer.OrdinalIgnoreCase))
+                        throw new InvalidOperationException(
+                            $"ไฟล์ {Path.GetFileName(rel)} ไม่ใช่ต้นฉบับของเกมและไม่ใช่ฉบับที่ CPDD บันทึกไว้\n" +
+                            "หากเกมมีการอัปเดตหรือลงม็อดอื่นอยู่ กรุณาคืนค่าภาษาญี่ปุ่นหรือซ่อมแซมไฟล์เกมก่อน");
+                    fullBytes = AppendOntoBase(fullBytes, File.ReadAllBytes(backupFile), entry.AppendBaseLen, out shift);
+                    onLog($"CPDD แก้ {Path.GetFileName(rel)} อยู่ (เช่น English Graphic Replacement) — ต่อส่วนของแพตช์ไทยท้ายไฟล์ของ CPDD");
+                    allowDynamicSha = true;
+                }
                 File.WriteAllBytes(dst, fullBytes);
-                if (entry.CameraModFix != null && ApplyCpddCameraMods(dst, entry.CameraModFix, onLog) is { } crcs)
+                if (entry.CameraModFix != null && ApplyCpddCameraMods(dst, entry.CameraModFix, onLog, shift) is { } crcs)
                 {
                     cameraFix = (entry.CameraModFix, crcs.BlobCrc, crcs.FileCrc);
                     allowDynamicSha = true;
                 }
+                if (allowDynamicSha && entry.AppendBaseLen > 0)
+                {
+                    var finalBytes = File.ReadAllBytes(dst);
+                    h3yMerge = (shift, finalBytes.LongLength, Crc32(finalBytes));
+                }
             }
 
-            if (cameraFix is { } cf && entry.Mode == "manifest_patch")
+            if (entry.Mode == "manifest_patch" && (cameraFix != null || h3yMerge != null))
             {
-                // our camera copy changed: its sub-bundle CRC and the whole file's CRC in the default manifest follow
                 var mfb = File.ReadAllBytes(dst);
-                BitConverter.TryWriteBytes(mfb.AsSpan(cf.Fix.ManifestEntryPos + 8, 4), cf.BlobCrc);
-                BitConverter.TryWriteBytes(mfb.AsSpan(cf.Fix.ManifestFilePos + 12, 4), cf.FileCrc);
+                FixDefaultManifest(mfb, entry, h3yMerge, cameraFix);
                 File.WriteAllBytes(dst, mfb);
-                cameraFix = null;
+                cameraFix = null; h3yMerge = null;
             }
 
             var verifySha = ComputeSha256(dst);
