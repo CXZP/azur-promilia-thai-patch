@@ -36,6 +36,13 @@ public partial class App : System.Windows.Application
             catch (Exception ex) { File.WriteAllText(e.Args[2], $"FAILED: {ex}"); Shutdown(1); }
             return;
         }
+        if (e.Args.Length >= 5 && e.Args[0] == "--manifest-test")
+        {
+            // test hook: --manifest-test <cpdd pool> <jp raw_base manifest> <manifest out> <report>
+            try { File.WriteAllText(e.Args[4], PatchEngine.CpddManifestForTest(e.Args[1], e.Args[2], e.Args[3])); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[4], $"FAILED: {ex}"); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length >= 4 && e.Args[0] == "--vstring-test")
         {
             // test hook: --vstring-test <pool in> <pool out> <report>

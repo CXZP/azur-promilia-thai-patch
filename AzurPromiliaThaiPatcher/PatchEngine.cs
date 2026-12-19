@@ -481,7 +481,7 @@ public sealed class PatchEngine
     /// the byte delta from the JP original can't apply. If CPDD's own record shows this exact file as its patched
     /// version and the pool header is the JP one, put the Thai strings into CPDD's pool instead.</summary>
     private bool TryRemapCpddPool(EmbeddedPayloadEntry entry, string gameDir, string dst, string backupFile,
-        Stream resStream, long dataStart, Action<string> onLog, out (string, List<int>, List<int>, long, uint)? fix)
+        Stream resStream, long dataStart, Action<string> onLog, out (string, List<int>, List<int>, long, uint, long, uint)? fix)
     {
         fix = null;
         if (entry.VstringMapLen <= 0 || string.IsNullOrEmpty(entry.JpPadB64) || string.IsNullOrEmpty(entry.VstringHeaderSha256))
@@ -501,8 +501,28 @@ public sealed class PatchEngine
         File.WriteAllBytes(dst, outBytes);
         onLog($"ใส่ข้อความไทย {replaced:N0} บรรทัดลงในไฟล์ของ CPDD");
         if (!string.IsNullOrEmpty(entry.VstringManifestRel) && entry.VstringManifestSizeAt != null && entry.VstringManifestCrcAt != null)
-            fix = (entry.VstringManifestRel, entry.VstringManifestSizeAt, entry.VstringManifestCrcAt, outBytes.LongLength, Crc32(outBytes));
+            fix = (entry.VstringManifestRel, entry.VstringManifestSizeAt, entry.VstringManifestCrcAt, outBytes.LongLength, Crc32(outBytes),
+                src.LongLength, Crc32(src));
         return true;
+    }
+
+    private static byte[] WritePoolEntry(byte[] mfBytes, List<int> sizeAt, List<int> crcAt, long size, uint crc)
+    {
+        foreach (var at in sizeAt) BitConverter.TryWriteBytes(mfBytes.AsSpan(at, 8), size);
+        foreach (var at in crcAt) BitConverter.TryWriteBytes(mfBytes.AsSpan(at, 4), crc);
+        return mfBytes;
+    }
+
+    /// <summary>True when the manifest holds exactly this pool's size and CRC at every listed position,
+    /// i.e. its layout is the one the payload was built from.</summary>
+    private static bool ManifestListsPool(string manifestPath, List<int> sizeAt, List<int> crcAt, long size, uint crc)
+    {
+        var b = File.ReadAllBytes(manifestPath);
+        foreach (var at in sizeAt)
+            if (at < 0 || at + 8 > b.Length || BitConverter.ToInt64(b, at) != size) return false;
+        foreach (var at in crcAt)
+            if (at < 0 || at + 4 > b.Length || BitConverter.ToUInt32(b, at) != crc) return false;
+        return sizeAt.Count > 0 && crcAt.Count > 0;
     }
 
     /// <summary>Reads the JP-to-Thai string map (u32 count, then u32 len + JP bytes, u32 len + Thai bytes).
@@ -1467,7 +1487,7 @@ public sealed class PatchEngine
         };
         SaveJournal(journal);
 
-        (string Rel, List<int> SizeAt, List<int> CrcAt, long Size, uint Crc)? manifestFix = null;
+        (string Rel, List<int> SizeAt, List<int> CrcAt, long Size, uint Crc, long SrcSize, uint SrcCrc)? manifestFix = null;
         (CameraModFix Fix, uint BlobCrc, uint FileCrc)? cameraFix = null;
         (long Shift, long Size, uint Crc)? h3yMerge = null;
         for (int i = 0; i < total; i++)
@@ -1572,6 +1592,18 @@ public sealed class PatchEngine
                     allowDynamicSha = true;
                 }
                 else if (!string.IsNullOrEmpty(entry.JpSha256) &&
+                    !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase) &&
+                    manifestFix is { } cpddMf && string.Equals(cpddMf.Rel, rel, StringComparison.OrdinalIgnoreCase) &&
+                    IsCpddVersion(gameDir, dst) && ManifestListsPool(backupFile, cpddMf.SizeAt, cpddMf.CrcAt, cpddMf.SrcSize, cpddMf.SrcCrc))
+                {
+                    // CPDD's mods (Special Kibo indicators, Mob Distance) changed the pool and wrote its size and CRC
+                    // into this manifest. The Thai manifest differs from JP only at those positions, so start from
+                    // CPDD's manifest; the block below writes the Thai pool's size and CRC over them.
+                    File.Copy(backupFile, dst, true);
+                    onLog($"CPDD แก้ {Path.GetFileName(rel)} อยู่ — ใช้ไฟล์ของ CPDD แล้วใส่ขนาดและ CRC ของข้อความไทย");
+                    allowDynamicSha = true;
+                }
+                else if (!string.IsNullOrEmpty(entry.JpSha256) &&
                     !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase))
                 {
                     if (IsCpddVersion(gameDir, dst))
@@ -1600,10 +1632,7 @@ public sealed class PatchEngine
                 if (manifestFix is { } mf && string.Equals(mf.Rel, rel, StringComparison.OrdinalIgnoreCase))
                 {
                     // the pool CPDD's mods changed came out at a different size and CRC: the manifest lists both
-                    var mfBytes = File.ReadAllBytes(dst);
-                    foreach (var at in mf.SizeAt) BitConverter.TryWriteBytes(mfBytes.AsSpan(at, 8), mf.Size);
-                    foreach (var at in mf.CrcAt) BitConverter.TryWriteBytes(mfBytes.AsSpan(at, 4), mf.Crc);
-                    File.WriteAllBytes(dst, mfBytes);
+                    File.WriteAllBytes(dst, WritePoolEntry(File.ReadAllBytes(dst), mf.SizeAt, mf.CrcAt, mf.Size, mf.Crc));
                     allowDynamicSha = true;
                     manifestFix = null;
                 }
@@ -1669,6 +1698,9 @@ public sealed class PatchEngine
             CreatedDirs = createdDirs
         });
         ClearJournal();
+        var bundleDir = Path.Combine(gameDir, "AzurPromiliaJP_Data", ".res", "default_package", "BundleFiles");
+        if (Directory.Exists(bundleDir) && Directory.GetFiles(bundleDir, "cpdda584*").Length > 0)
+            onLog("พบฟอนต์จาก Change Font ของ CPDD — ระหว่างที่ติดตั้งภาษาไทย ข้อความจะใช้ฟอนต์ไทยของแพตช์นี้ทับไว้ชั่วคราว");
         InstallFullTextHotfix(gameDir, onLog);
 
         onProgress(100, "ติดตั้งภาษาไทยเสร็จสมบูรณ์!");
@@ -1714,13 +1746,24 @@ public sealed class PatchEngine
         bool foreignXml = File.Exists(xmlPath) && !string.Equals(ComputeSha256(xmlPath), ownXmlSha, StringComparison.OrdinalIgnoreCase);
         if (foreignDll || foreignXml)
         {
-            onLog("ข้ามการติดตั้ง hotfix แสดงชื่อเควสต์เต็ม: มี hotfix ของเครื่องมืออื่นอยู่แล้ว (เช่น CPDD) — ไม่ทับไฟล์เดิม");
+            // CPDD ships hotfix DLLs with and without its own full-text methods; its mods-only set has none
+            bool foreignFullText = File.Exists(dllPath) && DllHasFullText(File.ReadAllBytes(dllPath));
+            onLog(foreignFullText
+                ? "มี hotfix ของเครื่องมืออื่นอยู่แล้ว (เช่น CPDD) ซึ่งแสดงชื่อเควสต์เต็มอยู่แล้ว — ไม่ทับไฟล์เดิม"
+                : "ข้าม hotfix แสดงชื่อเควสต์เต็ม: มี hotfix ของเครื่องมืออื่นอยู่แล้ว (เช่นม็อดของ CPDD) ซึ่งไม่มีส่วนแสดงชื่อเต็ม " +
+                  "ชื่อเควสต์และชื่อจุดโต้ตอบภาษาไทยที่ยาวจะถูกตัดเป็น … ตราบที่ไฟล์นั้นยังอยู่");
             return;
         }
 
         File.WriteAllBytes(dllPath, dllBytes);
         File.WriteAllBytes(xmlPath, xmlBytes);
         onLog("ติดตั้ง hotfix แสดงชื่อเควสต์และชื่อจุดโต้ตอบแบบเต็ม (ไม่ตัดเป็น …)");
+    }
+
+    private static bool DllHasFullText(byte[] dll)
+    {
+        static bool Has(byte[] b, string s) => b.AsSpan().IndexOf(Encoding.ASCII.GetBytes(s)) >= 0;
+        return Has(dll, "ClampInteractText") && Has(dll, "TruncateText");
     }
 
     private static void RemoveFullTextHotfix(Action<string> onLog)
@@ -1858,6 +1901,34 @@ public sealed class PatchEngine
                        ?? throw new InvalidDataException("pool layout not recognised");
         File.WriteAllBytes(outPool, outBytes);
         return $"replaced={replaced} size={outBytes.LongLength} crc={Crc32(outBytes):x8} sha256={Convert.ToHexString(SHA256.HashData(outBytes)).ToLowerInvariant()}";
+    }
+
+    /// <summary>Test hook: a raw_base manifest CPDD rewrote for its pool (simulated from the JP manifest) must be
+    /// accepted and come out as the JP manifest with the Thai pool's size and CRC; the JP manifest must not pass
+    /// the CPDD check.</summary>
+    public static string CpddManifestForTest(string cpddPool, string jpManifest, string outManifest)
+    {
+        using var resStream = OpenPayloadStream() ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin");
+        var (header, dataStart) = ReadEmbeddedHeader(resStream);
+        var entry = header.Entries.First(e => e.VstringMapLen > 0);
+        var sizeAt = entry.VstringManifestSizeAt!; var crcAt = entry.VstringManifestCrcAt!;
+        var src = File.ReadAllBytes(cpddPool);
+        var map = ReadVstringMap(DecompressBrotliSlice(resStream, dataStart + entry.VstringMapOffset, entry.VstringMapLen));
+        var th = RemapVstring(src, Convert.FromBase64String(entry.JpPadB64!), map, out _) ?? throw new InvalidDataException("pool layout");
+        var jp = File.ReadAllBytes(jpManifest);
+        var tmp = outManifest + ".cpdd";
+        File.WriteAllBytes(tmp, WritePoolEntry((byte[])jp.Clone(), sizeAt, crcAt, src.LongLength, Crc32(src)));
+        bool jpPasses = ManifestListsPool(jpManifest, sizeAt, crcAt, src.LongLength, Crc32(src));
+        bool cpddPasses = ManifestListsPool(tmp, sizeAt, crcAt, src.LongLength, Crc32(src));
+        var result = WritePoolEntry(File.ReadAllBytes(tmp), sizeAt, crcAt, th.LongLength, Crc32(th));
+        File.WriteAllBytes(outManifest, result);
+        var fixedPos = new HashSet<int>();
+        foreach (var a in sizeAt) for (int k = 0; k < 8; k++) fixedPos.Add(a + k);
+        foreach (var a in crcAt) for (int k = 0; k < 4; k++) fixedPos.Add(a + k);
+        int other = 0;
+        for (int k = 0; k < jp.Length; k++) if (!fixedPos.Contains(k) && jp[k] != result[k]) other++;
+        return $"jp_passes={jpPasses} cpdd_passes={cpddPasses} len_same={jp.Length == result.Length} other_bytes_changed={other} " +
+               $"thai_size={BitConverter.ToInt64(result, sizeAt[0])}/{th.LongLength} thai_crc={BitConverter.ToUInt32(result, crcAt[0]):x8}/{Crc32(th):x8}";
     }
 
     public void RestoreJapanese(AppConfig cfg, Action<int, string> onProgress, Action<string> onLog)
