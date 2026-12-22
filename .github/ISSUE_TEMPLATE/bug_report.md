@@ -9,7 +9,7 @@ labels: bug
 
 ### Versions · เวอร์ชัน
 - Patcher version (shown in the patcher window) · เวอร์ชัน patcher (ดูได้ในหน้าต่าง patcher):
-- Game build (e.g. `3538223`) · Build ของเกม:
+- Game build (e.g. `35620693`) · Build ของเกม:
 
 ### What happened · เกิดอะไรขึ้น
 What you did, what you expected and what happened instead · ทำอะไร คาดว่าจะเป็นยังไง แล้วเกิดอะไรขึ้นจริง

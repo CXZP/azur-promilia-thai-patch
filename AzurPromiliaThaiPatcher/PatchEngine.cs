@@ -23,6 +23,9 @@ public sealed class EmbeddedPayloadEntry
     [JsonPropertyName("th_pad_b64")] public string? ThPadB64 { get; set; }
     [JsonPropertyName("payload_offset")] public long PayloadOffset { get; set; }
     [JsonPropertyName("payload_len")] public int PayloadLen { get; set; }
+    /// <summary>Split packs: the file is these slices decompressed and joined in order (qdfevq: the base pack's JP part
+    /// with the fonts, the text pack's static text, the base pack's camera trigger + legacy font).</summary>
+    [JsonPropertyName("parts")] public List<PayloadPart>? Parts { get; set; }
     // Thai strings by JP text, for a string pool that CPDD's optional mods rewrote (see RemapVstring)
     [JsonPropertyName("vstring_map_offset")] public long VstringMapOffset { get; set; }
     [JsonPropertyName("vstring_map_len")] public int VstringMapLen { get; set; }
@@ -36,6 +39,20 @@ public sealed class EmbeddedPayloadEntry
     [JsonPropertyName("append_base_sha256")] public string? AppendBaseSha256 { get; set; }
     [JsonPropertyName("h3y_offset_fields")] public List<int>? H3yOffsetFields { get; set; }
     [JsonPropertyName("h3y_file_pos")] public int H3yFilePos { get; set; }
+    // default manifest by key (payloads from 2026-12-21): each entry found by its JP size+CRC, not a fixed position
+    [JsonPropertyName("blobs")] public List<ManifestBlob>? Blobs { get; set; }
+    [JsonPropertyName("h3y_index")] public int H3yIndex { get; set; }
+}
+
+/// <summary>One sub-bundle the Thai patch serves from the tail of qdfevq: the 12-byte manifest key (size q + CRC u32)
+/// of the game's own sub-bundle, the key of ours, and where ours sits after the end of the JP qdfevq.</summary>
+public sealed class ManifestBlob
+{
+    [JsonPropertyName("name")] public string Name { get; set; } = "";
+    [JsonPropertyName("jp")] public string Jp { get; set; } = "";
+    [JsonPropertyName("new")] public string New { get; set; } = "";
+    [JsonPropertyName("tail")] public long Tail { get; set; }
+    [JsonPropertyName("from")] public int From { get; set; }
 }
 
 /// <summary>Where the Thai patch's own copy of pre_worldVirtualCamera keeps the floats CPDD's camera mods edit.</summary>
@@ -47,6 +64,12 @@ public sealed class CameraModFix
     [JsonPropertyName("blob_offset")] public long BlobOffset { get; set; }
     [JsonPropertyName("blob_len")] public int BlobLen { get; set; }
     [JsonPropertyName("fields")] public List<CameraModField> Fields { get; set; } = new();
+}
+
+public sealed class PayloadPart
+{
+    [JsonPropertyName("offset")] public long Offset { get; set; }
+    [JsonPropertyName("len")] public int Len { get; set; }
 }
 
 public sealed class CameraModField
@@ -61,9 +84,28 @@ public sealed class EmbeddedPayloadHeader
     [JsonPropertyName("build_label")] public string BuildLabel { get; set; } = "";
     [JsonPropertyName("payload_id")] public string PayloadId { get; set; } = "";
     [JsonPropertyName("built_at")] public string BuiltAt { get; set; } = "";
+    [JsonPropertyName("game_build")] public string GameBuild { get; set; } = "";
     [JsonPropertyName("entries")] public List<EmbeddedPayloadEntry> Entries { get; set; } = new();
     /// <summary>Local Wiki (story_reader.html) packed outside the game entries; null in older payloads.</summary>
     [JsonPropertyName("wiki")] public EmbeddedWikiBlob? Wiki { get; set; }
+    /// <summary>layout_rules.json as built with this payload (payloads from 2026-12-22); the app edits the layout
+    /// prefabs in the player's own game with it. Null in older payloads (their layout bundles are in qdfevq).</summary>
+    [JsonPropertyName("layout")] public EmbeddedLayoutBlob? Layout { get; set; }
+    /// <summary>Split packs only: the Thai news catalog (the app's own copy is the fallback).</summary>
+    [JsonPropertyName("news")] public EmbeddedLayoutBlob? News { get; set; }
+    /// <summary>Split packs only (ThaiTextPack.bin): the ThaiFontsBase.bin this text pack was built on.</summary>
+    [JsonPropertyName("base")] public PackBaseRef? Base { get; set; }
+    [JsonPropertyName("min_patcher")] public string? MinPatcher { get; set; }
+}
+
+public sealed class EmbeddedLayoutBlob
+{
+    [JsonPropertyName("payload_offset")] public long PayloadOffset { get; set; }
+    [JsonPropertyName("payload_len")] public int PayloadLen { get; set; }
+    [JsonPropertyName("size")] public long Size { get; set; }
+    [JsonPropertyName("sha256")] public string Sha256 { get; set; } = "";
+    [JsonPropertyName("version")] public string Version { get; set; } = "";
+    [JsonPropertyName("format")] public int Format { get; set; }
 }
 
 public sealed class EmbeddedWikiBlob
@@ -73,6 +115,8 @@ public sealed class EmbeddedWikiBlob
     [JsonPropertyName("payload_len")] public int PayloadLen { get; set; }
     [JsonPropertyName("size")] public long Size { get; set; }
     [JsonPropertyName("sha256")] public string Sha256 { get; set; } = "";
+    /// <summary>Split packs: the zip is a file of its own (ThaiWikiPack.zip), fetched when the Wiki is opened.</summary>
+    [JsonPropertyName("file")] public string? File { get; set; }
 }
 
 public sealed class AppConfig
@@ -241,13 +285,15 @@ public sealed class PatchEngine
 
     private static Stream? OpenPayloadStream()
     {
+        var split = ThaiPacks.OpenSplit();
+        if (split != null) return split;
         var ext = FindExternalPayloadPath();
         if (ext != null) return File.OpenRead(ext);
         return Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedResourceName);
     }
 
     public static bool IsPayloadAvailableLocally =>
-        FindExternalPayloadPath() != null ||
+        ThaiPacks.SplitAvailable || FindExternalPayloadPath() != null ||
         Assembly.GetExecutingAssembly().GetManifestResourceInfo(EmbeddedResourceName) != null;
 
     public static bool HasEmbeddedPayload => true;
@@ -259,6 +305,7 @@ public sealed class PatchEngine
 
     private static (EmbeddedPayloadHeader Header, long DataStartOffset) ReadEmbeddedHeader(Stream s)
     {
+        if (s is SplitPayloadStream sp) return (sp.Header, 0);
         var magic = new byte[8];
         s.ReadExactly(magic);
         if (Encoding.ASCII.GetString(magic) != "APTH0001")
@@ -351,7 +398,7 @@ public sealed class PatchEngine
         var h = header.Entries.First(e => e.AppendBaseLen > 0);
         var m = header.Entries.First(e => e.Mode == "manifest_patch");
         var log = new StringBuilder();
-        var ours = DecompressBrotliSlice(resStream, dataStart + h.PayloadOffset, h.PayloadLen);
+        var ours = EntryBytes(resStream, dataStart, h);
         var baseH = File.ReadAllBytes(Path.Combine(gameDir, h.RelPath));
         long shift = 0;
         bool cpddBase = !string.Equals(Convert.ToHexString(SHA256.HashData(baseH)), h.AppendBaseSha256, StringComparison.OrdinalIgnoreCase);
@@ -477,35 +524,6 @@ public sealed class PatchEngine
         return (Crc32(bytes.AsSpan((int)(fix.BlobOffset + shift), fix.BlobLen).ToArray()), Crc32(bytes));
     }
 
-    /// <summary>When CPDD's optional mods changed the game's string pool (its tables, e.g. Special Kibo indicators),
-    /// the byte delta from the JP original can't apply. If CPDD's own record shows this exact file as its patched
-    /// version and the pool header is the JP one, put the Thai strings into CPDD's pool instead.</summary>
-    private bool TryRemapCpddPool(EmbeddedPayloadEntry entry, string gameDir, string dst, string backupFile,
-        Stream resStream, long dataStart, Action<string> onLog, out (string, List<int>, List<int>, long, uint, long, uint)? fix)
-    {
-        fix = null;
-        if (entry.VstringMapLen <= 0 || string.IsNullOrEmpty(entry.JpPadB64) || string.IsNullOrEmpty(entry.VstringHeaderSha256))
-            return false;
-        if (!IsCpddVersion(gameDir, dst))
-            return false;
-        var src = File.ReadAllBytes(backupFile);
-        if (src.Length < 0x1018 ||
-            !string.Equals(Convert.ToHexString(SHA256.HashData(src.AsSpan(0, 0x1018))), entry.VstringHeaderSha256, StringComparison.OrdinalIgnoreCase))
-            return false;
-
-        onLog($"ม็อดของ CPDD แก้ {Path.GetFileName(dst)} อยู่ — ใส่ข้อความไทยลงในไฟล์ของ CPDD (ม็อดยังทำงานต่อ)");
-        var map = ReadVstringMap(DecompressBrotliSlice(resStream, dataStart + entry.VstringMapOffset, entry.VstringMapLen));
-        var outBytes = RemapVstring(src, Convert.FromBase64String(entry.JpPadB64), map, out int replaced);
-        if (outBytes == null)
-            throw new InvalidOperationException($"โครงสร้างไฟล์ {Path.GetFileName(dst)} ที่ CPDD แก้ไม่ตรงกับที่แพตช์ไทยรู้จัก — ถอนม็อดของ CPDD ก่อนแล้วติดตั้งใหม่");
-        File.WriteAllBytes(dst, outBytes);
-        onLog($"ใส่ข้อความไทย {replaced:N0} บรรทัดลงในไฟล์ของ CPDD");
-        if (!string.IsNullOrEmpty(entry.VstringManifestRel) && entry.VstringManifestSizeAt != null && entry.VstringManifestCrcAt != null)
-            fix = (entry.VstringManifestRel, entry.VstringManifestSizeAt, entry.VstringManifestCrcAt, outBytes.LongLength, Crc32(outBytes),
-                src.LongLength, Crc32(src));
-        return true;
-    }
-
     private static byte[] WritePoolEntry(byte[] mfBytes, List<int> sizeAt, List<int> crcAt, long size, uint crc)
     {
         foreach (var at in sizeAt) BitConverter.TryWriteBytes(mfBytes.AsSpan(at, 8), size);
@@ -523,6 +541,239 @@ public sealed class PatchEngine
         foreach (var at in crcAt)
             if (at < 0 || at + 4 > b.Length || BitConverter.ToUInt32(b, at) != crc) return false;
         return sizeAt.Count > 0 && crcAt.Count > 0;
+    }
+
+    // ---- install on a game build newer than the payload (2026-12-21) ----
+    // A game update renames the manifests (0release_<package>_<build>), may rename the string pool, and shifts every
+    // entry in the manifests. The payload carries keys instead of positions: the pool is found by its JP header and
+    // rebuilt from the JP-to-Thai map, and each default-manifest entry by the size+CRC of the game's own sub-bundle.
+    // Entries whose sub-bundle the update changed are left to the game (those screens show the game's own layout
+    // until a new payload is built).
+
+    private static readonly Regex ManifestFileName = new(@"^0release_(.+)_(\d+)\.(bytes|hash)$", RegexOptions.IgnoreCase);
+
+    /// <summary>The game's current manifest for this package: the highest build number in that folder (the game
+    /// leaves older manifests behind after an update). Other paths come back unchanged.</summary>
+    internal static string ResolveManifestRel(string gameDir, string rel)
+    {
+        var m = ManifestFileName.Match(Path.GetFileName(rel));
+        if (!m.Success) return rel;
+        var dirRel = Path.GetDirectoryName(rel) ?? "";
+        var dir = Path.Combine(gameDir, dirRel);
+        if (!Directory.Exists(dir)) return rel;
+        var pkg = m.Groups[1].Value;
+        long best = -1;
+        foreach (var f in Directory.GetFiles(dir, $"0release_{pkg}_*.bytes"))
+        {
+            var mm = ManifestFileName.Match(Path.GetFileName(f));
+            if (mm.Success && mm.Groups[1].Value.Equals(pkg, StringComparison.OrdinalIgnoreCase) &&
+                long.TryParse(mm.Groups[2].Value, out var n) && n > best)
+                best = n;
+        }
+        return best < 0 ? rel : Path.Combine(dirRel, $"0release_{pkg}_{best}.{m.Groups[3].Value}");
+    }
+
+    /// <summary>True when the default manifest lists this file (file entry: size q at +0, CRC u32 at +12).</summary>
+    internal static bool ManifestListsFile(string manifestPath, string filePath)
+    {
+        if (!File.Exists(manifestPath) || !File.Exists(filePath)) return false;
+        var mf = File.ReadAllBytes(manifestPath);
+        long size = new FileInfo(filePath).Length;
+        uint crc = Crc32(File.ReadAllBytes(filePath));
+        return FindAll(mf, BitConverter.GetBytes(size)).Any(i => i + 16 <= mf.Length && BitConverter.ToUInt32(mf, i + 12) == crc);
+    }
+
+    internal static List<int> FindAll(byte[] hay, ReadOnlySpan<byte> needle)
+    {
+        var hits = new List<int>();
+        int from = 0;
+        while (from <= hay.Length - needle.Length)
+        {
+            int i = hay.AsSpan(from).IndexOf(needle);
+            if (i < 0) break;
+            hits.Add(from + i);
+            from += i + 1;
+        }
+        return hits;
+    }
+
+    /// <summary>The game's current string pool: a raw_base file with the JP pool header (so the same XOR pad) whose
+    /// size and CRC the game's raw_base manifest lists. An older pool left on disk is not listed, so it is skipped.</summary>
+    internal static string? FindPoolRel(string gameDir, string poolRel, string rbManifestRel, string headerSha)
+    {
+        var mfPath = Path.Combine(gameDir, rbManifestRel);
+        var dir = Path.Combine(gameDir, Path.GetDirectoryName(poolRel) ?? "");
+        if (!File.Exists(mfPath) || !Directory.Exists(dir)) return null;
+        var mf = File.ReadAllBytes(mfPath);
+        var names = new List<string> { Path.GetFileName(poolRel) };
+        names.AddRange(Directory.GetFiles(dir, "*.r").Select(Path.GetFileName)!);
+        foreach (var name in names.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var p = Path.Combine(dir, name);
+            if (!File.Exists(p)) continue;
+            long size = new FileInfo(p).Length;
+            if (size < 0x1018 || FindAll(mf, BitConverter.GetBytes(size)).Count == 0) continue;
+            var head = new byte[0x1018];
+            using (var fs = File.OpenRead(p)) fs.ReadExactly(head);
+            if (!string.Equals(Convert.ToHexString(SHA256.HashData(head)), headerSha, StringComparison.OrdinalIgnoreCase)) continue;
+            if (FindAll(mf, BitConverter.GetBytes(Crc32(File.ReadAllBytes(p)))).Count == 0) continue;
+            return Path.Combine(Path.GetDirectoryName(poolRel) ?? "", name);
+        }
+        return null;
+    }
+
+    /// <summary>Where the raw_base manifest lists this pool (size q, CRC u32), so the Thai pool's values can go there.</summary>
+    internal static (List<int> SizeAt, List<int> CrcAt)? PoolPositions(byte[] rbManifest, long size, uint crc)
+    {
+        var sizeAt = FindAll(rbManifest, BitConverter.GetBytes(size));
+        var crcAt = FindAll(rbManifest, BitConverter.GetBytes(crc));
+        return sizeAt.Count > 0 && crcAt.Count > 0 ? (sizeAt, crcAt) : null;
+    }
+
+    /// <summary>Points the default manifest's entries at our sub-bundles in qdfevq, finding each entry by the game's
+    /// own key. Entry layout: +0 size (q), +8 CRC (u32), +32 container file index (u32), +36 offset in that file (q).
+    /// qdfevq's own file entry: size q at +0, CRC u32 at +12. baseLen/baseCrc describe the qdfevq the game had
+    /// (our blobs start right after it); finalLen/finalCrc the file written. Returns the names left to the game.</summary>
+    internal static List<string> PatchDefaultManifestByKey(byte[] mf, EmbeddedPayloadEntry entry,
+        byte[] baseFile, long finalLen, uint finalCrc, uint? cameraBlobCrc,
+        IReadOnlyList<(int Pos, byte[] JpKey, long Size, uint Crc, long Offset)>? live = null)
+    {
+        long baseLen = baseFile.LongLength;
+        uint baseCrc = Crc32(baseFile);
+        var found = new List<(ManifestBlob Blob, int Pos)>();
+        var skipped = new List<string>();
+        foreach (var b in entry.Blobs!)
+        {
+            var hits = FindAll(mf, Convert.FromBase64String(b.Jp));
+            if (hits.Count == 1) found.Add((b, hits[0]));
+            else skipped.Add(b.Name);
+        }
+        uint h3yIndex = ContainerIndexOf(mf, baseFile)
+            ?? throw new InvalidOperationException("หาไฟล์ qdfevq ในตาราง manifest ของเกมไม่เจอ — แพตช์ไฟล์นี้ใช้กับเกมรุ่นนี้ไม่ได้ ต้องรอแพตช์รุ่นใหม่");
+        var filePos = FindAll(mf, BitConverter.GetBytes(baseLen)).Where(i => i + 16 <= mf.Length && BitConverter.ToUInt32(mf, i + 12) == baseCrc).ToList();
+        if (filePos.Count != 1)
+            throw new InvalidOperationException("หารายการไฟล์ qdfevq ในตาราง manifest ของเกมไม่เจอ — แพตช์ไฟล์นี้ใช้กับเกมรุ่นนี้ไม่ได้ ต้องรอแพตช์รุ่นใหม่");
+        foreach (var (b, pos) in found)
+        {
+            var key = Convert.FromBase64String(b.New);
+            Buffer.BlockCopy(key, 0, mf, pos, key.Length);
+            BitConverter.TryWriteBytes(mf.AsSpan(pos + 32, 4), h3yIndex);
+            BitConverter.TryWriteBytes(mf.AsSpan(pos + 36, 8), baseLen + b.Tail);
+            if (cameraBlobCrc is { } cc && b.Name == "world_camera_hotfix_trigger")
+                BitConverter.TryWriteBytes(mf.AsSpan(pos + 8, 4), cc);
+        }
+        // the layout prefabs edited in this install (LayoutLive): their records, found in this same manifest
+        foreach (var lv in live ?? Array.Empty<(int, byte[], long, uint, long)>())
+        {
+            if (!mf.AsSpan(lv.Pos, 12).SequenceEqual(lv.JpKey)) { skipped.Add($"layout record {lv.Pos}"); continue; }
+            BitConverter.TryWriteBytes(mf.AsSpan(lv.Pos, 8), lv.Size);
+            BitConverter.TryWriteBytes(mf.AsSpan(lv.Pos + 8, 4), lv.Crc);
+            BitConverter.TryWriteBytes(mf.AsSpan(lv.Pos + 32, 4), h3yIndex);
+            BitConverter.TryWriteBytes(mf.AsSpan(lv.Pos + 36, 8), lv.Offset);
+        }
+        BitConverter.TryWriteBytes(mf.AsSpan(filePos[0], 8), finalLen);
+        BitConverter.TryWriteBytes(mf.AsSpan(filePos[0] + 12, 4), finalCrc);
+        return skipped;
+    }
+
+    /// <summary>The manifest's container index of a bundle file: each UnityFS sub-bundle in the file is looked up by its
+    /// size+CRC, and an entry counts only when its offset field (+36) is that sub-bundle's real position in the file;
+    /// its container field (+32) is then the file's index. Any sub-bundle the game kept serves, not one chosen one.</summary>
+    internal static uint? ContainerIndexOf(byte[] mf, byte[] file)
+    {
+        var sig = "UnityFS\0"u8;
+        var votes = new Dictionary<uint, int>();
+        int p = 0;
+        while (p < file.Length && votes.Values.DefaultIfEmpty(0).Max() < 3)
+        {
+            int i = file.AsSpan(p).IndexOf(sig);
+            if (i < 0) break;
+            p += i;
+            long size = 0;
+            int q = p + 12;                                         // signature + format version (u32)
+            int z1 = q < file.Length ? Array.IndexOf(file, (byte)0, q) : -1;
+            int z2 = z1 >= 0 && z1 + 1 < file.Length ? Array.IndexOf(file, (byte)0, z1 + 1) : -1;
+            if (z2 >= 0 && z2 + 9 <= file.Length)
+                size = BinaryPrimitives.ReadInt64BigEndian(file.AsSpan(z2 + 1, 8));
+            if (size <= 0 || p + size > file.Length) { p += sig.Length; continue; }
+            var key = new byte[12];
+            BitConverter.TryWriteBytes(key.AsSpan(0, 8), size);
+            BitConverter.TryWriteBytes(key.AsSpan(8, 4), Crc32(file.AsSpan(p, (int)size).ToArray()));
+            foreach (var at in FindAll(mf, key))
+                if (at + 44 <= mf.Length && BitConverter.ToInt64(mf, at + 36) == p)
+                {
+                    var ix = BitConverter.ToUInt32(mf, at + 32);
+                    votes[ix] = votes.GetValueOrDefault(ix) + 1;
+                }
+            p += (int)size;
+        }
+        if (votes.Count == 0) return null;
+        var best = votes.OrderByDescending(v => v.Value).ToList();
+        return best.Count == 1 || best[0].Value > best[1].Value ? best[0].Key : null;
+    }
+
+    /// <summary>Test hook: the four files a game update moves (string pool, raw_base manifest, qdfevq, default
+    /// manifest), built the way install builds them from the game files in gameDir, written to outDir. Reads only.</summary>
+    public string DynamicInstallForTest(string gameDir, string outDir)
+    {
+        using var res = OpenPayloadStream() ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin");
+        var (header, dataStart) = ReadEmbeddedHeader(res);
+        var sb = new StringBuilder();
+        var pool = header.Entries.First(e => e.VstringMapLen > 0);
+        var rbRel = ResolveManifestRel(gameDir, pool.VstringManifestRel!);
+        var poolRel = FindPoolRel(gameDir, pool.RelPath, rbRel, pool.VstringHeaderSha256!) ?? throw new FileNotFoundException("pool not found");
+        var src = File.ReadAllBytes(Path.Combine(gameDir, poolRel));
+        byte[] th;
+        if (string.Equals(Convert.ToHexString(SHA256.HashData(src)), pool.JpSha256, StringComparison.OrdinalIgnoreCase))
+        { th = ApplyDeltaEntry(pool, src, res, dataStart); sb.AppendLine($"pool {poolRel}: delta"); }
+        else
+        {
+            var map = ReadVstringMap(DecompressBrotliSlice(res, dataStart + pool.VstringMapOffset, pool.VstringMapLen));
+            th = RemapVstring(src, Convert.FromBase64String(pool.JpPadB64!), map, out int n) ?? throw new InvalidDataException("pool layout");
+            sb.AppendLine($"pool {poolRel}: remap {n}");
+        }
+        File.WriteAllBytes(Path.Combine(outDir, Path.GetFileName(poolRel)), th);
+        var rbEntry = header.Entries.First(e => string.Equals(e.RelPath, pool.VstringManifestRel, StringComparison.OrdinalIgnoreCase));
+        var rb = File.ReadAllBytes(Path.Combine(gameDir, rbRel));
+        var pos = PoolPositions(rb, src.LongLength, Crc32(src)) ?? throw new InvalidDataException("pool not listed");
+        if (string.Equals(Convert.ToHexString(SHA256.HashData(rb)), rbEntry.JpSha256, StringComparison.OrdinalIgnoreCase))
+            rb = ApplyDeltaEntry(rbEntry, rb, res, dataStart);
+        rb = WritePoolEntry(rb, pos.SizeAt, pos.CrcAt, th.LongLength, Crc32(th));
+        File.WriteAllBytes(Path.Combine(outDir, Path.GetFileName(rbRel)), rb);
+        sb.AppendLine($"raw_base manifest {rbRel}: size at {string.Join(",", pos.SizeAt)} crc at {string.Join(",", pos.CrcAt)}");
+
+        var h = header.Entries.First(e => e.AppendBaseLen > 0);
+        var ours = EntryBytes(res, dataStart, h);
+        var baseH = File.ReadAllBytes(Path.Combine(gameDir, h.RelPath));
+        bool jpBase = string.Equals(Convert.ToHexString(SHA256.HashData(baseH)), h.AppendBaseSha256, StringComparison.OrdinalIgnoreCase);
+        var outH = jpBase ? ours : AppendOntoBase(ours, baseH, h.AppendBaseLen, out _);
+        File.WriteAllBytes(Path.Combine(outDir, Path.GetFileName(h.RelPath)), outH);
+        var m = header.Entries.First(e => e.Mode == "manifest_patch");
+        var dfRel = ResolveManifestRel(gameDir, m.RelPath);
+        var mfb = File.ReadAllBytes(Path.Combine(gameDir, dfRel));
+        var skipped = PatchDefaultManifestByKey(mfb, m, baseH, outH.LongLength, Crc32(outH), null);
+        sb.AppendLine($"qdfevq container index {ContainerIndexOf(File.ReadAllBytes(Path.Combine(gameDir, dfRel)), baseH)} (payload built with {m.H3yIndex})");
+        File.WriteAllBytes(Path.Combine(outDir, Path.GetFileName(dfRel)), mfb);
+        sb.AppendLine($"default manifest {dfRel}: applied {m.Blobs!.Count - skipped.Count}/{m.Blobs.Count}, jp_base={jpBase}");
+        foreach (var n in skipped) sb.AppendLine($"  left to the game: {n}");
+        return sb.ToString();
+    }
+
+    private static byte[] ApplyDeltaEntry(EmbeddedPayloadEntry entry, byte[] jpBytes, Stream res, long dataStart)
+    {
+        if (entry.PayloadLen == 0 && entry.VstringMapLen > 0)
+        {
+            // split packs carry no byte delta for the string pool: the JP->Thai map rebuilds it (same bytes, checked
+            // against mod_sha256 by the caller)
+            var map = ReadVstringMap(DecompressBrotliSlice(res, dataStart + entry.VstringMapOffset, entry.VstringMapLen));
+            return RemapVstring(jpBytes, Convert.FromBase64String(entry.JpPadB64!), map, out _)
+                   ?? throw new InvalidDataException($"โครงสร้างไฟล์ {Path.GetFileName(entry.RelPath)} ไม่ตรงกับที่แพตช์ไทยรู้จัก");
+        }
+        jpBytes = (byte[])jpBytes.Clone();
+        if (!string.IsNullOrEmpty(entry.JpPadB64)) XorRPayloadInPlace(jpBytes, Convert.FromBase64String(entry.JpPadB64));
+        var rebuilt = ApplyDeltaOps(jpBytes, DecompressBrotliSlice(res, dataStart + entry.PayloadOffset, entry.PayloadLen), entry.ModSize);
+        if (!string.IsNullOrEmpty(entry.ThPadB64)) XorRPayloadInPlace(rebuilt, Convert.FromBase64String(entry.ThPadB64));
+        return rebuilt;
     }
 
     /// <summary>Reads the JP-to-Thai string map (u32 count, then u32 len + JP bytes, u32 len + Thai bytes).
@@ -629,12 +880,13 @@ public sealed class PatchEngine
         return ms.ToArray();
     }
 
-    private static string WikiDir =>
+    internal static string? WikiDirOverride;   // test hooks
+    private static string WikiDir => WikiDirOverride ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "AzurPromiliaThaiPatcher", "wiki");
 
     /// <summary>True when a local payload exists (next to the app or in the cache).</summary>
-    public static bool HasLocalPayload => FindExternalPayloadPath() != null;
+    public static bool HasLocalPayload => ThaiPacks.SplitAvailable || FindExternalPayloadPath() != null;
 
     /// <summary>
     /// Unpacks the Local Wiki zip carried in the payload (story_reader.html + icons + fonts) to
@@ -647,17 +899,34 @@ public sealed class PatchEngine
         if (s == null) return null;
         var (header, dataStart) = ReadEmbeddedHeader(s);
         var w = header.Wiki;
-        if (w == null || w.Format != "zip") return null;
-        var dir = WikiDir;
-        var page = Path.Combine(dir, "story_reader.html");
-        var stamp = Path.Combine(dir, ".version");
-        if (File.Exists(page) && File.Exists(stamp) &&
-            string.Equals(File.ReadAllText(stamp).Trim(), w.Sha256, StringComparison.OrdinalIgnoreCase))
-            return page;
-
+        if (w == null || w.Format != "zip" || w.File != null) return null;   // split packs: ThaiWikiPack.zip
+        if (WikiCurrent(w.Sha256) is { } page) return page;
         var bytes = new byte[w.PayloadLen];
         s.Seek(dataStart + w.PayloadOffset, SeekOrigin.Begin);
         s.ReadExactly(bytes);
+        return ExtractWikiBytes(bytes, w.Sha256);
+    }
+
+    private static string? WikiCurrent(string sha)
+    {
+        var page = Path.Combine(WikiDir, "story_reader.html");
+        var stamp = Path.Combine(WikiDir, ".version");
+        return File.Exists(page) && File.Exists(stamp) &&
+               string.Equals(File.ReadAllText(stamp).Trim(), sha, StringComparison.OrdinalIgnoreCase) ? page : null;
+    }
+
+    /// <summary>Unpacks ThaiWikiPack.zip (split packs) like the payload's wiki block; returns the page's path.</summary>
+    public static string ExtractWikiFile(string zipPath, string sha)
+    {
+        if (WikiCurrent(sha) is { } page) return page;
+        return ExtractWikiBytes(File.ReadAllBytes(zipPath), sha);
+    }
+
+    private static string ExtractWikiBytes(byte[] bytes, string sha256)
+    {
+        var dir = WikiDir;
+        var page = Path.Combine(dir, "story_reader.html");
+        var w = new { Sha256 = sha256 };
         if (!string.Equals(Convert.ToHexString(SHA256.HashData(bytes)), w.Sha256, StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("ไฟล์ Wiki ในแพ็กเกจเสียหาย (SHA-256 ไม่ตรง)");
 
@@ -722,6 +991,15 @@ public sealed class PatchEngine
         return (ok, skipped, total);
     }
 
+    /// <summary>A whole-file entry's bytes: one slice, or (split packs) its parts joined in order.</summary>
+    private static byte[] EntryBytes(Stream res, long dataStart, EmbeddedPayloadEntry e)
+    {
+        if (e.Parts is not { Count: > 0 }) return DecompressBrotliSlice(res, dataStart + e.PayloadOffset, e.PayloadLen);
+        var ms = new MemoryStream(checked((int)e.ModSize));
+        foreach (var p in e.Parts) ms.Write(DecompressBrotliSlice(res, dataStart + p.Offset, p.Len));
+        return ms.ToArray();
+    }
+
     private static byte[] DecompressBrotliSlice(Stream resourceStream, long offset, int compressedLen)
     {
         resourceStream.Position = offset;
@@ -740,9 +1018,11 @@ public sealed class PatchEngine
         PropertyNameCaseInsensitive = true
     };
 
-    public PatchEngine()
+    public PatchEngine() : this(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)) { }
+
+    /// <summary>Test hooks only: state, backups and CPDD's folder under another root.</summary>
+    internal PatchEngine(string localApp)
     {
-        var localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         AppDataDir = Path.Combine(localApp, "AzurPromiliaLangManager");
         BackupDir = Path.Combine(AppDataDir, "backups");
         ExtractDir = Path.Combine(AppDataDir, "extracted");
@@ -954,7 +1234,7 @@ public sealed class PatchEngine
 
     private static readonly Dictionary<string, (long Len, DateTime Mtime, string Sha)> ShaCache = new(StringComparer.OrdinalIgnoreCase);
 
-    private static string CachedSha256(string path)
+    internal static string CachedSha256(string path)
     {
         var fi = new FileInfo(path);
         lock (ShaCache)
@@ -1447,32 +1727,68 @@ public sealed class PatchEngine
     private void ApplyThaiEmbedded(string gameDir, Action<int, string> onProgress, Action<string> onLog)
     {
         using var resStream = OpenPayloadStream()
-                              ?? throw new InvalidOperationException("ไม่พบไฟล์แพตช์ (ThaiPatchPayload.bin) กรุณาวางไฟล์ไว้โฟลเดอร์เดียวกับตัวแอป");
+                              ?? throw new InvalidOperationException("ไม่พบแพ็กภาษาไทย กรุณาต่ออินเทอร์เน็ตแล้วกดติดตั้งอีกครั้ง หรือวาง ThaiFontsBase.bin กับ ThaiTextPack.bin ไว้โฟลเดอร์เดียวกับตัวแอป");
 
         var (header, dataStart) = ReadEmbeddedHeader(resStream);
         int total = header.Entries.Count;
         onLog($"เริ่มติดตั้งม็อดภาษาไทยแบบฝังในตัวแอป ({total} ไฟล์ · {header.BuildLabel})...");
 
-        var defaultManifestEntry = header.Entries.FirstOrDefault(e =>
-            Path.GetFileName(e.RelPath).StartsWith("0release_default_package_", StringComparison.OrdinalIgnoreCase) &&
-            e.RelPath.EndsWith(".bytes", StringComparison.OrdinalIgnoreCase));
-        if (defaultManifestEntry != null)
+        // Where each file is in this game: manifests by the game's newest build number, the string pool by its header.
+        // A game update renames both; payloads with manifest keys (Blobs) can still install, older ones can't.
+        var rels = header.Entries.Select(e => ResolveManifestRel(gameDir, e.RelPath)).ToList();
+        int dfIdx = header.Entries.FindIndex(e => e.Mode == "manifest_patch");
+        bool newerGame = rels.Where((r, k) => !string.Equals(r, header.Entries[k].RelPath, StringComparison.OrdinalIgnoreCase)).Any();
+        string GameBuildOf(string rel) => ManifestFileName.Match(Path.GetFileName(rel)) is { Success: true } mm ? mm.Groups[2].Value : "?";
+        if (newerGame && dfIdx >= 0)
         {
-            var expectedDefaultManifest = Path.Combine(gameDir, defaultManifestEntry.RelPath);
-            if (!File.Exists(expectedDefaultManifest))
+            var payloadBuild = GameBuildOf(header.Entries[dfIdx].RelPath);
+            var gameBuild = GameBuildOf(rels[dfIdx]);
+            if (header.Entries[dfIdx].Blobs == null)
+                throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build {payloadBuild} แต่เกมในเครื่องเป็น Build {gameBuild} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+            onLog($"เกมในเครื่องเป็น Build {gameBuild} ส่วนแพตช์สร้างจาก Build {payloadBuild} — หาตำแหน่งข้อมูลจากไฟล์ในเครื่องเอง " +
+                  "ข้อความที่เกมเพิ่มมาใหม่จะยังเป็นภาษาญี่ปุ่นจนกว่าจะมีแพตช์รุ่นใหม่");
+        }
+        for (int k = 0; k < header.Entries.Count; k++)
+        {
+            var e = header.Entries[k];
+            if (e.VstringMapLen <= 0 || string.IsNullOrEmpty(e.VstringHeaderSha256) || string.IsNullOrEmpty(e.VstringManifestRel)) continue;
+            var poolRel = FindPoolRel(gameDir, e.RelPath, ResolveManifestRel(gameDir, e.VstringManifestRel), e.VstringHeaderSha256);
+            if (poolRel != null) rels[k] = poolRel;
+            else if (newerGame)
+                throw new InvalidOperationException("หาไฟล์ข้อความของเกม (string pool) ในเกมรุ่นนี้ไม่เจอ — ต้องรอแพตช์รุ่นใหม่");
+        }
+        for (int k = 0; k < header.Entries.Count; k++)
+        {
+            var e = header.Entries[k];
+            // manifests the patch replaces whole: a missing one means the game moved it (e.g. a new font package).
+            // Bundle files of ours (the Thai static font, nkewfips…) are not game files: a clean game doesn't have them.
+            if (e.Mode == "full" && e.AppendBaseLen == 0 && rels[k].Contains(@"\ManifestFiles\", StringComparison.OrdinalIgnoreCase) &&
+                !File.Exists(Path.Combine(gameDir, rels[k])))
+                throw new InvalidOperationException($"ไม่พบไฟล์ {Path.GetFileName(rels[k])} ในเกม (เกมอาจย้ายไฟล์ชุดนี้) — ต้องรอแพตช์รุ่นใหม่");
+            if (e.AppendBaseLen > 0 && !File.Exists(Path.Combine(gameDir, rels[k])))
+                throw new InvalidOperationException($"ไม่พบไฟล์ {Path.GetFileName(rels[k])} ในเกม — ต้องรอแพตช์รุ่นใหม่");
+        }
+        // dry run of the default manifest before any file changes: qdfevq must be found, and the fonts too (without
+        // them Thai would show as boxes); other entries the game changed are left to the game
+        if (dfIdx >= 0 && header.Entries[dfIdx].Blobs is { Count: > 0 })
+        {
+            int hIdx = header.Entries.FindIndex(e => e.AppendBaseLen > 0);
+            if (hIdx >= 0)
             {
-                var expectedBuild = Path.GetFileNameWithoutExtension(defaultManifestEntry.RelPath).Replace("0release_default_package_", "");
-                var mfDir = Path.GetDirectoryName(expectedDefaultManifest)!;
-                var foundBuilds = Directory.Exists(mfDir)
-                    ? Directory.GetFiles(mfDir, "0release_default_package_*.bytes")
-                        .Select(p => Path.GetFileNameWithoutExtension(p).Replace("0release_default_package_", ""))
-                        .OrderByDescending(x => x)
-                        .ToList()
-                    : new List<string>();
-                var foundText = foundBuilds.Count > 0 ? $"Build {string.Join(", ", foundBuilds)}" : "ไม่พบไฟล์ manifest ของเกม";
-                throw new InvalidOperationException($"แพตช์นี้สร้างสำหรับ Build {expectedBuild} แต่เกมในเครื่องเป็น {foundText} — กรุณากด 'ตรวจอัปเดต' เพื่อรับแพตช์รุ่นใหม่");
+                var hb = File.ReadAllBytes(Path.Combine(gameDir, rels[hIdx]));
+                var skippedNow = PatchDefaultManifestByKey(File.ReadAllBytes(Path.Combine(gameDir, rels[dfIdx])), header.Entries[dfIdx],
+                                                           hb, hb.LongLength, 0, null);
+                var fonts = skippedNow.Where(n => n.StartsWith("sdf_", StringComparison.Ordinal) || n == "legacy_input_font").ToList();
+                if (fonts.Count > 0)
+                    throw new InvalidOperationException($"ฟอนต์ของเกมรุ่นนี้เปลี่ยน ({string.Join(", ", fonts)}) — ต้องรอแพตช์รุ่นใหม่");
             }
         }
+
+        // Thai layout: edit the layout prefabs found in this game (reads only; written with qdfevq below)
+        List<(LiveBlob Blob, int Pos, byte[] JpKey)>? live = null;
+        if (header.Layout != null && dfIdx >= 0 && header.Entries[dfIdx].Blobs != null)
+            live = BuildLiveLayout(gameDir, header, rels, dfIdx, resStream, dataStart, onProgress, onLog);
+        var livePlaced = new List<(int Pos, byte[] JpKey, long Size, uint Crc, long Offset)>();
 
         var records = new List<PatchedFileRecord>();
         var createdDirs = new List<string>();
@@ -1490,10 +1806,11 @@ public sealed class PatchEngine
         (string Rel, List<int> SizeAt, List<int> CrcAt, long Size, uint Crc, long SrcSize, uint SrcCrc)? manifestFix = null;
         (CameraModFix Fix, uint BlobCrc, uint FileCrc)? cameraFix = null;
         (long Shift, long Size, uint Crc)? h3yMerge = null;
+        (string BasePath, long FinalLen, uint FinalCrc)? h3yInfo = null;
         for (int i = 0; i < total; i++)
         {
             var entry = header.Entries[i];
-            var rel = entry.RelPath;
+            var rel = rels[i];
             var dst = Path.Combine(gameDir, rel);
             var dstDir = Path.GetDirectoryName(dst)!;
             int pct = (int)((i + 1) * 100.0 / total);
@@ -1556,24 +1873,37 @@ public sealed class PatchEngine
                 if (!existedBefore || string.IsNullOrEmpty(backupFile))
                     throw new FileNotFoundException($"ไม่พบไฟล์ manifest สำหรับแพตช์แบบ in-place: {rel}");
 
-                onLog($"กำลังอัปเดตตาราง manifest แบบร่วมกับ CPDD: {Path.GetFileName(rel)}...");
                 var mfBytes = File.ReadAllBytes(backupFile);
-                var patchJson = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
-                using var pdoc = JsonDocument.Parse(patchJson);
-                foreach (var item in pdoc.RootElement.EnumerateArray())
+                if (entry.Blobs is { Count: > 0 } && h3yInfo is { } hi)
                 {
-                    int off = item[0].GetInt32();
-                    var patchData = Convert.FromBase64String(item[1].GetString()!);
-                    if (off < 0 || off + patchData.Length > mfBytes.Length)
-                        throw new InvalidDataException($"Manifest patch offset out of range: {off}");
-                    Buffer.BlockCopy(patchData, 0, mfBytes, off, patchData.Length);
+                    onLog($"กำลังอัปเดตตาราง manifest: {Path.GetFileName(rel)}...");
+                    var skipped = PatchDefaultManifestByKey(mfBytes, entry, File.ReadAllBytes(hi.BasePath), hi.FinalLen, hi.FinalCrc, cameraFix?.BlobCrc, livePlaced);
+                    if (skipped.RemoveAll(n => n.StartsWith("layout record ", StringComparison.Ordinal)) is > 0 and var lostLayout)
+                        onLog($"ตาราง manifest เปลี่ยนระหว่างติดตั้ง — ข้าม layout {lostLayout} หน้า");
+                    if (skipped.Count > 0)
+                        onLog($"หน้าจอที่เกมเพิ่งแก้ {skipped.Count} จาก {entry.Blobs.Count} รายการใช้ layout ของเกมไปก่อน (ข้อความยังเป็นไทย บางช่องอาจล้นหรือถูกตัด) จนกว่าจะมีแพตช์รุ่นใหม่");
+                    cameraFix = null; h3yMerge = null;
+                }
+                else
+                {
+                    onLog($"กำลังอัปเดตตาราง manifest แบบร่วมกับ CPDD: {Path.GetFileName(rel)}...");
+                    var patchJson = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                    using var pdoc = JsonDocument.Parse(patchJson);
+                    foreach (var item in pdoc.RootElement.EnumerateArray())
+                    {
+                        int off = item[0].GetInt32();
+                        var patchData = Convert.FromBase64String(item[1].GetString()!);
+                        if (off < 0 || off + patchData.Length > mfBytes.Length)
+                            throw new InvalidDataException($"Manifest patch offset out of range: {off}");
+                        Buffer.BlockCopy(patchData, 0, mfBytes, off, patchData.Length);
+                    }
                 }
                 File.WriteAllBytes(dst, mfBytes);
                 allowDynamicSha = true;
             }
             else if (entry.Mode == "md5_of_prev")
             {
-                var prevPath = Path.Combine(gameDir, header.Entries[i - 1].RelPath);
+                var prevPath = Path.Combine(gameDir, rels[i - 1]);
                 var prevBytes = File.ReadAllBytes(prevPath);
                 var md5Hex = Convert.ToHexString(MD5.HashData(prevBytes)).ToLowerInvariant();
                 File.WriteAllBytes(dst, Encoding.ASCII.GetBytes(md5Hex));
@@ -1584,27 +1914,60 @@ public sealed class PatchEngine
                 if (!existedBefore || string.IsNullOrEmpty(backupFile))
                     throw new FileNotFoundException($"ไม่พบไฟล์ต้นฉบับ JP สำหรับแพตช์ส่วนต่าง: {rel}");
 
-                if (!string.IsNullOrEmpty(entry.JpSha256) &&
-                    !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase) &&
-                    TryRemapCpddPool(entry, gameDir, dst, backupFile, resStream, dataStart, onLog, out var remapFix))
+                bool isJp = string.IsNullOrEmpty(entry.JpSha256) || string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase);
+                if (entry.VstringMapLen > 0)
                 {
-                    manifestFix = remapFix;
-                    allowDynamicSha = true;
+                    // the string pool: by byte delta when it is the JP file the payload was built from, otherwise
+                    // (a newer game build, or CPDD's optional mods changed its tables) Thai strings by JP text
+                    var src = File.ReadAllBytes(backupFile);
+                    byte[] th;
+                    if (isJp)
+                    {
+                        onLog($"กำลังประกอบแพตช์ Delta: {Path.GetFileName(rel)}...");
+                        th = ApplyDeltaEntry(entry, src, resStream, dataStart);
+                    }
+                    else
+                    {
+                        bool cpddPool = IsCpddVersion(gameDir, dst);
+                        if (string.IsNullOrEmpty(entry.JpPadB64) || string.IsNullOrEmpty(entry.VstringHeaderSha256) || src.Length < 0x1018 ||
+                            !string.Equals(Convert.ToHexString(SHA256.HashData(src.AsSpan(0, 0x1018))), entry.VstringHeaderSha256, StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidOperationException(cpddPool
+                                ? $"ม็อดของ CPDD แก้ไฟล์ {Path.GetFileName(rel)} อยู่ ซึ่งแพตช์ไทยต้องใช้ไฟล์นี้ฉบับต้นฉบับ\nเปิด CPDD แล้วถอนม็อดที่แก้ไฟล์นี้ (หรือ Remove all mods) ก่อน จึงติดตั้งภาษาไทยได้"
+                                : $"ไฟล์ต้นฉบับ JP ไม่ตรงกับเวอร์ชันที่รองรับ ({Path.GetFileName(rel)})\nหากเกมมีการอัปเดตหรือลงม็อดอื่นอยู่ กรุณาคืนค่าภาษาญี่ปุ่นหรือซ่อมแซมไฟล์เกมก่อน");
+                        onLog(cpddPool
+                            ? $"ม็อดของ CPDD แก้ {Path.GetFileName(rel)} อยู่ — ใส่ข้อความไทยลงในไฟล์ของ CPDD (ม็อดยังทำงานต่อ)"
+                            : $"ไฟล์ข้อความของเกม ({Path.GetFileName(rel)}) ไม่ใช่รุ่นที่แพตช์สร้างจาก — ใส่ข้อความไทยตามข้อความญี่ปุ่นที่ตรงกัน");
+                        var map = ReadVstringMap(DecompressBrotliSlice(resStream, dataStart + entry.VstringMapOffset, entry.VstringMapLen));
+                        th = RemapVstring(src, Convert.FromBase64String(entry.JpPadB64), map, out int replaced)
+                             ?? throw new InvalidOperationException($"โครงสร้างไฟล์ {Path.GetFileName(rel)} ไม่ตรงกับที่แพตช์ไทยรู้จัก — ต้องรอแพตช์รุ่นใหม่");
+                        onLog($"ใส่ข้อความไทย {replaced:N0} บรรทัด");
+                        allowDynamicSha = true;
+                    }
+                    File.WriteAllBytes(dst, th);
+                    if (!string.IsNullOrEmpty(entry.VstringManifestRel))
+                    {
+                        var rbRel = ResolveManifestRel(gameDir, entry.VstringManifestRel);
+                        var pos = PoolPositions(File.ReadAllBytes(Path.Combine(gameDir, rbRel)), src.LongLength, Crc32(src))
+                                  ?? throw new InvalidOperationException($"ตาราง {Path.GetFileName(rbRel)} ของเกมไม่ได้ระบุไฟล์ข้อความ {Path.GetFileName(rel)} — ต้องรอแพตช์รุ่นใหม่");
+                        manifestFix = (rbRel, pos.SizeAt, pos.CrcAt, th.LongLength, Crc32(th), src.LongLength, Crc32(src));
+                    }
                 }
-                else if (!string.IsNullOrEmpty(entry.JpSha256) &&
-                    !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase) &&
-                    manifestFix is { } cpddMf && string.Equals(cpddMf.Rel, rel, StringComparison.OrdinalIgnoreCase) &&
-                    IsCpddVersion(gameDir, dst) && ManifestListsPool(backupFile, cpddMf.SizeAt, cpddMf.CrcAt, cpddMf.SrcSize, cpddMf.SrcCrc))
+                else if (isJp)
                 {
-                    // CPDD's mods (Special Kibo indicators, Mob Distance) changed the pool and wrote its size and CRC
-                    // into this manifest. The Thai manifest differs from JP only at those positions, so start from
-                    // CPDD's manifest; the block below writes the Thai pool's size and CRC over them.
+                    onLog($"กำลังประกอบแพตช์ Delta: {Path.GetFileName(rel)}...");
+                    File.WriteAllBytes(dst, ApplyDeltaEntry(entry, File.ReadAllBytes(backupFile), resStream, dataStart));
+                }
+                else if (manifestFix is { } poolMf && string.Equals(poolMf.Rel, rel, StringComparison.OrdinalIgnoreCase))
+                {
+                    // the raw_base manifest of a newer game build, or the one CPDD's mods changed: the Thai manifest
+                    // differs from it only where it lists the pool, so start from it; the block below writes those
                     File.Copy(backupFile, dst, true);
-                    onLog($"CPDD แก้ {Path.GetFileName(rel)} อยู่ — ใช้ไฟล์ของ CPDD แล้วใส่ขนาดและ CRC ของข้อความไทย");
+                    onLog(IsCpddVersion(gameDir, dst)
+                        ? $"CPDD แก้ {Path.GetFileName(rel)} อยู่ — ใช้ไฟล์ของ CPDD แล้วใส่ขนาดและ CRC ของข้อความไทย"
+                        : $"ใช้ตาราง {Path.GetFileName(rel)} ของเกม แล้วใส่ขนาดและ CRC ของข้อความไทย");
                     allowDynamicSha = true;
                 }
-                else if (!string.IsNullOrEmpty(entry.JpSha256) &&
-                    !string.Equals(backupSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase))
+                else
                 {
                     if (IsCpddVersion(gameDir, dst))
                         throw new InvalidOperationException(
@@ -1614,24 +1977,9 @@ public sealed class PatchEngine
                         $"ไฟล์ต้นฉบับ JP ไม่ตรงกับเวอร์ชันที่รองรับ ({Path.GetFileName(rel)})\n" +
                         $"หากเกมมีการอัปเดตหรือลงม็อดอื่นอยู่ กรุณาคืนค่าภาษาญี่ปุ่นหรือซ่อมแซมไฟล์เกมก่อน");
                 }
-                else
-                {
-                    onLog($"กำลังประกอบแพตช์ Delta: {Path.GetFileName(rel)}...");
-                    var jpBytes = File.ReadAllBytes(backupFile);
-                    if (!string.IsNullOrEmpty(entry.JpPadB64))
-                        XorRPayloadInPlace(jpBytes, Convert.FromBase64String(entry.JpPadB64));
-
-                    var ops = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
-                    var rebuilt = ApplyDeltaOps(jpBytes, ops, entry.ModSize);
-                    if (!string.IsNullOrEmpty(entry.ThPadB64))
-                        XorRPayloadInPlace(rebuilt, Convert.FromBase64String(entry.ThPadB64));
-
-                    File.WriteAllBytes(dst, rebuilt);
-                }
 
                 if (manifestFix is { } mf && string.Equals(mf.Rel, rel, StringComparison.OrdinalIgnoreCase))
                 {
-                    // the pool CPDD's mods changed came out at a different size and CRC: the manifest lists both
                     File.WriteAllBytes(dst, WritePoolEntry(File.ReadAllBytes(dst), mf.SizeAt, mf.CrcAt, mf.Size, mf.Crc));
                     allowDynamicSha = true;
                     manifestFix = null;
@@ -1639,18 +1987,35 @@ public sealed class PatchEngine
             }
             else
             {
-                var fullBytes = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                var fullBytes = EntryBytes(resStream, dataStart, entry);
                 long shift = 0;
                 if (entry.AppendBaseLen > 0 && existedBefore && !string.IsNullOrEmpty(entry.AppendBaseSha256) &&
                     !string.Equals(backupSha, entry.AppendBaseSha256, StringComparison.OrdinalIgnoreCase))
                 {
-                    // CPDD's English Graphic Replacement rewrote this file: keep CPDD's version and append our part
-                    if (!IsCpddVersion(gameDir, dst))
+                    // not the JP file the payload was built from: CPDD's English Graphic Replacement rewrote it, or a
+                    // newer game build changed it (then the game's default manifest lists it). Keep it, append our part.
+                    bool cpddH3y = IsCpddVersion(gameDir, dst);
+                    if (!cpddH3y && !(dfIdx >= 0 && ManifestListsFile(Path.Combine(gameDir, rels[dfIdx]), backupFile)))
                         throw new InvalidOperationException(
                             $"ไฟล์ {Path.GetFileName(rel)} ไม่ใช่ต้นฉบับของเกมและไม่ใช่ฉบับที่ CPDD บันทึกไว้\n" +
                             "หากเกมมีการอัปเดตหรือลงม็อดอื่นอยู่ กรุณาคืนค่าภาษาญี่ปุ่นหรือซ่อมแซมไฟล์เกมก่อน");
                     fullBytes = AppendOntoBase(fullBytes, File.ReadAllBytes(backupFile), entry.AppendBaseLen, out shift);
-                    onLog($"CPDD แก้ {Path.GetFileName(rel)} อยู่ (เช่น English Graphic Replacement) — ต่อส่วนของแพตช์ไทยท้ายไฟล์ของ CPDD");
+                    onLog(cpddH3y
+                        ? $"CPDD แก้ {Path.GetFileName(rel)} อยู่ (เช่น English Graphic Replacement) — ต่อส่วนของแพตช์ไทยท้ายไฟล์ของ CPDD"
+                        : $"เกมอัปเดตไฟล์ {Path.GetFileName(rel)} — ต่อส่วนของแพตช์ไทยท้ายไฟล์ใหม่ของเกม");
+                    allowDynamicSha = true;
+                }
+                if (entry.AppendBaseLen > 0 && live is { Count: > 0 })
+                {
+                    // the layout prefabs edited for this game go after our part of qdfevq
+                    var withLive = new MemoryStream(fullBytes.Length + live.Sum(b => b.Blob.Bytes.Length));
+                    withLive.Write(fullBytes);
+                    foreach (var (b, pos, jpKey) in live)
+                    {
+                        livePlaced.Add((pos, jpKey, b.Bytes.LongLength, Crc32(b.Bytes), withLive.Length));
+                        withLive.Write(b.Bytes);
+                    }
+                    fullBytes = withLive.ToArray();
                     allowDynamicSha = true;
                 }
                 File.WriteAllBytes(dst, fullBytes);
@@ -1659,10 +2024,11 @@ public sealed class PatchEngine
                     cameraFix = (entry.CameraModFix, crcs.BlobCrc, crcs.FileCrc);
                     allowDynamicSha = true;
                 }
-                if (allowDynamicSha && entry.AppendBaseLen > 0)
+                if (entry.AppendBaseLen > 0)
                 {
                     var finalBytes = File.ReadAllBytes(dst);
-                    h3yMerge = (shift, finalBytes.LongLength, Crc32(finalBytes));
+                    h3yInfo = (backupFile, finalBytes.LongLength, Crc32(finalBytes));
+                    if (allowDynamicSha) h3yMerge = (shift, finalBytes.LongLength, Crc32(finalBytes));
                 }
             }
 
@@ -1707,7 +2073,155 @@ public sealed class PatchEngine
         onLog($"ติดตั้งภาษาไทยสำเร็จครบ {records.Count} ไฟล์จากแพตช์ในตัวแอป (SHA-256 Verified)");
     }
 
-    private static string GetHotfixDir() =>
+    /// <summary>Where a newer layout_rules.json is published; null/empty turns the download off (test hooks).</summary>
+    internal static string? LayoutRulesUrl =
+        $"https://raw.githubusercontent.com/{UpdateService.RepoOwner}/{UpdateService.RepoName}/main/layout_rules.json";
+
+    /// <summary>The layout rules for this install: a layout_rules.json next to the app (hand edits) wins; otherwise
+    /// the newer of the copy in the payload and the one published on GitHub (fetched now, kept for offline use).</summary>
+    internal (LayoutRules Rules, byte[] Bytes, string Source)? ResolveLayoutRules(Stream res, long dataStart, EmbeddedPayloadHeader header, Action<string> onLog)
+    {
+        var local = Path.Combine(AppContext.BaseDirectory, "layout_rules.json");
+        if (File.Exists(local))
+        {
+            var b = File.ReadAllBytes(local);
+            if (LayoutRules.TryParse(b, out var err) is { } r) return (r, b, $"ไฟล์ข้างแอป ({r.Version})");
+            onLog($"layout_rules.json ข้างแอปอ่านไม่ได้ ({err}) — ใช้ชุดที่มากับแพตช์แทน");
+        }
+        (LayoutRules, byte[], string)? best = null;
+        if (header.Layout is { } lb)
+        {
+            var b = DecompressBrotliSlice(res, dataStart + lb.PayloadOffset, lb.PayloadLen);
+            if (string.Equals(Convert.ToHexString(SHA256.HashData(b)), lb.Sha256, StringComparison.OrdinalIgnoreCase) &&
+                LayoutRules.TryParse(b, out _) is { } r)
+                best = (r, b, $"ชุดที่มากับแพตช์ ({r.Version})");
+        }
+        var cached = Path.Combine(AppDataDir, "layout_rules.json");
+        if (!string.IsNullOrEmpty(LayoutRulesUrl))
+        {
+            try
+            {
+                using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(8) };
+                http.DefaultRequestHeaders.UserAgent.ParseAdd($"AzurPromiliaThaiPatcher/{UpdateService.GetCurrentVersionString()}");
+                var b = http.GetByteArrayAsync(LayoutRulesUrl).GetAwaiter().GetResult();
+                if (LayoutRules.TryParse(b, out _) != null) File.WriteAllBytes(cached, b);
+            }
+            catch (Exception e) when (e is System.Net.Http.HttpRequestException or TaskCanceledException or IOException) { }
+        }
+        if (File.Exists(cached) && LayoutRules.TryParse(File.ReadAllBytes(cached), out _) is { } dl &&
+            (best == null || string.CompareOrdinal(dl.Version, best.Value.Item1.Version) > 0))
+            best = (dl, File.ReadAllBytes(cached), $"ชุดล่าสุดจาก GitHub ({dl.Version})");
+        return best;
+    }
+
+    /// <summary>Edits the layout prefabs found in this game with the layout rules (reads the game only). A failure here
+    /// leaves the game's own layout in place and the rest of the install goes on.</summary>
+    private List<(LiveBlob Blob, int Pos, byte[] JpKey)>? BuildLiveLayout(string gameDir, EmbeddedPayloadHeader header, List<string> rels, int dfIdx,
+        Stream res, long dataStart, Action<int, string> onProgress, Action<string> onLog)
+    {
+        try
+        {
+            var rr = ResolveLayoutRules(res, dataStart, header, onLog);
+            if (rr == null) { onLog("ไม่พบชุดกฎ layout — หน้าจอใช้ layout ของเกม"); return null; }
+            onLog($"กฎ layout: {rr.Value.Source} · {rr.Value.Rules.Prefabs.Count} หน้า {rr.Value.Rules.Layout.Count} กล่อง");
+            int poolIdx = header.Entries.FindIndex(e => e.VstringMapLen > 0 && !string.IsNullOrEmpty(e.JpPadB64));
+            if (poolIdx < 0) return null;
+            var mf = DefaultManifest.Parse(File.ReadAllBytes(Path.Combine(gameDir, rels[dfIdx])));
+            var pool = new StringPool(File.ReadAllBytes(Path.Combine(gameDir, rels[poolIdx])), Convert.FromBase64String(header.Entries[poolIdx].JpPadB64!));
+            var src = new GameBundleSource(mf, gameDir);
+            var cpddMemo = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+            bool Foreign(int rec)
+            {
+                var f = src.FileOf(rec);
+                if (f == null) return false;
+                if (!cpddMemo.TryGetValue(f, out var v)) cpddMemo[f] = v = IsCpddVersion(gameDir, f);
+                return v;
+            }
+            var blobs = LayoutLive.Build(mf, pool, src, rr.Value.Rules, rr.Value.Bytes, Path.Combine(AppDataDir, "layout_cache"), Foreign, onLog,
+                (d, t) => onProgress(0, $"จัด layout ภาษาไทย {d}/{t}"));
+            LayoutLive.PruneCache(Path.Combine(AppDataDir, "layout_cache"));
+            return blobs.Select(b => (b, mf.RecordPos(b.Record), mf.RecKey(b.Record))).ToList();
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or JsonException or FormatException)
+        {
+            onLog($"จัด layout ภาษาไทยไม่สำเร็จ ({e.Message}) — หน้าจอใช้ layout ของเกม ข้อความยังเป็นไทย");
+            return null;
+        }
+    }
+
+    /// <summary>Test hook (--layout-test): finds every layout prefab of the rules in a game manifest and, with an output
+    /// folder, writes each edited sub-bundle there. keyBlobs: extra sub-bundles by key "size_crc" (an older build's
+    /// bundles that the current game folder no longer has), looked up through currentManifest.</summary>
+    public static string LayoutForTest(string gameDir, string manifestPath, string poolPath, string rulesPath, string? outDir,
+        string? keyBlobsDir, string? currentManifestPath, string? itemsPath)
+    {
+        using var res = OpenPayloadStream() ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin");
+        var (header, _) = ReadEmbeddedHeader(res);
+        var pad = Convert.FromBase64String(header.Entries.First(e => e.VstringMapLen > 0).JpPadB64!);
+        var sw = Stopwatch.StartNew();
+        var mf = DefaultManifest.Parse(File.ReadAllBytes(manifestPath));
+        var pool = new StringPool(File.ReadAllBytes(poolPath), pad);
+        var rulesBytes = File.ReadAllBytes(rulesPath);
+        var rules = LayoutRules.TryParse(rulesBytes, out var err) ?? throw new InvalidDataException("rules: " + err);
+        var sb = new StringBuilder();
+        sb.AppendLine($"manifest build {mf.Build}: {mf.AssetCount} assets, {mf.RecordCount} bundle records (parsed in {sw.ElapsedMilliseconds} ms)");
+        Func<int, List<string>?> nodesOf;
+        GameBundleSource? gsrc = null;
+        if (keyBlobsDir != null)
+        {
+            // old build: a record's bytes by its key, from the current game (same key) or the given folder
+            var cur = DefaultManifest.Parse(File.ReadAllBytes(currentManifestPath!));
+            var csrc = new GameBundleSource(cur, gameDir);
+            var byKey = new Dictionary<string, int>();
+            for (int i = 0; i < cur.RecordCount; i++) byKey.TryAdd(Convert.ToHexString(cur.RecKey(i)), i);
+            nodesOf = r =>
+            {
+                var k = Convert.ToHexString(mf.RecKey(r));
+                if (byKey.TryGetValue(k, out var ci)) return csrc.NodesOf(ci);
+                var f = Path.Combine(keyBlobsDir, $"{mf.RecSize(r)}_{mf.RecCrc(r):x8}.bin");
+                return File.Exists(f) ? UnityFs.NodeNames(File.ReadAllBytes(f)) : null;
+            };
+        }
+        else { gsrc = new GameBundleSource(mf, gameDir); nodesOf = gsrc.NodesOf; }
+
+        // items: [{"bundle","path","gt"}] to check (default: the rules' prefabs)
+        var items = itemsPath != null
+            ? JsonDocument.Parse(File.ReadAllBytes(itemsPath)).RootElement.EnumerateArray()
+                .Select(x => (Bundle: x.GetProperty("bundle").GetString()!, Path: x.GetProperty("path").GetString()!, Gt: x.GetProperty("gt").GetInt32())).ToList()
+            : rules.Prefabs.Select(p => (Bundle: p.BundleName, p.Path, Gt: -1)).ToList();
+        sw.Restart();
+        var rows = mf.FindAssets(pool, items.Select(i => i.Path));
+        sb.AppendLine($"asset rows found {rows.Count}/{items.Select(i => i.Path).Distinct(StringComparer.OrdinalIgnoreCase).Count()} in {sw.ElapsedMilliseconds} ms");
+        sw.Restart();
+        int ok = 0, tableOk = 0, located = 0; long probes = 0;
+        foreach (var it in items)
+        {
+            int start = rows.TryGetValue(it.Path, out var row) ? (int)mf.AssetBundleNumber(row) - 1 : -1;
+            int? rec = start < 0 ? null : mf.Locate(start, DefaultManifest.CabOf(it.Bundle), r => { probes++; return nodesOf(r); });
+            if (rec != null) located++;
+            if (rec != null && gsrc != null && gsrc.FileOf(rec.Value) is { } fileOfRec) sb.AppendLine($"  FILE {fileOfRec}");
+            if (start == it.Gt) tableOk++;
+            if (it.Gt < 0 || rec == it.Gt) ok++;
+            else sb.AppendLine($"  MISMATCH {it.Bundle}: located {rec?.ToString() ?? "-"} table {start} expected {it.Gt}");
+        }
+        sb.AppendLine($"located {located}/{items.Count}, equal to expected {ok}/{items.Count} (asset table alone: {tableOk}/{items.Count}), {probes} bundle headers read, {sw.ElapsedMilliseconds} ms");
+        if (outDir != null && gsrc != null)
+        {
+            Directory.CreateDirectory(outDir);
+            sw.Restart();
+            var log = new List<string>();
+            var blobs = LayoutLive.Build(mf, pool, gsrc, rules, rulesBytes, null, null, log.Add);
+            foreach (var b in blobs) File.WriteAllBytes(Path.Combine(outDir, b.Name + ".bundle"), b.Bytes);
+            File.WriteAllText(Path.Combine(outDir, "changed.json"), JsonSerializer.Serialize(blobs.ToDictionary(b => b.Name, b => b.Changed)));
+            sb.AppendLine($"edited {blobs.Count} sub-bundles in {sw.ElapsedMilliseconds} ms");
+            foreach (var l in log) sb.AppendLine(l);
+        }
+        return sb.ToString();
+    }
+
+    internal static string? HotfixDirOverride;   // test hooks only
+
+    private static string GetHotfixDir() => HotfixDirOverride ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             "AppData", "LocalLow", "YostarJP", "AzurPromiliaJP", "CodeRes", "HybridCLR", "HotfixDlls");
 
@@ -1833,16 +2347,21 @@ public sealed class PatchEngine
                 var jpSha = Convert.ToHexString(SHA256.HashData(jpBytes)).ToLowerInvariant();
                 if (!string.IsNullOrEmpty(entry.JpSha256) && !string.Equals(jpSha, entry.JpSha256, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException($"JP SHA mismatch for {entry.RelPath}: {jpSha} != {entry.JpSha256}");
-                if (!string.IsNullOrEmpty(entry.JpPadB64))
-                    XorRPayloadInPlace(jpBytes, Convert.FromBase64String(entry.JpPadB64));
-                var ops = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
-                outBytes = ApplyDeltaOps(jpBytes, ops, entry.ModSize);
-                if (!string.IsNullOrEmpty(entry.ThPadB64))
-                    XorRPayloadInPlace(outBytes, Convert.FromBase64String(entry.ThPadB64));
+                if (entry.PayloadLen == 0 && entry.VstringMapLen > 0)
+                    outBytes = ApplyDeltaEntry(entry, jpBytes, resStream, dataStart);   // split packs: by the string map
+                else
+                {
+                    if (!string.IsNullOrEmpty(entry.JpPadB64))
+                        XorRPayloadInPlace(jpBytes, Convert.FromBase64String(entry.JpPadB64));
+                    var ops = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                    outBytes = ApplyDeltaOps(jpBytes, ops, entry.ModSize);
+                    if (!string.IsNullOrEmpty(entry.ThPadB64))
+                        XorRPayloadInPlace(outBytes, Convert.FromBase64String(entry.ThPadB64));
+                }
             }
             else
             {
-                outBytes = DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen);
+                outBytes = EntryBytes(resStream, dataStart, entry);
             }
             prevOut = outBytes;
             var sha = Convert.ToHexString(SHA256.HashData(outBytes)).ToLowerInvariant();
@@ -1873,6 +2392,29 @@ public sealed class PatchEngine
                 sb.AppendLine($"  [PASS] vstring_remap  {map.Count:N0} map entries, {replaced:N0} strings -> same bytes as delta");
             }
         }
+        if (header.Layout is { } lb)
+        {
+            var lr = DecompressBrotliSlice(resStream, dataStart + lb.PayloadOffset, lb.PayloadLen);
+            if (lr.LongLength != lb.Size || !string.Equals(Convert.ToHexString(SHA256.HashData(lr)), lb.Sha256, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("LAYOUT RULES sha/size mismatch");
+            var rules = LayoutRules.TryParse(lr, out var lerr) ?? throw new InvalidDataException($"LAYOUT RULES unreadable: {lerr}");
+            if (rules.Format != lb.Format || rules.Version != lb.Version) throw new InvalidDataException("LAYOUT RULES header/content version mismatch");
+            var names = rules.Prefabs.Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+            var orphan = rules.Layout.SelectMany(r => r.In).Where(n => !names.Contains(n)).Distinct().ToList();
+            if (orphan.Count > 0) throw new InvalidDataException($"LAYOUT RULES name prefabs not in the list: {string.Join(", ", orphan.Take(5))}");
+            sb.AppendLine($"  [PASS] layout_rules   {rules.Prefabs.Count} prefabs, {rules.Layout.Count} rules, {lr.Length:N0} bytes, version {rules.Version}");
+        }
+        else sb.AppendLine("  [WARN] layout_rules   none in this payload");
+        if (header.News is { } nb)
+        {
+            var nw = DecompressBrotliSlice(resStream, dataStart + nb.PayloadOffset, nb.PayloadLen);
+            if (!string.Equals(Convert.ToHexString(SHA256.HashData(nw)), nb.Sha256, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("NEWS CATALOG sha mismatch");
+            var cat = JsonSerializer.Deserialize<NewsThaiCatalog>(nw, JsonOpts) ?? throw new InvalidDataException("NEWS CATALOG unreadable");
+            sb.AppendLine($"  [PASS] news_catalog   {cat.Articles.Count} articles, {nw.Length:N0} bytes");
+        }
+        if (resStream is SplitPayloadStream spl)
+            sb.AppendLine($"  [PASS] split_packs    {Path.GetFileName(spl.BasePath)} (base {header.Base!.BaseId[..12]}) + {Path.GetFileName(spl.TextPath)}");
         sb.AppendLine($"ALL {passed}/{header.Entries.Count} EMBEDDED ENTRIES VERIFIED BIT-EXACT!");
         return sb.ToString();
     }
@@ -1883,7 +2425,7 @@ public sealed class PatchEngine
         using var resStream = OpenPayloadStream() ?? throw new InvalidOperationException("Missing ThaiPatchPayload.bin");
         var (header, dataStart) = ReadEmbeddedHeader(resStream);
         var entry = header.Entries.First(e => e.CameraModFix != null);
-        File.WriteAllBytes(outPath, DecompressBrotliSlice(resStream, dataStart + entry.PayloadOffset, entry.PayloadLen));
+        File.WriteAllBytes(outPath, EntryBytes(resStream, dataStart, entry));
         var log = new StringBuilder();
         var r = ApplyCpddCameraMods(outPath, entry.CameraModFix!, l => log.AppendLine(l));
         return $"{log}result={(r is { } c ? $"blobCrc={c.BlobCrc:x8} fileCrc={c.FileCrc:x8}" : "none")} blob_offset={entry.CameraModFix!.BlobOffset} blob_len={entry.CameraModFix.BlobLen}";
@@ -1957,9 +2499,21 @@ public sealed class PatchEngine
 
             if (entry.ExistedBefore)
             {
-                if (File.Exists(dst) && string.Equals(ComputeSha256(dst), entry.BackupSha256, StringComparison.OrdinalIgnoreCase))
+                // a game update since the install removed or replaced this file: the game's version is the current one
+                if (!File.Exists(dst))
+                {
+                    onLog($"เกมลบไฟล์นี้ไปแล้วตอนอัปเดต — ข้าม: {Path.GetFileName(entry.RelPath)}");
+                    continue;
+                }
+                var curSha = ComputeSha256(dst);
+                if (string.Equals(curSha, entry.BackupSha256, StringComparison.OrdinalIgnoreCase))
                 {
                     onLog($"ไฟล์ตรงต้นฉบับ JP อยู่แล้ว: {Path.GetFileName(entry.RelPath)}");
+                    continue;
+                }
+                if (!string.IsNullOrEmpty(entry.ModSha256) && !string.Equals(curSha, entry.ModSha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    onLog($"เกมเปลี่ยนไฟล์นี้หลังติดตั้งภาษาไทย (อัปเดตเกมหรือซ่อมไฟล์) — ใช้ไฟล์ของเกม: {Path.GetFileName(entry.RelPath)}");
                     continue;
                 }
 
@@ -2171,8 +2725,18 @@ public sealed class PatchEngine
             if (header != null)
             {
                 onLog($"เริ่มตรวจสอบ SHA-256 ไฟล์ต้นฉบับ JP ({header.BuildLabel})...");
+                // on a game build newer than the payload, the string pool and manifests differ by design: install
+                // adapts to them (payloads with manifest keys), so they are not damage
+                var df = header.Entries.FirstOrDefault(x => x.Mode == "manifest_patch");
+                bool newer = df?.Blobs != null && !string.Equals(ResolveManifestRel(gameDir, df.RelPath), df.RelPath, StringComparison.OrdinalIgnoreCase);
+                int adapted = 0;
                 foreach (var e in header.Entries.Where(x => !string.IsNullOrEmpty(x.JpSha256)))
+                {
+                    if (newer && (e.VstringMapLen > 0 || ManifestFileName.IsMatch(Path.GetFileName(e.RelPath)))) { adapted++; continue; }
                     targets.Add((e.RelPath, e.JpSha256!, "ต้นฉบับ JP"));
+                }
+                if (adapted > 0)
+                    onLog($"เกมเป็น Build ใหม่กว่าแพตช์ — ไม่เทียบ SHA-256 ของ {adapted} ไฟล์ (ไฟล์ข้อความและตาราง manifest) เพราะปุ่มติดตั้งปรับตามเกมรุ่นนี้เอง");
             }
         }
 
@@ -2442,6 +3006,23 @@ public sealed class PatchEngine
 
     private static int? _newsArticleCount;
 
+    /// <summary>The Thai news catalog: the text pack's copy (news updates ship with it), else the one built into the app.</summary>
+    private static Stream? OpenNewsCatalog()
+    {
+        try
+        {
+            using var split = ThaiPacks.OpenSplit();
+            if (split?.Header.News is { } n)
+            {
+                var b = DecompressBrotliSlice(split, n.PayloadOffset, n.PayloadLen);
+                if (string.Equals(Convert.ToHexString(SHA256.HashData(b)), n.Sha256, StringComparison.OrdinalIgnoreCase))
+                    return new MemoryStream(b);
+            }
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { }
+        return Assembly.GetExecutingAssembly().GetManifestResourceStream(NewsCatalogResourceName);
+    }
+
     /// <summary>Number of announcements the embedded Thai news catalog covers.</summary>
     public static int NewsArticleCount
     {
@@ -2450,7 +3031,7 @@ public sealed class PatchEngine
             if (_newsArticleCount is int n) return n;
             try
             {
-                using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(NewsCatalogResourceName);
+                using var s = OpenNewsCatalog();
                 var cat = s == null ? null : JsonSerializer.Deserialize<NewsThaiCatalog>(s, JsonOpts);
                 _newsArticleCount = cat?.Articles.Count ?? 0;
             }
@@ -2537,7 +3118,7 @@ public sealed class PatchEngine
         if (!Directory.Exists(cacheDir))
             throw new InvalidOperationException("ยังไม่พบแคชประกาศข่าวในเครื่อง กรุณาเข้าเกมและเปิดหน้าประกาศข่าวอย่างน้อย 1 ครั้ง แล้วปิดเกมมากดเปิดใช้งานอีกครั้ง");
 
-        using var resStream = Assembly.GetExecutingAssembly().GetManifestResourceStream(NewsCatalogResourceName)
+        using var resStream = OpenNewsCatalog()
                               ?? throw new InvalidOperationException("ไม่พบฐานข้อมูลประกาศข่าวภาษาไทยในตัวแอป");
         var catalog = JsonSerializer.Deserialize<NewsThaiCatalog>(resStream, JsonOpts)
                       ?? throw new InvalidDataException("ข้อมูลประกาศข่าวภาษาไทยไม่ถูกต้อง");

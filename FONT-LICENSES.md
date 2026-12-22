@@ -1,15 +1,14 @@
 # Font licenses
 
-The Thai patch (`ThaiPatchPayload.bin`) uses glyph artwork generated with
+The Thai patch (`ThaiFontsBase.bin`) uses glyph artwork generated with
 **MiSans Thai Medium and Semibold by Xiaomi**, plus **Noto Serif Thai Bold**.
-MiSans attribution and its [official license](https://hyperos.mi.com/font/en/download/)
-accompany the payload. Noto Serif Thai is copyright 2022 The Noto Project Authors;
-its complete SIL Open Font License 1.1 is embedded in the payload.
+MiSans is covered by its [official license](https://hyperos.mi.com/font/en/download/). Noto Serif Thai is copyright 2022 The Noto Project Authors;
+it is under the SIL Open Font License 1.1 (text below).
 
 Thai and Latin text in the game's older uGUI messages uses glyphs from
 **Noto Sans Thai Medium** and **Noto Sans Medium**, copyright The Noto Project
 Authors, under the SIL Open Font License 1.1 (text below).
-The payload does not distribute original game font bundles.
+The pack does not distribute original game font bundles.
 
 The patcher's own interface in `AzurPromiliaThaiPatcher/` uses
 [LINE Seed Sans TH](https://seed.line.me/index_th.html) (Regular and Bold),

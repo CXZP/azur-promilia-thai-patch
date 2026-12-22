@@ -53,7 +53,7 @@ public sealed class UpdateService
         return v.Revision > 0 ? $"{v.Major}.{v.Minor}.{v.Build}-th.{v.Revision}" : $"{v.Major}.{v.Minor}.{v.Build}";
     }
 
-    private static Version? ParseTagVersion(string? tag)
+    internal static Version? ParseTagVersion(string? tag)
     {
         if (string.IsNullOrWhiteSpace(tag)) return null;
         var clean = tag.Trim().TrimStart('v', 'V');
@@ -181,7 +181,7 @@ public sealed class UpdateService
         }
 
         if (string.IsNullOrWhiteSpace(payloadUrl))
-            throw new InvalidOperationException("ไม่พบไฟล์ ThaiPatchPayload.bin ใน GitHub Releases ล่าสุด กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือวาง ThaiPatchPayload.bin ไว้โฟลเดอร์เดียวกับตัวแอป");
+            throw new InvalidOperationException("โหลดแพ็กภาษาไทยจาก GitHub ไม่ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือวาง ThaiFontsBase.bin กับ ThaiTextPack.bin (และ ThaiWikiPack.zip ถ้าจะเปิด Wiki) ไว้โฟลเดอร์เดียวกับตัวแอป");
 
         Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
         var stagingPath = targetPath + ".download.tmp";

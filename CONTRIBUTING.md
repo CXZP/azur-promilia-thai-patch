@@ -41,7 +41,7 @@ The new Thai kit comes from **CXZP's contribution** ([#28](https://github.com/La
 Both share the same Thai translation master (plain Unicode, no Private Use characters or `U+200B` in the source JSON):
 
 - **CPDD's version (`language-th-20261212.1`):** hosted directly inside [CPDD](https://github.com/Lani27/azur-promilia-english-patch) (`v0.6.36+`): `65,850 / 72,244` entries matched; the other `6,394` still show English until CPDD's next Thai pack update.
-- **This fork's version (`v0.6.40-th.1`):** covers all **72,513** entries on content `3538223` from the same master, and works on how Thai looks in game: vowels and tone marks in the right place, Thai line breaks by word, screens adjusted where Thai overflowed, and 39 Thai in-game news articles.
+- **This fork's version (`v0.6.40-th.2`):** covers all **72,513** entries on Build `35620693` from the same master, and works on how Thai looks in game: vowels and tone marks in the right place, Thai line breaks by word, screens adjusted where Thai overflowed, and 39 Thai in-game news articles.
 
 ## Where to send your work
 
@@ -91,7 +91,7 @@ fork นี้ทำไว้ช่วยดูแลฝั่งภาษาไ
 ทั้งสองฝั่งใช้ไฟล์คำแปลฐานเดียวกัน (Unicode ปกติ ไม่มี PUA หรือ `U+200B` ในไฟล์ JSON กลาง):
 
 - **ฝั่ง CPDD (`language-th-20261212.1`):** โหลดใช้ตรงใน [CPDD](https://github.com/Lani27/azur-promilia-english-patch) ได้เลย (ตอนนี้ตรงแล้ว `65,850 / 72,244` รายการ อีก `6,394` รายการยังแสดงเป็นภาษาอังกฤษจนกว่า CPDD จะอัปเดตแพ็กไทยรอบถัดไป)
-- **ฝั่ง fork นี้ (`v0.6.40-th.1`):** แปลครบทั้ง **72,513** รายการของ `content 3538223` ใช้คำแปลชุดเดียวกันแต่เกลาการแสดงผลในเกมเพิ่ม ทั้งวางสระและวรรณยุกต์ให้ถูกตำแหน่ง ตัดบรรทัดภาษาไทยตามคำ ปรับหน้าจอที่ข้อความไทยล้น และแปลข่าวในเกม 39 บทความ
+- **ฝั่ง fork นี้ (`v0.6.40-th.2`):** แปลครบทั้ง **72,513** รายการของ `Build 35620693` ใช้คำแปลชุดเดียวกันแต่เกลาการแสดงผลในเกมเพิ่ม ทั้งวางสระและวรรณยุกต์ให้ถูกตำแหน่ง ตัดบรรทัดภาษาไทยตามคำ ปรับหน้าจอที่ข้อความไทยล้น และแปลข่าวในเกม 39 บทความ
 
 ### ส่งงานที่ไหนดี
 

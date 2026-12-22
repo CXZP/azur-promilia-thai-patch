@@ -51,9 +51,6 @@ public static class WikiImageExtractor
         return (o, cw, ch);
     }
 
-    static readonly byte[] Key = Encoding.ASCII.GetBytes("z4l23bh5#35h&321");
-    static readonly byte[] Sig = Encoding.ASCII.GetBytes("#$manjuuunity*!@");
-
     public static (int ok, int skipped) Run(string dataDir, string wikiDir, IReadOnlyList<Entry> entries,
         IProgress<(int done, int total)>? progress, CancellationToken ct)
     {
@@ -140,7 +137,7 @@ public static class WikiImageExtractor
         readonly byte[] _d;
         readonly List<(uint u, uint c, ushort fl, long srcPos, long uncStart)> _blocks = new();
         readonly Dictionary<string, (long off, long size)> _nodes = new();
-        readonly Decryptor? _dec;
+        readonly UnityCnDecryptor? _dec;
         readonly Dictionary<int, byte[]> _cache = new();
 
         public Bundle(byte[] d)
@@ -153,7 +150,7 @@ public static class WikiImageExtractor
             CStr(ref p); CStr(ref p);
             p += 8; // total size
             uint csz = BE32(ref p), usz = BE32(ref p), flags = BE32(ref p);
-            if ((flags & 0x1400) != 0) _dec = new Decryptor(d, ref p);
+            if ((flags & 0x1400) != 0) _dec = new UnityCnDecryptor(d, ref p);
             if (ver >= 7) p = (p + 15) & ~15;
             byte[] info;
             if ((flags & 0x80) != 0) info = d.AsSpan(d.Length - (int)csz, (int)csz).ToArray();
@@ -201,7 +198,7 @@ public static class WikiImageExtractor
             int comp = (int)(flags & 0x3F);
             if (comp == 0) return src;
             if (_dec != null && (flags & 0x100) != 0) _dec.DecryptBlock(src, index);
-            if (comp == 2 || comp == 3) return Lz4(src, usz);
+            if (comp == 2 || comp == 3) return UnityFs.Lz4(src, usz);
             throw new NotSupportedException("compression " + comp);
         }
 
@@ -212,85 +209,6 @@ public static class WikiImageExtractor
         static int BE32i(byte[] b, ref int p) => (int)BE32(b, ref p);
         static ushort BE16(byte[] b, ref int p) { ushort v = (ushort)(b[p] << 8 | b[p + 1]); p += 2; return v; }
         static long BE64(byte[] b, ref int p) { long hi = BE32(b, ref p), lo = BE32(b, ref p); return hi << 32 | lo; }
-    }
-
-    // ---------- UnityCN block decryption (port of UnityPy ArchiveStorageDecryptor) ----------
-    sealed class Decryptor
-    {
-        readonly byte[] _index = new byte[16];
-        readonly byte[] _sub = new byte[16];
-
-        public Decryptor(byte[] d, ref int p)
-        {
-            p += 4;
-            var data = d.AsSpan(p, 16).ToArray(); var key = d.AsSpan(p + 16, 16).ToArray(); p += 33;
-            var dataSig = d.AsSpan(p, 16).ToArray(); var keySig = d.AsSpan(p + 16, 16).ToArray(); p += 33;
-            if (!XorAes(keySig, dataSig).SequenceEqual(Sig)) throw new InvalidDataException("bundle key mismatch");
-            var x = XorAes(key, data);
-            var nib = new byte[32];
-            for (int i = 0; i < 16; i++) { nib[i * 2] = (byte)(x[i] >> 4); nib[i * 2 + 1] = (byte)(x[i] & 0xF); }
-            Array.Copy(nib, 0, _index, 0, 16);
-            int k = 0;
-            for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) _sub[k++] = nib[0x10 + i * 4 + j];
-        }
-
-        static byte[] XorAes(byte[] k, byte[] data)
-        {
-            using var aes = Aes.Create(); aes.Key = Key;
-            var enc = aes.EncryptEcb(k, PaddingMode.None);
-            var r = new byte[16]; for (int i = 0; i < 16; i++) r[i] = (byte)(data[i] ^ enc[i]); return r;
-        }
-
-        byte DecByte(byte[] v, int off, int index)
-        {
-            int b = _sub[((index >> 2) & 3) + 4] + _sub[index & 3] + _sub[((index >> 4) & 3) + 8] + _sub[((index & 0xFF) >> 6) + 12];
-            v[off] = (byte)(((_index[v[off] & 0xF] - b) & 0xF | 0x10 * (_index[v[off] >> 4] - b)) & 0xFF);
-            return v[off];
-        }
-
-        public void DecryptBlock(byte[] data, int index)
-        {
-            // one LZ4 sequence per step; the sequence counter (index) advances once per sequence,
-            // the byte counter inside a sequence starts from it (UnityPy decrypt / decrypt_byte)
-            int offset = 0;
-            while (offset < data.Length)
-            {
-                int rem = data.Length - offset, i = index, o = offset;
-                int cur = DecByte(data, o++, i++);
-                int hi = cur >> 4, lo = cur & 0xF;
-                if (hi == 0xF) { int b = 0xFF; while (b == 0xFF) { b = DecByte(data, o++, i++); hi += b; } }
-                o += hi;
-                if (o - offset < rem)
-                {
-                    DecByte(data, o++, i++); DecByte(data, o++, i++);
-                    if (lo == 0xF) { int b = 0xFF; while (b == 0xFF) { b = DecByte(data, o++, i++); } }
-                }
-                offset = o;
-                index++;
-            }
-        }
-    }
-
-    // ---------- LZ4 block ----------
-    static byte[] Lz4(byte[] src, int usz)
-    {
-        var dst = new byte[usz];
-        int s = 0, d = 0;
-        while (s < src.Length)
-        {
-            int tok = src[s++];
-            int lit = tok >> 4;
-            if (lit == 15) { int b; do { b = src[s++]; lit += b; } while (b == 255); }
-            Buffer.BlockCopy(src, s, dst, d, lit); s += lit; d += lit;
-            if (s >= src.Length || d >= usz) break;
-            int moff = src[s] | src[s + 1] << 8; s += 2;
-            int ml = tok & 0xF;
-            if (ml == 15) { int b; do { b = src[s++]; ml += b; } while (b == 255); }
-            ml += 4;
-            int from = d - moff;
-            for (int i = 0; i < ml; i++) dst[d++] = dst[from + i];
-        }
-        return dst;
     }
 
     // ---------- pixels → BGRA, top row first ----------

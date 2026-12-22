@@ -77,6 +77,21 @@ public partial class MainWindow : Window
             });
             AppendJournal($"พบเวอร์ชันใหม่ v{res.LatestVersion} (ปัจจุบัน v{res.CurrentVersion}) — กดปุ่มมุมขวาบนเพื่ออัปเดต");
         }
+        if (await PackUpdateTextAsync() is { } packMsg) AppendJournal(packMsg + " — กดติดตั้งเพื่อโหลดและติดตั้ง");
+    }
+
+    /// <summary>What the channel has that this computer doesn't (null when nothing, or offline / app too old).</summary>
+    private static async Task<string?> PackUpdateTextAsync()
+    {
+        return await Task.Run(async () =>
+        {
+            if (ThaiPacks.UsingPacksNextToApp) return null;
+            var ch = await ThaiPacks.FetchChannelAsync();
+            if (ch == null || ThaiPacks.AppTooOld(ch)) return null;
+            var need = ThaiPacks.PiecesToDownload(ch);   // hashes the cached packs (once per file version)
+            return need.Count == 0 ? null
+                : "มีแพ็กภาษาไทยใหม่: " + string.Join(", ", need.Select(p => $"{p.File} {p.Size / 1048576.0:F1} MB (รุ่น {p.Version})"));
+        });
     }
 
     private async void BtnCheckUpdate_Click(object sender, RoutedEventArgs e)
@@ -101,7 +116,22 @@ public partial class MainWindow : Window
             {
                 BtnCheckUpdate.Content = $"v{res.CurrentVersion} · ล่าสุดแล้ว";
                 AppendJournal($"ตัวแอปเป็นเวอร์ชันล่าสุดแล้ว (v{res.CurrentVersion})");
-                await ShowModalAsync("เป็นเวอร์ชันล่าสุดแล้ว", $"คุณกำลังใช้งานเวอร์ชันล่าสุดอยู่แล้ว (v{res.CurrentVersion})", kind: "success");
+                // the Thai packs update on their own (a wording fix is a new ThaiTextPack.bin, same app)
+                SetProgress(60, "กำลังตรวจแพ็กภาษาไทย...");
+                var packMsg = await PackUpdateTextAsync();
+                SetProgress(0, "", visible: false);
+                if (packMsg != null)
+                {
+                    AppendJournal(packMsg);
+                    if (await ShowModalAsync("มีแพ็กภาษาไทยใหม่", $"แอปเป็นรุ่นล่าสุดแล้ว (v{res.CurrentVersion})\n{packMsg}\n\nโหลดเฉพาะชิ้นที่เปลี่ยนตอนนี้เลยหรือไม่? (โหลดแล้วกดติดตั้งเพื่อใช้)",
+                            kind: "info", isConfirm: true, okText: "โหลดตอนนี้"))
+                    {
+                        await Task.Run(() => ThaiPacks.SyncAsync((p, t) => SetProgress(p, t), AppendJournal));
+                        RefreshAll();
+                    }
+                    return;
+                }
+                await ShowModalAsync("เป็นเวอร์ชันล่าสุดแล้ว", $"คุณกำลังใช้งานเวอร์ชันล่าสุดอยู่แล้ว (v{res.CurrentVersion}) และแพ็กภาษาไทยเป็นรุ่นล่าสุด", kind: "success");
                 return;
             }
 
@@ -198,9 +228,11 @@ public partial class MainWindow : Window
         TxtGamePath.Text = string.IsNullOrWhiteSpace(_config.GameRoot) ? "(ยังไม่ได้เลือกโฟลเดอร์เกม)" : _config.GameRoot;
         bool isEmbedded = PatchEngine.IsEmbeddedSource(_config.ThaiModRoot);
         TxtModSourcePath.Text = isEmbedded
-            ? (PatchEngine.IsPayloadAvailableLocally
+            ? (ThaiPacks.SplitSourceDir is { } packDir
+                ? $"แพ็กแยก ({_lastStatus.ModBuildLabel}) · {packDir}"
+                : PatchEngine.IsPayloadAvailableLocally
                 ? $"แพ็กเกจมาตรฐาน ({_lastStatus.ModBuildLabel})"
-                : "ดาวน์โหลดอัตโนมัติจาก GitHub Releases (ThaiPatchPayload.bin)")
+                : "ดาวน์โหลดอัตโนมัติจาก GitHub (แพ็กภาษาไทยตาม thai-channel.json)")
             : (string.IsNullOrWhiteSpace(_config.ThaiModRoot) ? "(ยังไม่ได้เลือก)" : _config.ThaiModRoot);
         BtnUseEmbedded.Visibility = (!isEmbedded && PatchEngine.HasEmbeddedPayload) ? Visibility.Visible : Visibility.Collapsed;
 
@@ -226,7 +258,7 @@ public partial class MainWindow : Window
         {
             TxtModReady.Text = "ติดตั้งแพตช์ภาษาไทย (โหลดจาก GitHub อัตโนมัติ)";
             TxtModReady.Foreground = BrushFromHex("#23272F");
-            TxtModDetail.Text = "จะดาวน์โหลด ThaiPatchPayload.bin พร้อมตรวจ SHA-256 จาก GitHub อัตโนมัติเมื่อกดติดตั้ง";
+            TxtModDetail.Text = "จะดาวน์โหลดแพ็กฟอนต์ (136 MB) และแพ็กคำแปล (4 MB) จาก GitHub พร้อมตรวจ SHA-256 เมื่อกดติดตั้ง";
         }
         else
         {
@@ -469,9 +501,13 @@ public partial class MainWindow : Window
         SetBusy(true);
         try
         {
-            if (PatchEngine.IsEmbeddedSource(_config.ThaiModRoot) && !PatchEngine.IsPayloadAvailableLocally)
+            if (PatchEngine.IsEmbeddedSource(_config.ThaiModRoot))
             {
-                await _updater.DownloadPayloadAsync(PatchEngine.CachedPayloadPath, (p, t) => SetProgress(p, t), AppendJournal);
+                // split packs (only the pieces whose SHA-256 changed are downloaded); a single ThaiPatchPayload.bin
+                // from older releases only when there are no packs to be had
+                bool split = await Task.Run(() => ThaiPacks.SyncAsync((p, t) => SetProgress(p, t), AppendJournal));
+                if (!split && !PatchEngine.IsPayloadAvailableLocally)
+                    await _updater.DownloadPayloadAsync(PatchEngine.CachedPayloadPath, (p, t) => SetProgress(p, t), AppendJournal);
             }
             await Task.Run(() => _engine.ApplyThai(_config, (p, t) => SetProgress(p, t), AppendJournal));
             RefreshAll();
@@ -587,10 +623,20 @@ public partial class MainWindow : Window
             SetBusy(true);
             try
             {
-                if (!PatchEngine.HasLocalPayload)
-                    await _updater.DownloadPayloadAsync(PatchEngine.CachedPayloadPath, (p, t) => SetProgress(p, t), AppendJournal);
-                SetProgress(2, "กำลังแตกไฟล์ Local Wiki จากแพ็กเกจ...");
-                found = await Task.Run(PatchEngine.ExtractWikiFromPayload);
+                // the Wiki is a pack of its own (ThaiWikiPack.zip), fetched only now; older payloads carried it inside
+                var wikiZip = await Task.Run(() => ThaiPacks.EnsureWikiAsync((p, t) => SetProgress(p, t), AppendJournal));
+                if (wikiZip is { } wz)
+                {
+                    SetProgress(95, "กำลังแตกไฟล์ Local Wiki...");
+                    found = await Task.Run(() => PatchEngine.ExtractWikiFile(wz.Path, wz.Sha256));
+                }
+                else
+                {
+                    if (!PatchEngine.HasLocalPayload)
+                        await _updater.DownloadPayloadAsync(PatchEngine.CachedPayloadPath, (p, t) => SetProgress(p, t), AppendJournal);
+                    SetProgress(2, "กำลังแตกไฟล์ Local Wiki จากแพ็กเกจ...");
+                    found = await Task.Run(PatchEngine.ExtractWikiFromPayload);
+                }
                 if (found != null)
                 {
                     if (!Directory.Exists(Path.Combine(PatchEngine.NormPath(_config.GameRoot), "AzurPromiliaJP_Data")))
@@ -624,7 +670,7 @@ public partial class MainWindow : Window
             if (found is null)
             {
                 await ShowModalAsync("แพ็กเกจนี้ไม่มี Local Wiki",
-                    "ThaiPatchPayload.bin ที่ใช้อยู่เป็นรุ่นก่อนที่จะรวม Wiki ไว้ในแพ็กเกจ\nอัปเดตแพ็กเกจเป็นรุ่นล่าสุดแล้วกดเปิด Wiki อีกครั้ง", kind: "warning");
+                    "ยังโหลด ThaiWikiPack.zip ไม่ได้ และแพ็กเกจในเครื่องไม่มี Wiki\nตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกดเปิด Wiki อีกครั้ง", kind: "warning");
                 return;
             }
         }

@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "min_patcher": "0.6.40-th.2",
+ "game_build": "35620693",
+ "payload_id": "7c5c14a61cb2",
+ "packs": {
+  "base": {
+   "file": "ThaiFontsBase.bin",
+   "version": "68747e028211",
+   "sha256": "c93f1bd37ee4ff11a2c9a8a81f04f0350359c24c51bcfd8bf8ecda91c96610ca",
+   "size": 136417732,
+   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.2/ThaiFontsBase.bin"
+  },
+  "text": {
+   "file": "ThaiTextPack.bin",
+   "version": "2026-12-22 11:26",
+   "sha256": "d145283dadf6a78b0b5e8e96eb92f6933b817309ea7f2b1646b13222902f10d6",
+   "size": 3988485,
+   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.2/ThaiTextPack.bin"
+  },
+  "wiki": {
+   "file": "ThaiWikiPack.zip",
+   "version": "2026-12-22 11:24",
+   "sha256": "98ae246d1e7194c7aefd83c441e6ac3ba037abb498d402ecd83dc0f3be8c117a",
+   "size": 7833158,
+   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.2/ThaiWikiPack.zip"
+  },
+  "layout": {
+   "file": "layout_rules.json",
+   "version": "2026-12-21 22:53",
+   "sha256": "2aa36a2e54f2992b19bdd22fdb23a64abc0303764f377e3271998f1746ae319c",
+   "size": 64253,
+   "url": "https://raw.githubusercontent.com/CXZP/azur-promilia-thai-patch/main/layout_rules.json"
+  }
+ }
+}
