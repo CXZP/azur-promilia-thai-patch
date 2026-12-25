@@ -2,10 +2,10 @@
 
 [ภาษาไทยอยู่ด้านล่าง](#ภาษาไทย)
 
-Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.40-th.2`, aligned with CPDD `v0.6.40` / Build `35620693`): a lightweight single-file WPF app (.NET 10, `1.3 MB`) that automatically downloads `ThaiFontsBase.bin` (`136 MB`) and `ThaiTextPack.bin` (`4 MB`) from GitHub Releases with SHA-256 verification.
+Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.40-th.3`, aligned with CPDD `v0.6.40` / Build `36073714`): a lightweight single-file WPF app (.NET 10, `1.3 MB`) that automatically downloads `ThaiFontsBase.bin` (`137 MB`) and `ThaiTextPack.bin` (`4 MB`) from GitHub Releases with SHA-256 verification.
 
 > [!NOTE]
-> Every Japanese string in Build `35620693` is in Thai: all `72,513` catalog entries and `3,136` built-in UI strings (the rest are English labels, numbers and developer placeholders), plus `39` Thai in-game news articles. The packs are hosted in GitHub Releases and cached in `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\packs\`.
+> Every Japanese string in Build `36073714` is in Thai: all `72,518` catalog entries and `3,136` built-in UI strings (the rest are English labels, numbers and developer placeholders), plus `39` Thai in-game news articles. The packs are hosted in GitHub Releases and cached in `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\packs\`.
 
 ## What works in this code
 - **Backup and restore:** original JP files are backed up with SHA-256 checks before every change, and can be restored to Japanese.
@@ -13,7 +13,7 @@ Source code for the Thai patch installer for **Azur Promilia JP** (`v0.6.40-th.2
 
   | Pack | Size | Contents |
   |---|---|---|
-  | `ThaiFontsBase.bin` | 136 MB | Thai fonts and base files |
+  | `ThaiFontsBase.bin` | 137 MB | Thai fonts and base files |
   | `ThaiTextPack.bin` | 4 MB | translations, static UI text, news |
   | `ThaiWikiPack.zip` | 7.8 MB | offline Wiki, downloaded only by **เปิด Wiki** |
   | `layout_rules.json` | 64 KB | screen adjustments |
@@ -41,10 +41,10 @@ Put `ThaiFontsBase.bin` and `ThaiTextPack.bin` next to the app. To verify all th
 
 ## ภาษาไทย
 
-โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (`v0.6.40-th.2`, วิ่งตามเลขรุ่น CPDD `v0.6.40` / Build `35620693`) เป็นแอป WPF (.NET 10) ไฟล์เดียวขนาดเบา (`1.3 MB`) ที่ดาวน์โหลด `ThaiFontsBase.bin` (`136 MB`) และ `ThaiTextPack.bin` (`4 MB`) จาก GitHub Releases พร้อมตรวจ SHA-256 อัตโนมัติ
+โค้ดของตัวติดตั้งแพตช์ภาษาไทยสำหรับ **Azur Promilia JP** (`v0.6.40-th.3`, วิ่งตามเลขรุ่น CPDD `v0.6.40` / Build `36073714`) เป็นแอป WPF (.NET 10) ไฟล์เดียวขนาดเบา (`1.3 MB`) ที่ดาวน์โหลด `ThaiFontsBase.bin` (`137 MB`) และ `ThaiTextPack.bin` (`4 MB`) จาก GitHub Releases พร้อมตรวจ SHA-256 อัตโนมัติ
 
 > [!NOTE]
-> ข้อความภาษาญี่ปุ่นทุกบรรทัดของ Build `35620693` แปลเป็นไทยครบแล้ว ทั้ง `72,513` รายการในชุดคำแปล และข้อความในหน้าจอ `3,136` รายการ (ที่เหลือเป็นคำภาษาอังกฤษ ตัวเลข และข้อความทดสอบของผู้พัฒนา) พร้อมข่าวในเกม `39` บทความ แพ็กอยู่บน GitHub Releases และแคชไว้ใน `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\packs\`
+> ข้อความภาษาญี่ปุ่นทุกบรรทัดของ Build `36073714` แปลเป็นไทยครบแล้ว ทั้ง `72,518` รายการในชุดคำแปล และข้อความในหน้าจอ `3,136` รายการ (ที่เหลือเป็นคำภาษาอังกฤษ ตัวเลข และข้อความทดสอบของผู้พัฒนา) พร้อมข่าวในเกม `39` บทความ แพ็กอยู่บน GitHub Releases และแคชไว้ใน `%LOCALAPPDATA%\AzurPromiliaThaiPatcher\packs\`
 
 ### ใช้อะไรได้บ้าง
 - **สำรองและคืนค่า:** สำรองไฟล์ต้นฉบับ JP พร้อมตรวจ SHA-256 ก่อนแก้ทุกครั้ง และคืนค่าเป็นภาษาญี่ปุ่นได้
@@ -52,7 +52,7 @@ Put `ThaiFontsBase.bin` and `ThaiTextPack.bin` next to the app. To verify all th
 
   | แพ็ก | ขนาด | ข้างใน |
   |---|---|---|
-  | `ThaiFontsBase.bin` | 136 MB | ฟอนต์ไทยและไฟล์ฐาน |
+  | `ThaiFontsBase.bin` | 137 MB | ฟอนต์ไทยและไฟล์ฐาน |
   | `ThaiTextPack.bin` | 4 MB | คำแปล ข้อความในหน้าจอ ข่าว |
   | `ThaiWikiPack.zip` | 7.8 MB | Wiki ออฟไลน์ โหลดเมื่อกด **เปิด Wiki** เท่านั้น |
   | `layout_rules.json` | 64 KB | กติกาจัดหน้าจอ |

@@ -8,9 +8,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>AzurPromiliaThaiPatcher</AssemblyName>
-    <Version>0.6.40-th.2</Version>
-    <AssemblyVersion>0.6.40.2</AssemblyVersion>
-    <FileVersion>0.6.40.2</FileVersion>
+    <Version>0.6.40-th.3</Version>
+    <AssemblyVersion>0.6.40.3</AssemblyVersion>
+    <FileVersion>0.6.40.3</FileVersion>
     <Product>Azur Promilia Thai Patcher</Product>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>

@@ -1,35 +1,35 @@
 {
  "format": 1,
- "min_patcher": "0.6.40-th.2",
- "game_build": "35620693",
- "payload_id": "7c5c14a61cb2",
+ "min_patcher": "0.6.40-th.3",
+ "game_build": "36073714",
+ "payload_id": "16d6fbbcfa63",
  "packs": {
   "base": {
    "file": "ThaiFontsBase.bin",
-   "version": "68747e028211",
-   "sha256": "c93f1bd37ee4ff11a2c9a8a81f04f0350359c24c51bcfd8bf8ecda91c96610ca",
-   "size": 136417732,
-   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.2/ThaiFontsBase.bin"
+   "version": "996958b8404c",
+   "sha256": "1bc90e22f1eb72751eef3caab5b064acbcae8d74bbfef2c9c09547d8b2baefe1",
+   "size": 137417714,
+   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.3/ThaiFontsBase.bin"
   },
   "text": {
    "file": "ThaiTextPack.bin",
-   "version": "2026-12-22 11:26",
-   "sha256": "d145283dadf6a78b0b5e8e96eb92f6933b817309ea7f2b1646b13222902f10d6",
-   "size": 3988485,
-   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.2/ThaiTextPack.bin"
+   "version": "2026-12-26 02:31",
+   "sha256": "0bda7e4cc8f1a1866e38b7ebbf48107ca8490ef1a141825c07a8f591b9ef9763",
+   "size": 3977171,
+   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.3/ThaiTextPack.bin"
   },
   "wiki": {
    "file": "ThaiWikiPack.zip",
-   "version": "2026-12-22 11:24",
-   "sha256": "98ae246d1e7194c7aefd83c441e6ac3ba037abb498d402ecd83dc0f3be8c117a",
-   "size": 7833158,
-   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.2/ThaiWikiPack.zip"
+   "version": "2026-12-26 02:31",
+   "sha256": "650ae408f832e1ce75d72cb9c01cab6772f83d0e38e0f015ca28479555b839ee",
+   "size": 7825643,
+   "url": "https://github.com/CXZP/azur-promilia-thai-patch/releases/download/v0.6.40-th.3/ThaiWikiPack.zip"
   },
   "layout": {
    "file": "layout_rules.json",
-   "version": "2026-12-21 22:53",
-   "sha256": "2aa36a2e54f2992b19bdd22fdb23a64abc0303764f377e3271998f1746ae319c",
-   "size": 64253,
+   "version": "2026-12-26 02:14",
+   "sha256": "1d246bb1fa44a8f5cacdb12c638f21b1eb5d8653cd1699941f45437a7987b2c7",
+   "size": 64018,
    "url": "https://raw.githubusercontent.com/CXZP/azur-promilia-thai-patch/main/layout_rules.json"
   }
  }

@@ -622,6 +622,80 @@ public sealed class PatchEngine
         return null;
     }
 
+    /// <summary>The bundle file our fonts and static text are appended to, in this game. A game update can rebuild it
+    /// under a new name (qdfevq… became tn6gmj… on build 36073714) with nearly all of its sub-bundles unchanged, so when
+    /// the name is gone the file is found by content: the manifest says which container now holds those sub-bundles and
+    /// at which offsets, and the game file with the same bytes there, listed in the manifest, is the one.</summary>
+    internal static string? FindAppendTargetRel(string gameDir, string rel, string dfManifestRel, Func<byte[]> jpFile)
+    {
+        var mfPath = Path.Combine(gameDir, dfManifestRel);
+        if (!File.Exists(mfPath)) return null;
+        if (ManifestListsFile(mfPath, Path.Combine(gameDir, rel))) return rel;
+        var mf = File.ReadAllBytes(mfPath);
+        var votes = new Dictionary<uint, List<(long Offset, long Size, uint Crc)>>();
+        foreach (var (at, size) in SubBundles(jpFile()))
+        {
+            if (votes.Values.Any(v => v.Count >= 8)) break;
+            foreach (var hit in FindAll(mf, at.Key))
+                if (hit + 44 <= mf.Length)
+                {
+                    var ix = BitConverter.ToUInt32(mf, hit + 32);
+                    if (!votes.TryGetValue(ix, out var l)) votes[ix] = l = new();
+                    l.Add((BitConverter.ToInt64(mf, hit + 36), size, at.Crc));
+                }
+        }
+        if (votes.Count == 0) return null;
+        var want = votes.Values.OrderByDescending(v => v.Count).First();
+        if (want.Count < 3) return null;
+        var dirRel = Path.GetDirectoryName(rel) ?? "";
+        var dir = Path.Combine(gameDir, dirRel);
+        if (!Directory.Exists(dir)) return null;
+        long end = want.Max(w => w.Offset + w.Size);
+        foreach (var p in Directory.GetFiles(dir, "*.r"))
+        {
+            if (new FileInfo(p).Length < end) continue;
+            using (var fs = File.OpenRead(p))
+            {
+                bool same = true;
+                foreach (var w in want)
+                {
+                    var buf = new byte[w.Size];
+                    fs.Position = w.Offset;
+                    fs.ReadExactly(buf, 0, 8);
+                    if (!buf.AsSpan(0, 8).SequenceEqual("UnityFS\0"u8)) { same = false; break; }
+                    fs.ReadExactly(buf, 8, buf.Length - 8);
+                    if (Crc32(buf) != w.Crc) { same = false; break; }
+                }
+                if (!same) continue;
+            }
+            if (ManifestListsFile(mfPath, p)) return Path.Combine(dirRel, Path.GetFileName(p));
+        }
+        return null;
+    }
+
+    /// <summary>Every UnityFS sub-bundle in a bundle file: its manifest key (size q + CRC u32), CRC and size.</summary>
+    private static IEnumerable<((byte[] Key, uint Crc) At, long Size)> SubBundles(byte[] file)
+    {
+        int p = 0;
+        while (p < file.Length)
+        {
+            int i = file.AsSpan(p).IndexOf("UnityFS\0"u8);
+            if (i < 0) yield break;
+            p += i;
+            long size = 0;
+            int z1 = p + 12 < file.Length ? Array.IndexOf(file, (byte)0, p + 12) : -1;
+            int z2 = z1 >= 0 && z1 + 1 < file.Length ? Array.IndexOf(file, (byte)0, z1 + 1) : -1;
+            if (z2 >= 0 && z2 + 9 <= file.Length) size = BinaryPrimitives.ReadInt64BigEndian(file.AsSpan(z2 + 1, 8));
+            if (size <= 0 || p + size > file.Length) { p += 8; continue; }
+            uint crc = Crc32(file.AsSpan(p, (int)size).ToArray());
+            var key = new byte[12];
+            BitConverter.TryWriteBytes(key.AsSpan(0, 8), size);
+            BitConverter.TryWriteBytes(key.AsSpan(8, 4), crc);
+            yield return ((key, crc), size);
+            p += (int)size;
+        }
+    }
+
     /// <summary>Where the raw_base manifest lists this pool (size q, CRC u32), so the Thai pool's values can go there.</summary>
     internal static (List<int> SizeAt, List<int> CrcAt)? PoolPositions(byte[] rbManifest, long size, uint crc)
     {
@@ -744,12 +818,14 @@ public sealed class PatchEngine
 
         var h = header.Entries.First(e => e.AppendBaseLen > 0);
         var ours = EntryBytes(res, dataStart, h);
-        var baseH = File.ReadAllBytes(Path.Combine(gameDir, h.RelPath));
-        bool jpBase = string.Equals(Convert.ToHexString(SHA256.HashData(baseH)), h.AppendBaseSha256, StringComparison.OrdinalIgnoreCase);
-        var outH = jpBase ? ours : AppendOntoBase(ours, baseH, h.AppendBaseLen, out _);
-        File.WriteAllBytes(Path.Combine(outDir, Path.GetFileName(h.RelPath)), outH);
         var m = header.Entries.First(e => e.Mode == "manifest_patch");
         var dfRel = ResolveManifestRel(gameDir, m.RelPath);
+        var hRel = FindAppendTargetRel(gameDir, h.RelPath, dfRel, () => ours.AsSpan(0, (int)h.AppendBaseLen).ToArray()) ?? h.RelPath;
+        sb.AppendLine($"font/static file {h.RelPath} -> {hRel}");
+        var baseH = File.ReadAllBytes(Path.Combine(gameDir, hRel));
+        bool jpBase = string.Equals(Convert.ToHexString(SHA256.HashData(baseH)), h.AppendBaseSha256, StringComparison.OrdinalIgnoreCase);
+        var outH = jpBase ? ours : AppendOntoBase(ours, baseH, h.AppendBaseLen, out _);
+        File.WriteAllBytes(Path.Combine(outDir, Path.GetFileName(hRel)), outH);
         var mfb = File.ReadAllBytes(Path.Combine(gameDir, dfRel));
         var skipped = PatchDefaultManifestByKey(mfb, m, baseH, outH.LongLength, Crc32(outH), null);
         sb.AppendLine($"qdfevq container index {ContainerIndexOf(File.ReadAllBytes(Path.Combine(gameDir, dfRel)), baseH)} (payload built with {m.H3yIndex})");
@@ -1760,6 +1836,16 @@ public sealed class PatchEngine
         for (int k = 0; k < header.Entries.Count; k++)
         {
             var e = header.Entries[k];
+            if (e.AppendBaseLen > 0 && dfIdx >= 0 && header.Entries[dfIdx].Blobs != null && !File.Exists(Path.Combine(gameDir, rels[k])))
+            {
+                var moved = FindAppendTargetRel(gameDir, e.RelPath, rels[dfIdx],
+                                                () => EntryBytes(resStream, dataStart, e).AsSpan(0, (int)e.AppendBaseLen).ToArray());
+                if (moved != null)
+                {
+                    onLog($"เกมเปลี่ยนชื่อไฟล์ {Path.GetFileName(rels[k])} เป็น {Path.GetFileName(moved)} — ใช้ไฟล์ใหม่ของเกม");
+                    rels[k] = moved;
+                }
+            }
             // manifests the patch replaces whole: a missing one means the game moved it (e.g. a new font package).
             // Bundle files of ours (the Thai static font, nkewfips…) are not game files: a clean game doesn't have them.
             if (e.Mode == "full" && e.AppendBaseLen == 0 && rels[k].Contains(@"\ManifestFiles\", StringComparison.OrdinalIgnoreCase) &&
